@@ -1,0 +1,309 @@
+# companies with jobs in saudi
+# written by scripts/sort_registry.py 2026-12-01T21:33:50+00:00 · 307 companies · careers_url<TAB>name
+https://abbott.wd5.myworkdayjobs.com/abbottcareers	Abbott
+https://aggreko.wd3.myworkdayjobs.com/Aggreko_Careers_1	Aggreko
+https://airproducts.wd5.myworkdayjobs.com/AP0001	Air Products
+https://amadeus.wd502.myworkdayjobs.com/jobs	Amadeus
+https://ankura.wd5.myworkdayjobs.com/Ankura	Ankura
+https://apply.workable.com/aanaab	Aanaab
+https://apply.workable.com/abc-center	ABC Center
+https://apply.workable.com/adree	Adree
+https://apply.workable.com/advansys-esc-1	Advansys
+https://apply.workable.com/advansys-is	AIS
+https://apply.workable.com/agility	Agility
+https://apply.workable.com/akeed	FlyAkeed
+https://apply.workable.com/al-jomaih-energy-and-water	Al Jomaih Energy and Water
+https://apply.workable.com/alborg-diagnostics	AlBorg Diagnostics
+https://apply.workable.com/alkaffary-group	Alkaffary Group
+https://apply.workable.com/alomar-holding-company	Alomar Holding Company
+https://apply.workable.com/alwatania-information-systems	Al-Watania Information Systems
+https://apply.workable.com/ananinja	Ninja
+https://apply.workable.com/apm-monaco	APM Monaco
+https://apply.workable.com/applus	Applus+
+https://apply.workable.com/atheer-act	Atheer ACT
+https://apply.workable.com/awtad	Awtad
+https://apply.workable.com/azeus-convene	Azeus Convene
+https://apply.workable.com/bank-of-jordan	Bank of Jordan
+https://apply.workable.com/bayutdubizzle	Bayut | dubizzle
+https://apply.workable.com/careers-imdad	Imdad
+https://apply.workable.com/careers-sixflags-and-aquarabia	Six Flags Qiddiya City and Aquarabia
+https://apply.workable.com/carma-1	CARMA
+https://apply.workable.com/cequens	CEQUENS
+https://apply.workable.com/chain-reaction-1	Chain Reaction
+https://apply.workable.com/codeninjapk	CodeNinja
+https://apply.workable.com/cognna	COGNNA
+https://apply.workable.com/control-risks-6	Control Risks
+https://apply.workable.com/cxg	CXG
+https://apply.workable.com/d-ploy	D-ploy
+https://apply.workable.com/devsinc-17	Devsinc
+https://apply.workable.com/dsquares-loyalty-dmcc	Dsquares
+https://apply.workable.com/ebra	Ebra
+https://apply.workable.com/ecareers	e-Careers Limited
+https://apply.workable.com/elevate-47	Elevate
+https://apply.workable.com/eva-pharma	Eva Pharma
+https://apply.workable.com/flexxon-1	X-PHY
+https://apply.workable.com/foodics	Foodics
+https://apply.workable.com/gathern	Gathern
+https://apply.workable.com/genplusgroup	GEN PLUS Group
+https://apply.workable.com/ghanem	Ghanem
+https://apply.workable.com/hanmiglobal-saudi	HanmiGlobal Saudi
+https://apply.workable.com/hextrust	Hex Trust
+https://apply.workable.com/horizontal-digital	Horizontal Digital
+https://apply.workable.com/inbox-business-technologies	Inbox Business Technologies
+https://apply.workable.com/innovationteam	InnovationTeam
+https://apply.workable.com/intellecthq	Intellect
+https://apply.workable.com/intertek	Intertek
+https://apply.workable.com/invygo	invygo
+https://apply.workable.com/jasarapmc	JASARA PMC
+https://apply.workable.com/jeeny	Jeeny
+https://apply.workable.com/jove	JoVE
+https://apply.workable.com/lamdax	Lamdax
+https://apply.workable.com/lucidya	Lucidya
+https://apply.workable.com/masterworksco	Master-Works
+https://apply.workable.com/moomoo	moomoo
+https://apply.workable.com/moyasar-financial-company-1	Moyasar Financial Company
+https://apply.workable.com/mozn-ai	Mozn
+https://apply.workable.com/optimiza-4	Optimiza
+https://apply.workable.com/osool-1	Osool Integrated Real Estate.
+https://apply.workable.com/partner-one-capital	Partner One Software Inc
+https://apply.workable.com/petroapp	PetroApp
+https://apply.workable.com/platinum-list	Platinumlist
+https://apply.workable.com/playmirai	Mirai Arabian International Company Limited
+https://apply.workable.com/progressoft	ProgressSoft
+https://apply.workable.com/qiddiya-investment-company-1	Qiddiya Investment Company
+https://apply.workable.com/rawafid	Rawafid
+https://apply.workable.com/rentokil-initial	Rentokil Initial
+https://apply.workable.com/robusta	robusta
+https://apply.workable.com/salla	Salla
+https://apply.workable.com/sarmad	Sarmad
+https://apply.workable.com/sealy-mattress-middle-east	Sealy Mattress Middle East
+https://apply.workable.com/shipa	Shipa
+https://apply.workable.com/sideinc	Side
+https://apply.workable.com/sihamco	SIHAMCO
+https://apply.workable.com/smarttechsa	Smart Technology Solutions
+https://apply.workable.com/star-sa	Star
+https://apply.workable.com/stranger-soccer-1	Stranger Soccer
+https://apply.workable.com/stsmiddleeast	Specialized Technical Services – STS
+https://apply.workable.com/sumerge-1	Sumerge
+https://apply.workable.com/syarah	Syarah
+https://apply.workable.com/tawantech	TAWANTECH
+https://apply.workable.com/teltonika	Teltonika
+https://apply.workable.com/ten-group	Ten Group
+https://apply.workable.com/uxbert-labs-1	Uxbert Labs
+https://apply.workable.com/webook	webook.com
+https://apply.workable.com/zaintech	ZainTECH
+https://avanceon.breezy.hr	Avanceon MEA
+https://aviagen.wd1.myworkdayjobs.com/aviagen-careers	Aviagen
+https://azmtalent.recruitee.com	Saudi AZM
+https://bakerhughes.wd5.myworkdayjobs.com/BakerHughes	Baker Hughes
+https://barcelo.wd3.myworkdayjobs.com/Barcelo_Careers	Barceló Hotel Group
+https://bewunder.jobs.personio.de	BeWunder
+https://biibhr.wd3.myworkdayjobs.com/external	Biogen
+https://boeing.wd1.myworkdayjobs.com/external_subsidiary	The Boeing Company
+https://careers.smartrecruiters.com/AbbVie	AbbVie
+https://careers.smartrecruiters.com/AccorCorpo	AccorCorpo
+https://careers.smartrecruiters.com/AECOM2	AECOM
+https://careers.smartrecruiters.com/AHLEISaudiArabia	AHLEI Saudi Arabia
+https://careers.smartrecruiters.com/aristanetworks	Arista Networks
+https://careers.smartrecruiters.com/assystem	ASSYSTEM
+https://careers.smartrecruiters.com/BEUMERGroup1	BEUMER Group
+https://careers.smartrecruiters.com/Coface	Coface
+https://careers.smartrecruiters.com/crealogix	CREALOGIX
+https://careers.smartrecruiters.com/DeliveryHero	Delivery Hero
+https://careers.smartrecruiters.com/egisgroup	Egis Group
+https://careers.smartrecruiters.com/EthosInteractive	Ethos Interactive
+https://careers.smartrecruiters.com/GhobashGroup	Ghobash Group
+https://careers.smartrecruiters.com/ITSecurityCT1	IT-Security C&T
+https://careers.smartrecruiters.com/nagarro1	Nagarro
+https://careers.smartrecruiters.com/NielsenIQ	NielsenIQ
+https://careers.smartrecruiters.com/QIMA	QIMA
+https://careers.smartrecruiters.com/SamsungEnA	Samsung E&A
+https://careers.smartrecruiters.com/SellAnyCarcom	SellAnyCar.com
+https://careers.smartrecruiters.com/ServiceNow	ServiceNow
+https://careers.smartrecruiters.com/SGS	SGS
+https://careers.smartrecruiters.com/ShijiGroup	Shiji Group
+https://careers.smartrecruiters.com/SmithsGroup2	Smiths Group
+https://careers.smartrecruiters.com/Socotec	SOCOTEC
+https://careers.smartrecruiters.com/Sutherland	Sutherland
+https://careers.smartrecruiters.com/Trigo	TRIGO
+https://careers.smartrecruiters.com/TurnerTownsend	Turner & Townsend
+https://careers.smartrecruiters.com/Workhint	Workhint
+https://castolin.recruitee.com	Castolin Eutectic
+https://ccf.wd1.myworkdayjobs.com/ClevelandClinicCareers	Cleveland Clinic
+https://championx.wd1.myworkdayjobs.com/ChampionX_External	ChampionX
+https://cigna.wd5.myworkdayjobs.com/cignacareers	The Cigna Group
+https://clydeco.wd103.myworkdayjobs.com/clydecocareers	Clyde & Co
+https://cochlear.wd3.myworkdayjobs.com/Cochlear_Careers	Cochlear
+https://coffeeandbagelbrands.wd1.myworkdayjobs.com/coffeeandbagelbrands	Bagel Brands
+https://consertus.wd501.myworkdayjobs.com/consertuscareers	Consertus
+https://consultdss.recruitee.com	dss+
+https://corelab.wd12.myworkdayjobs.com/CLB	Core Laboratories
+https://creative-cube.breezy.hr	Creative Cube
+https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers	CrowdStrike
+https://crownholdings.wd501.myworkdayjobs.com/CrownHoldings	Crown Holdings, Inc.
+https://csgi.wd5.myworkdayjobs.com/CSGCareers	CSG
+https://damas-jewellery.breezy.hr	Damas Jewellery
+https://datarobot.wd1.myworkdayjobs.com/DataRobot_External_Careers	DataRobot
+https://db.wd3.myworkdayjobs.com/DBWebsite	Deutsche Bank
+https://elliottgroup.wd5.myworkdayjobs.com/ElliottCareers	Ebara Elliott Energy
+https://faac-group.breezy.hr	FAAC Technologies
+https://ferring.wd3.myworkdayjobs.com/Ferring	Ferring Pharmaceuticals
+https://ffive.wd5.myworkdayjobs.com/f5jobs	F5
+https://flowserve.wd1.myworkdayjobs.com/applied	Flowserve
+https://flyingbisons.recruitee.com	Flying Bisons
+https://forcepoint.wd1.myworkdayjobs.com/external-careers	Forcepoint
+https://gamrentals.wd3.myworkdayjobs.com/External	GAM
+https://genesys.wd1.myworkdayjobs.com/Genesys	Genesys
+https://georgfischer.wd103.myworkdayjobs.com/GeorgFischer_Careers	Georg Fischer
+https://gevernova.wd5.myworkdayjobs.com/Vernova_ExternalSite	GE Vernova
+https://ghafari.wd5.myworkdayjobs.com/Ghafari_Careers	Ghafari
+https://goodwillakron.applicantpro.com/jobs/	Goodwill Industries of Akron
+https://gsk.wd5.myworkdayjobs.com/GSKCareers	GSK
+https://hempel.wd3.myworkdayjobs.com/hempelcareers	Hempel
+https://hmhw.wd12.myworkdayjobs.com/HMH_Careers	HMH
+https://hpinc.wd5.myworkdayjobs.com/HPINC	HP Inc.
+https://hudhud.breezy.hr	Hudhud Maps
+https://imagination.pinpointhq.com	Imagination
+https://independent-food-company.breezy.hr	Independent Food Company
+https://ingrammicro.wd5.myworkdayjobs.com/IngramMicro	Ingram Micro
+https://ingredion.wd1.myworkdayjobs.com/IngredionCareers	Ingredion
+https://intrepidgs.wd108.myworkdayjobs.com/People_Careers	Intrepid Global Solutions
+https://italconsult.recruitee.com	ITALCONSULT
+https://jd.wd103.myworkdayjobs.com/Careers_at_JD	JD.com
+https://job-boards.eu.greenhouse.io/binance	Binance
+https://job-boards.eu.greenhouse.io/brkz	BRKZ
+https://job-boards.eu.greenhouse.io/feverup	FeverUp
+https://job-boards.eu.greenhouse.io/fxpro	FxPro
+https://job-boards.eu.greenhouse.io/menaconsultant	MENA Consultant
+https://job-boards.eu.greenhouse.io/straitsx	StraitsX
+https://job-boards.eu.greenhouse.io/tamara	Tamara
+https://job-boards.eu.greenhouse.io/veeamsoftware	Veeam Software
+https://job-boards.greenhouse.io/acutechgroupinc	AcuTech
+https://job-boards.greenhouse.io/alemnafora	Naphora Games Group
+https://job-boards.greenhouse.io/alixpartners	AlixPartners
+https://job-boards.greenhouse.io/armada	Armada
+https://job-boards.greenhouse.io/avepoint	AvePoint
+https://job-boards.greenhouse.io/bayada	BAYADA
+https://job-boards.greenhouse.io/beyondtrust	BeyondTrust
+https://job-boards.greenhouse.io/blackduck	Black Duck
+https://job-boards.greenhouse.io/bursonglobalcareers	Burson
+https://job-boards.greenhouse.io/capco	Capco
+https://job-boards.greenhouse.io/clariness	Clariness
+https://job-boards.greenhouse.io/databricks	Databricks
+https://job-boards.greenhouse.io/datadog	Datadog
+https://job-boards.greenhouse.io/decimainternational	Decima International
+https://job-boards.greenhouse.io/dmgevents	dmg events
+https://job-boards.greenhouse.io/esri	Esri
+https://job-boards.greenhouse.io/fgsglobal	FGS Global
+https://job-boards.greenhouse.io/gallup	Gallup
+https://job-boards.greenhouse.io/gibsondunn	Gibson Dunn
+https://job-boards.greenhouse.io/gitlab	GitLab
+https://job-boards.greenhouse.io/intersystems	InterSystems
+https://job-boards.greenhouse.io/jensenhughes	Jensen Hughes
+https://job-boards.greenhouse.io/kitchenpark	KitchenPark
+https://job-boards.greenhouse.io/lucidmotors	Lucid Motors
+https://job-boards.greenhouse.io/minio	MinIO
+https://job-boards.greenhouse.io/monks	Monks
+https://job-boards.greenhouse.io/nintex	Nintex
+https://job-boards.greenhouse.io/nozominetworks	Nozomi Networks
+https://job-boards.greenhouse.io/ogilvymena	Ogilvy
+https://job-boards.greenhouse.io/opswat	OPSWAT
+https://job-boards.greenhouse.io/pronto	Pronto
+https://job-boards.greenhouse.io/purestorage	Everpure
+https://job-boards.greenhouse.io/recordedfuture	Recorded Future
+https://job-boards.greenhouse.io/scaleai	Scale AI
+https://job-boards.greenhouse.io/sentinellabs	SentinelOne
+https://job-boards.greenhouse.io/shinvestmentsllc	Seneca Holdings
+https://job-boards.greenhouse.io/strategyandmiddleeast	Strategy& Middle East
+https://job-boards.greenhouse.io/telnyx54	Telnyx
+https://job-boards.greenhouse.io/tenableinc	Tenable
+https://job-boards.greenhouse.io/teneolinkedin	Teneo
+https://job-boards.greenhouse.io/thunes	Thunes
+https://job-boards.greenhouse.io/vectranetworks	Vectra
+https://job-boards.greenhouse.io/wallstreetprep	Wall Street Prep
+https://job-boards.greenhouse.io/wppmedia	WPP Media
+https://job-boards.greenhouse.io/wundermanthompson	VML
+https://jobs.ashbyhq.com/alan	Alan
+https://jobs.ashbyhq.com/applied	Applied Intuition
+https://jobs.ashbyhq.com/Cambly	Cambly
+https://jobs.ashbyhq.com/cognition	Cognition
+https://jobs.ashbyhq.com/cohere	Cohere
+https://jobs.ashbyhq.com/elevenlabs	ElevenLabs
+https://jobs.ashbyhq.com/fira-health	Adaptive Home Health
+https://jobs.ashbyhq.com/horizon3ai	Horizon3.ai
+https://jobs.ashbyhq.com/illumio	Illumio
+https://jobs.ashbyhq.com/immersivelabs	Immersive
+https://jobs.ashbyhq.com/LeanTech	Lean Technologies
+https://jobs.ashbyhq.com/Nash	Nash
+https://jobs.ashbyhq.com/qlub	qlub
+https://jobs.ashbyhq.com/sarjai	Sarj AI
+https://jobs.ashbyhq.com/shield	Shield
+https://jobs.ashbyhq.com/sophos	Sophos
+https://jobs.ashbyhq.com/The-Flex	The Flex
+https://jobs.ashbyhq.com/thndr	Thndr
+https://jobs.ashbyhq.com/uipath	UiPath
+https://jobs.ashbyhq.com/wonderful	Wonderful
+https://jobs.eu.lever.co/creatio	Creatio
+https://jobs.eu.lever.co/efficioconsulting	Efficio
+https://jobs.eu.lever.co/quadcode	Quadcode
+https://jobs.lever.co/aleph	Aleph
+https://jobs.lever.co/anomali	Anomali
+https://jobs.lever.co/biocatch	BioCatch
+https://jobs.lever.co/contentsquare	Contentsquare
+https://jobs.lever.co/flowlife	Flow
+https://jobs.lever.co/gradion	Gradion
+https://jobs.lever.co/incorta	Incorta
+https://jobs.lever.co/infinitepl	Infinite PL
+https://jobs.lever.co/rws	RWS TrainAI
+https://jobs.lever.co/soum	SOUM
+https://jobs.lever.co/trendyol	Trendyol
+https://jobs.lever.co/tsmg	TSMG
+https://jobs.lever.co/visioninvest	Vision Invest
+https://jobs.lever.co/weloglobal	Welo Global
+https://jobs.lever.co/zeeco	Zeeco
+https://jotun.wd3.myworkdayjobs.com/Jotun_careers	Jotun
+https://kbr.wd5.myworkdayjobs.com/KBR_Careers	KBR
+https://kempinski.pinpointhq.com	Kempinski Hotels
+https://kimberlyclark.wd1.myworkdayjobs.com/GLOBAL	Kimberly-Clark
+https://kslaw.wd1.myworkdayjobs.com/careers	King & Spalding
+https://lenskartcareers.recruitee.com	Lenskart
+https://lilly.wd115.myworkdayjobs.com/LLY	Lilly
+https://lincolnksa.recruitee.com	Lincoln College International
+https://lummustechnology.wd501.myworkdayjobs.com/LummusTechnology	Lummus Technology
+https://malaa.pinpointhq.com	Malaa
+https://mastercard.wd1.myworkdayjobs.com/CorporateCareers	Mastercard
+https://mecca.wd3.myworkdayjobs.com/careers	MECCA
+https://midwestvision.applicantpro.com/jobs/	Midwest Vision Partners
+https://mitel.wd3.myworkdayjobs.com/mitelcareers	Mitel
+https://movandi.breezy.hr	Movandi
+https://nttlimited.wd3.myworkdayjobs.com/NTT_Careers	NTT DATA
+https://oivan-group-oy.jobs.personio.de	Oivan Group Oy
+https://organon.wd5.myworkdayjobs.com/SearchJobs	Organon
+https://pae.wd1.myworkdayjobs.com/Amentum_Careers	Amentum
+https://philips.wd3.myworkdayjobs.com/jobs-and-careers	Philips
+https://pladis.wd3.myworkdayjobs.com/pladis_Careers	pladis
+https://polaris.wd5.myworkdayjobs.com/PolarisJobs	Polaris
+https://proofpoint.wd5.myworkdayjobs.com/ProofpointCareers	Proofpoint
+https://qualys.wd5.myworkdayjobs.com/Careers	Qualys
+https://riderlevettbucknall.recruitee.com	Rider Levett Bucknall
+https://sans.pinpointhq.com	SANS Institute
+https://sartorius.wd3.myworkdayjobs.com/sartoriuscareers	Sartorius
+https://saudigeophysical.recruitee.com	SAUDI GEOPHYSICAL CONSULTING OFFICE (A Sole Proprietorship)
+https://shift4payments.wd108.myworkdayjobs.com/Shift4_External_CareerSite	Shift4
+https://smithnephew.wd5.myworkdayjobs.com/External	Smith+Nephew
+https://speedeedelivery.applicantpro.com/jobs/	Spee-Dee Delivery Service
+https://sulzer.wd502.myworkdayjobs.com/SulzerJobs	Sulzer
+https://surbanajurong.wd3.myworkdayjobs.com/SJ_Careers	Surbana Jurong
+https://synapseanalytics.recruitee.com	Synapse Analytics
+https://synechron.wd1.myworkdayjobs.com/SynechronCareers	Synechron
+https://tabby.pinpointhq.com	Tabby
+https://takwene.breezy.hr	Takwene
+https://theapexgroup.wd3.myworkdayjobs.com/apexgroupcareers	Apex Group Limited
+https://trellix.wd1.myworkdayjobs.com/EnterpriseCareers	Trellix
+https://unifonic.recruitee.com	Unifonic
+https://unilever.wd3.myworkdayjobs.com/Unilever_Experienced_Professionals	Unilever
+https://vald.breezy.hr	VALD
+https://vanderlande.wd3.myworkdayjobs.com/careers	Vanderlande
+https://vantive.wd108.myworkdayjobs.com/Vantive	Vantive
+https://visa.wd5.myworkdayjobs.com/Visa	Visa
+https://winlandfoods.wd1.myworkdayjobs.com/External	Winland Foods

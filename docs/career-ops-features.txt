@@ -1,0 +1,156 @@
+CAREER-OPS — WHAT IT HAS THAT JOB-FINDER DOES NOT
+Checked from the career-ops code (github.com/career-ops-hq/career-ops, commit 0a5af57, 25 Nov 2026)
+Licence: code = MIT (free to copy, keep the copyright notice)
+         company list (employers/) = CC BY 4.0 (free to copy, must credit career-ops)
+         the name "career-ops" is a trademark, so don't use it as the name of your tool
+
+======================================================================
+1. COMPANY LIST  (the "thousands of companies")
+======================================================================
+43,173 companies. Each one is a link to that company's own careers page
+on a hiring system. No jobs are stored in the list, only the links.
+
+  greenhouse        6,529     teamtailor        2,721
+  join              6,201     lever             2,042
+  personio          4,048     recruitee         1,950
+  ashby             3,845     breezy            1,755
+  workday           3,447     smartrecruiters   1,580
+  workable          3,145     applicantpro      1,272
+  jazzhr            3,087     pinpoint            841
+  rippling            345     homerun             283
+  successfactors       40     phenom               26
+  oraclecloud          16
+
+IMPORTANT: the list does NOT say which country a company is in.
+("countries" field exists but is empty for all 43,173 rows.)
+So to find e.g. Singapore jobs, every board must be read and jobs
+filtered by their location. You need code for that.
+
+job-finder today: about 20 companies per country (companies/<country>.md)
+plus your own picks in config/companies.md.
+
+======================================================================
+2. HIRING SYSTEMS (career page readers)
+======================================================================
+job-finder already has (20):
+  greenhouse lever ashby workday smartrecruiters workable recruitee
+  teamtailor personio bamboohr breezy pinpoint rippling gem eightfold
+  oracle freshteam jobscore jazzhr jobvite
+
+career-ops has these extra ones:
+  adp-myjobs adp-workforcenow applicantpro applitrack avature beesite
+  bizneo careerpuck clearcompany comeet csod (Cornerstone) darwinbox
+  dover eploy factorial feishu-jobs flowxtra hibob hirehive hiringroom
+  homerun icims inhire inrecruiting jibeapply join keka kula mokahr
+  neogov pageup paycom paylocity peoplesoft phenom polymer prevueaps
+  radancy rexx schoolspring softgarden successfactors
+  successfactors-classic taleez talentlink taleo trakstar turbohire
+  ultipro velorahr viterbit zoho-recruit
+
+  Useful for Europe / US / Australia: icims, taleo, successfactors,
+  phenom, avature, csod, paylocity, ultipro, adp, pageup (Australia),
+  softgarden + rexx (Germany), join (Germany/Europe), hibob, factorial.
+  Useful for India: darwinbox, keka, turbohire, zoho-recruit.
+
+======================================================================
+3. BIG COMPANIES WITH THEIR OWN CAREERS SITE (one reader each)
+======================================================================
+  amazon apple google ibm goldman atlassian notion deel bolt
+  alibaba tencent meituan garena dassault deutschebahn aldi-nord
+  rheinmetall hecklerkoch tkms bwi
+
+======================================================================
+4. JOB BOARDS BY COUNTRY / REGION
+======================================================================
+  Germany        arbeitsagentur (government), germantechjobs,
+                 arbeitnow (job-finder has this), interamt (public sector)
+  Poland         justjoin, nofluffjobs, bulldogjob, solidjobs
+  Czechia        jobscz, pracecz
+  Portugal       itjobs, landingjobs
+  Spain          manfred
+  France         wttj (Welcome to the Jungle)
+  Sweden         platsbanken (government)
+  Belgium        vdab (government)
+  Nordics        thehub
+  Turkey         kariyer
+  UK             tes (schools)
+  USA            builtin, themuse, neogov (government), higheredjobs,
+                 schoolspring, applitrack, redrover (schools)
+  Canada         jobbankca (government)
+  Australia/NZ   seek
+  Singapore      mycareersfuture, jobstreet, glints, techinasia
+  Philippines    kalibrr
+  Vietnam        itviec, careerviet, topdev
+  Taiwan         yourator
+  Latin America  computrabajo, getonbrd, magneto, occ (Mexico),
+                 torre, gupy (Brazil)
+  Africa         senjob (Senegal)
+  Other          dayforce, joinup, collage
+
+======================================================================
+5. REMOTE / GLOBAL FEEDS
+======================================================================
+job-finder already has: remoteok remotive arbeitnow himalayas jobicy
+                         weworkremotely hackernews
+
+career-ops extra: 4dayweek agentic-jobs cryptocurrencyjobs echojobs
+  generalist-world jobspresso larajobs nodesk pythonorg remote-com
+  remotli startup-jobs workingnomads wellfound a16z-speedrun-talent
+  consider getro (startup / VC portfolio job boards)
+
+======================================================================
+6. GENERIC READERS (work on many sites)
+======================================================================
+  sitemap           reads a site's sitemap for job pages
+  wp-job-manager    any WordPress site using the WP Job Manager plugin
+  telegram-channel  public Telegram job channels
+  (job-finder has: a schema.org reader for any page with job data)
+
+======================================================================
+7. CV DESIGN THEMES
+======================================================================
+  default      clean ATS-safe layout
+  modern       big name, coloured bar headings, tinted summary box
+               -> product / tech roles
+  compact      small type, labels in a left column
+               -> squeeze 2 pages into 1
+  executive    serif font, centred header, no colour
+               -> banks, funds, old-style companies
+  leadership   short leadership summary + skills block before jobs
+               -> senior roles
+  jake         copy of the popular "Jake's Resume" layout
+               -> engineering roles
+  resume       US-style "Resume" (1–2 pages, no certifications)
+  zh-minimal   minimal Chinese layout
+  LaTeX        Overleaf-style .tex CV (needs a LaTeX engine)
+  LaTeX CJK    Chinese / Japanese / Korean LaTeX CV
+  cover letter one HTML template
+  Canva        the docs mention Canva as an option
+
+  Plus: colours, font, font size and margins can be changed
+  (theme-style).
+
+job-finder today: one style per country (DE Lebenslauf, US 1-page,
+UK, SG, UAE, IN) with fact and ATS checks. It doesn't have named
+themes like the ones above.
+
+======================================================================
+8. WHAT career-ops NEEDS TO RUN (if copied as-is)
+======================================================================
+  Node.js 22.13+ and Playwright (Chromium). job-finder is Python.
+  So the code can't just be dropped in. The readers must be
+  rewritten in Python, or the company list used as data only.
+
+======================================================================
+9. NOW IN JOB-FINDER (added 25 Nov 2026)
+======================================================================
+  [done] Company list: 42,801 companies imported (data/registry/), 42,735
+         readable. Sorted by country every night (scripts/sort_registry.py).
+  [done] Hiring systems: + ats_more.py (12 enterprise) + ats_more2.py (18 smaller)
+  [done] Country job sites + extra remote feeds: scripts/boards_more.py
+         (seek and themuse are blocked from this server's IP; they're marked
+         "failed" and the run carries on)
+  [done] CV themes: default, modern, compact, executive, leadership, jake
+         (make_pdf.py --theme). Not added: LaTeX, Chinese/CJK, Canva.
+  [done] Parallel daily run, every day 07:00 + nightly sort 02:00
+         (install with: sudo bash scripts/install_timers.sh)

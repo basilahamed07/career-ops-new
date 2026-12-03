@@ -1,0 +1,15 @@
+[Unit]
+Description=Job finder Gmail read-only status sync
+After=network-online.target
+Wants=network-online.target
+OnFailure=kit-notify@%n.service
+
+[Service]
+Type=oneshot
+User=__USER__
+WorkingDirectory=__KIT__
+Environment=HOME=__HOME__
+Environment=PATH=__HOME__/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 __KIT__/scripts/sync_gmail_all.py
+TimeoutStartSec=5m
+Nice=10

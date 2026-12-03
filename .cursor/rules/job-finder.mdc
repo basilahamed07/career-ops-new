@@ -1,0 +1,10 @@
+---
+description: JOB FINDER kit rules — read AGENTS.md first
+alwaysApply: true
+---
+Follow `AGENTS.md` at the project root for every request. Steps are in `modes/`, settings in
+`config/profile.yml`, country rules in `countries/`, scrapers in `providers/`, scripts in `scripts/`.
+
+**First thing in every session:** run `python3 scripts/setup.py state`. If it says NEW USER or SET UP NOT FINISHED, start the
+onboarding at once (`docs/GETTING-STARTED.md` section 7): ask one question at a time in plain words, use free sources by default,
+never open `.env`. Do not wait to be told "set me up".

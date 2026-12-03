@@ -1,0 +1,9 @@
+[Unit]
+Description=Job finder — send a phone alert when %i fails or is stopped (e.g. timeout)
+
+[Service]
+Type=oneshot
+User=__USER__
+WorkingDirectory=__KIT__
+# NOTIFY_URL comes from .env (e.g. https://ntfy.sh/your-secret-topic). No URL set = nothing is sent.
+ExecStart=/usr/bin/bash -c 'set -a; [ -f ./.env ] && . ./.env; [ -n "$$NOTIFY_URL" ] && curl -fsS -m 15 -d "job-finder: %i failed or was stopped (timeout?). On the server: journalctl -u %i -n 50" "$$NOTIFY_URL" || true'

@@ -1,0 +1,7 @@
+{"_about": "Time zone of each country's job market, used by scripts/best_time.py. Add a line for any new countries/<id>.md. Unknown countries are read as UTC.",
+ "australia": "Australia/Sydney", "canada": "America/Toronto", "france": "Europe/Paris", "germany": "Europe/Berlin",
+ "india": "Asia/Kolkata", "ireland": "Europe/Dublin", "italy": "Europe/Rome", "japan": "Asia/Tokyo",
+ "luxembourg": "Europe/Luxembourg", "netherlands": "Europe/Amsterdam", "poland": "Europe/Warsaw",
+ "portugal": "Europe/Lisbon", "saudi": "Asia/Riyadh", "singapore": "Asia/Singapore", "spain": "Europe/Madrid",
+ "sweden": "Europe/Stockholm", "switzerland": "Europe/Zurich", "uae": "Asia/Dubai", "uk": "Europe/London",
+ "usa": "America/New_York"}

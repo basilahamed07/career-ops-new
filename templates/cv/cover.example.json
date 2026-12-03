@@ -1,0 +1,14 @@
+{
+  "_about": "Example cover letter input for scripts/make_pdf.py. Greeting, closing and layout come from the country style unless you set them here.",
+  "language": "en",
+  "role": "AI Engineer",
+  "to": {"name": "", "company": "Beispiel GmbH", "address": ["Musterstraße 1", "10115 Berlin", "Germany"]},
+  "place": "Chennai",
+  "date": "",
+  "paragraphs": [
+    "I am applying for the AI Engineer role at Beispiel GmbH. Your work on document intelligence for insurers matches what I have built for the last three years.",
+    "At Example Tech I built a RAG assistant over 12,000 policy documents with Amazon Bedrock and LangChain, now used by 400 employees, and designed agentic workflows that cut invoice processing time by 60%.",
+    "I would bring production experience with LLM agents, Python integrations and AWS. I am eligible for the EU Blue Card and my notice period is 60 days.",
+    "I would welcome the chance to discuss how I can help your team."
+  ]
+}

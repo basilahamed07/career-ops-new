@@ -1,0 +1,19 @@
+[Unit]
+Description=Job finder daily run
+After=network-online.target
+Wants=network-online.target
+# phone alert (NOTIFY_URL in .env) when the run fails, crashes or is killed by the time limit
+OnFailure=kit-notify@%n.service
+
+[Service]
+Type=oneshot
+User=__USER__
+WorkingDirectory=__KIT__
+Environment=HOME=__HOME__
+# __HOME__/.local/bin first: that is where the Claude Code installer puts `claude` (the one you log in with)
+Environment=PATH=__HOME__/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/bash __KIT__/scripts/run_daily.sh
+# safety net for the whole run: collection (careers budget + 10 min per batch of countries), Apify,
+# then one Claude run per country (CLAUDE_TIMEOUT, default 50m each). Raise it for many countries.
+TimeoutStartSec=6h
+Nice=10

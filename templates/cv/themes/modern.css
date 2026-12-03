@@ -1,0 +1,35 @@
+
+/* ── theme: modern ─────────────────────────────────────────────────────────
+   Look ported from career-ops templates/cv-template.modern.html (MIT).
+   Contemporary tech look: big name, accent bar before each heading, a tinted
+   summary panel, role titles in the accent colour. Single column; colour is
+   decoration only, so the text order stays top-to-bottom for ATS.
+   Layered on top of the country style — make_pdf.py re-applies the country
+   rules (paper size, German tabular grid, photo box) after this file. */
+body.theme-modern {
+  --accent: hsl(258, 62%, 48%);
+  font-family: "Liberation Sans", "Helvetica Neue", Arial, "DejaVu Sans", sans-serif;
+  font-size: 9.9pt; line-height: 1.45; color: #16181d;
+  font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "dlig" 0;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.theme-modern h1 { font-size: 24pt; font-weight: 700; letter-spacing: -0.02em; color: #0d0f13; line-height: 1.05; }
+.theme-modern .headline { font-size: 12.5pt; font-weight: 600; color: var(--accent); margin: 3px 0 2px 0; }
+.theme-modern .contact { font-size: 8.8pt; color: #565e6b; }
+.theme-modern .contact span + span::before { content: "\00a0| "; color: #c6ccd4; }
+.theme-modern .rule { width: 34px; height: 3px; background: var(--accent); border-radius: 2px; margin: 6px 0 10px 0; }
+.theme-modern h2 { font-size: 9.6pt; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #0d0f13;
+  border-bottom: none; border-left: 3px solid var(--accent); padding: 0 0 0 7px; margin: 13px 0 7px 0; }
+.theme-modern p.summary { background: #f7f6fd; border-left: 2px solid var(--accent); padding: 6px 9px; color: #262b33; }
+.theme-modern .entry { padding-left: 9px; border-left: 1px solid #e6e3f4; margin-bottom: 9px; }
+.theme-modern .title { font-size: 10.6pt; font-weight: 600; color: var(--accent); }
+.theme-modern .org { font-weight: 700; color: #0d0f13; }
+.theme-modern .when { font-size: 8.6pt; font-weight: 600; color: #6b7280; }
+.theme-modern .about { color: #55606d; font-size: 9pt; }
+.theme-modern .gname { color: #0d0f13; }
+.theme-modern li::marker { color: var(--accent); }
+.theme-modern .skills div { padding-bottom: 2px; border-bottom: 0.5px solid #f0f1f4; }
+.theme-modern .skills div:last-child { border-bottom: none; }
+.theme-modern .skills strong { color: var(--accent); }
+/* German tabular layout: keep the date column, drop the side line */
+.theme-modern.layout-tabular .entry { padding-left: 0; border-left: none; }

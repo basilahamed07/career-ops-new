@@ -1,0 +1,14 @@
+# Install with:  python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
+# The daily search needs only Python 3.10+ and PyYAML. The rest is optional (see README.md).
+
+PyYAML>=6          # settings files (needed by the website and the people pages)
+
+# Website with logins (webapp/app.py). Skip if you only read reports/ and site/index.html.
+Flask>=2.0
+
+# CV and cover-letter PDFs (scripts/make_pdf.py). Pick ONE of these, or install Chrome/Chromium/Edge instead:
+weasyprint>=60     # needs the system library "pango": Ubuntu: sudo apt install libpango-1.0-0 libpangoft2-1.0-0
+# playwright>=1.40 # alternative: pip install playwright && playwright install chromium
+
+# Optional: read PDF resumes in more cases
+# pypdf>=4

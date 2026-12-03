@@ -1,0 +1,2 @@
+Run the quick first-pass scoring for country: {{COUNTRY}}, date: {{DATE}}.
+Read modes/bulk-score.md and follow it exactly. Nobody can answer questions. Do not apply to anything.

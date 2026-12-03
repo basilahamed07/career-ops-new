@@ -1,0 +1,12 @@
+[Unit]
+Description=Job finder — run every day
+
+[Timer]
+# 07:00 Asia/Kolkata, Mon–Fri. Set by: python3 scripts/setup.py set-time (the nightly sort runs 5 h before the daily run).
+# Apply with: sudo bash scripts/install_timers.sh
+OnCalendar=Mon..Fri 07:00 Asia/Kolkata
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

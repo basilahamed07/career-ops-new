@@ -1,0 +1,2 @@
+Run the unattended daily job for country: {{COUNTRY}}. Today's run date is {{DATE}}: use it as <today> in every file name.
+Read modes/unattended.md and follow it exactly. Nobody can answer questions. Do not apply to anything.

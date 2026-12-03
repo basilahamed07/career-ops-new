@@ -1,0 +1,904 @@
+{
+  "_about": "CV + cover-letter rules per country, used by scripts/make_pdf.py, scripts/cv_quality.py and modes/tailor-cv.md. 'personal' lists which personal-detail fields from cv.json are SHOWN for that country (others are hidden even if filled). photo: no | optional (shown if cv.json has one). Quality rules: max_pages_by_years = [{max_years, pages}], first match on the person's years wins (<=3 years = 1 page), else max_pages; bullets_per_role = {recent: [min,max], older: [min,max]} (recent = still working there or ended within 3 years); bold_ratio = [min,max] share of bullet+summary characters inside **bold**; projects_max = most projects to list; spelling = British English | American English. Readers default when a field is missing.",
+  "default": {
+    "label": "International",
+    "paper": "A4",
+    "max_pages": 2,
+    "max_pages_by_years": [
+      {
+        "max_years": 3,
+        "pages": 1
+      },
+      {
+        "max_years": 10,
+        "pages": 2
+      }
+    ],
+    "bullets_per_role": {
+      "recent": [
+        3,
+        6
+      ],
+      "older": [
+        1,
+        3
+      ]
+    },
+    "bold_ratio": [
+      0.03,
+      0.1
+    ],
+    "projects_max": 2,
+    "photo": "no",
+    "layout": "classic",
+    "personal": [],
+    "date_format": "Mon YYYY",
+    "present": "Present",
+    "spelling": "neutral English",
+    "doc_title": "",
+    "cover": {
+      "style": "standard",
+      "greeting": "Dear Hiring Manager,",
+      "greeting_named": "Dear {name},",
+      "closing": "Best regards,",
+      "date_position": "top"
+    },
+    "notes": [
+      "Single column, standard headings, no tables/icons/images for text.",
+      "Reverse chronological order."
+    ]
+  },
+  "singapore": {
+    "label": "Singapore",
+    "paper": "A4",
+    "max_pages": 2,
+    "max_pages_by_years": [
+      {
+        "max_years": 3,
+        "pages": 1
+      },
+      {
+        "max_years": 10,
+        "pages": 2
+      }
+    ],
+    "bullets_per_role": {
+      "recent": [
+        3,
+        6
+      ],
+      "older": [
+        1,
+        3
+      ]
+    },
+    "bold_ratio": [
+      0.03,
+      0.1
+    ],
+    "projects_max": 2,
+    "photo": "no",
+    "layout": "classic",
+    "personal": [
+      "nationality",
+      "visa_status",
+      "notice_period"
+    ],
+    "date_format": "Mon YYYY",
+    "present": "Present",
+    "spelling": "British English",
+    "cover": {
+      "style": "standard",
+      "greeting": "Dear Hiring Manager,",
+      "greeting_named": "Dear {name},",
+      "closing": "Best regards,",
+      "date_position": "top"
+    },
+    "notes": [
+      "Recruiters expect nationality and work-pass status (e.g. 'Requires Employment Pass').",
+      "State notice period; expected salary only if the form asks.",
+      "Photo not needed."
+    ]
+  },
+  "india": {
+    "label": "India",
+    "paper": "A4",
+    "max_pages": 2,
+    "max_pages_by_years": [
+      {
+        "max_years": 3,
+        "pages": 1
+      },
+      {
+        "max_years": 10,
+        "pages": 2
+      }
+    ],
+    "bullets_per_role": {
+      "recent": [
+        3,
+        6
+      ],
+      "older": [
+        1,
+        3
+      ]
+    },
+    "bold_ratio": [
+      0.03,
+      0.1
+    ],
+    "projects_max": 2,
+    "photo": "no",
+    "layout": "classic",
+    "personal": [
+      "notice_period"
+    ],
+    "date_format": "Mon YYYY",
+    "present": "Present",
+    "spelling": "British English",
+    "cover": {
+      "style": "standard",
+      "greeting": "Dear Hiring Manager,",
+      "greeting_named": "Dear {name},",
+      "closing": "Best regards,",
+      "date_position": "top"
+    },
+    "notes": [
+      "Notice period and current location matter to Indian recruiters.",
+      "Skip date of birth, marital status, father's name and photo — not needed for tech roles."
+    ]
+  },
+  "uae": {
+    "label": "UAE",
+    "paper": "A4",
+    "max_pages": 2,
+    "max_pages_by_years": [
+      {
+        "max_years": 3,
+        "pages": 1
+      },
+      {
+        "max_years": 10,
+        "pages": 2
+      }
+    ],
+    "bullets_per_role": {
+      "recent": [
+        3,
+        6
+      ],
+      "older": [
+        1,
+        3
+      ]
+    },
+    "bold_ratio": [
+      0.03,
+      0.1
+    ],
+    "projects_max": 2,
+    "photo": "optional",
+    "layout": "classic",
+    "personal": [
+      "nationality",
+      "visa_status",
+      "notice_period",
+      "languages"
+    ],
+    "date_format": "Mon YYYY",
+    "present": "Present",
+    "spelling": "British English",
+    "cover": {
+      "style": "standard",
+      "greeting": "Dear Hiring Manager,",
+      "greeting_named": "Dear {name},",
+      "closing": "Kind regards,",
+      "date_position": "top"
+    },
+    "notes": [
+      "Nationality, visa status ('Will require employment visa') and notice period are expected.",
+      "A professional photo is common but optional.",
+      "Languages help (English, Arabic, Hindi/Urdu, others)."
+    ]
+  },
+  "germany": {
+    "label": "Germany (Lebenslauf)",
+    "paper": "A4",
+    "max_pages": 2,
+    "max_pages_by_years": [
+      {
+        "max_years": 3,
+        "pages": 1
+      },
+      {
+        "max_years": 10,
+        "pages": 2
+      }
+    ],
+    "bullets_per_role": {
+      "recent": [
+        3,
+        6
+      ],
+      "older": [
+        1,
+        3
+      ]
+    },
+    "bold_ratio": [
+      0.03,
+      0.1
+    ],
+    "projects_max": 2,
+    "photo": "optional",
+    "layout": "tabular",
+    "personal": [
+      "date_of_birth",
+      "nationality",
+      "visa_status",
+      "languages"
+    ],
+    "date_format": "MM/YYYY",
+    "present": {
+      "en": "present",
+      "de": "heute"
+    },
+    "spelling": "German if the job ad is German, else English",
+    "doc_title": {
+      "en": "Curriculum Vitae",
+      "de": "Lebenslauf"
+    },
+    "sign_off": true,
+    "cover": {
+      "style": "din5008",
+      "greeting": {
+        "en": "Dear Sir or Madam,",
+        "de": "Sehr geehrte Damen und Herren,"
+      },
+      "greeting_named": {
+        "en": "Dear {name},",
+        "de": "Sehr geehrte/r {name},"
+      },
+      "closing": {
+        "en": "Kind regards",
+        "de": "Mit freundlichen Grüßen"
+      },
+      "subject_prefix": {
+        "en": "Application as",
+        "de": "Bewerbung als"
+      },
+      "date_position": "right"
+    },
+    "notes": [
+      "Tabular Lebenslauf: dates in a left column, details right.",
+      "Photo and date of birth are optional (anti-discrimination law), but still common.",
+      "Language levels in CEFR (A1–C2).",
+      "Ends with place, date and signature line.",
+      "Cover letter (Anschreiben) uses the DIN 5008 business-letter layout, max 1 page."
+    ]
+  },
+  "uk": {
+    "label": "United Kingdom",
+    "paper": "A4",
+    "max_pages": 2,
+    "max_pages_by_years": [
+      {
+        "max_years": 3,
+        "pages": 1
+      },
+      {
+        "max_years": 10,
+        "pages": 2
+      }
+    ],
+    "bullets_per_role": {
+      "recent": [
+        3,
+        6
+      ],
+      "older": [
+        1,
+        3
+      ]
+    },
+    "bold_ratio": [
+      0.03,
+      0.1
+    ],
+    "projects_max": 2,
+    "photo": "no",
+    "layout": "classic",
+    "personal": [
+      "visa_status"
+    ],
+    "date_format": "Mon YYYY",
+    "present": "Present",
+    "spelling": "British English (organise, programme, optimise)",
+    "doc_title": "",
+    "cover": {
+      "style": "uk",
+      "greeting": "Dear Hiring Manager,",
+      "greeting_named": "Dear {name},",
+      "closing": "Kind regards,",
+      "closing_named": "Yours sincerely,",
+      "date_position": "top"
+    },
+    "notes": [
+      "No photo, date of birth, nationality or marital status (UK equality law).",
+      "A one-line right-to-work note is fine, e.g. 'Requires Skilled Worker visa sponsorship'."
+    ]
+  },
+  "usa": {
+    "label": "United States (résumé)",
+    "paper": "Letter",
+    "max_pages": 1,
+    "max_pages_by_years": [
+      {
+        "max_years": 3,
+        "pages": 1
+      },
+      {
+        "max_years": 10,
+        "pages": 1
+      },
+      {
+        "max_years": 99,
+        "pages": 2
+      }
+    ],
+    "bullets_per_role": {
+      "recent": [
+        3,
+        6
+      ],
+      "older": [
+        1,
+        3
+      ]
+    },
+    "bold_ratio": [
+      0.03,
+      0.1
+    ],
+    "projects_max": 2,
+    "photo": "no",
+    "layout": "classic",
+    "personal": [],
+    "date_format": "Mon YYYY",
+    "present": "Present",
+    "spelling": "American English (organize, program, optimize)",
+    "doc_title": "",
+    "cover": {
+      "style": "us",
+      "greeting": "Dear Hiring Manager,",
+      "greeting_named": "Dear {name},",
+      "closing": "Sincerely,",
+      "date_position": "top"
+    },
+    "notes": [
+      "One page for under ~10 years of experience (2 at most).",
+      "No photo, date of birth, nationality, marital status or full address — city/state only.",
+      "Work authorisation goes in the application form, not on the résumé."
+    ]
+  },
+  "canada": {
+    "label": "Canada (résumé)",
+    "paper": "Letter",
+    "max_pages": 2,
+    "max_pages_by_years": [
+      {
+        "max_years": 3,
+        "pages": 1
+      },
+      {
+        "max_years": 10,
+        "pages": 2
+      }
+    ],
+    "bullets_per_role": {
+      "recent": [
+        3,
+        6
+      ],
+      "older": [
+        1,
+        3
+      ]
+    },
+    "bold_ratio": [
+      0.03,
+      0.1
+    ],
+    "projects_max": 2,
+    "photo": "no",
+    "layout": "classic",
+    "personal": [],
+    "date_format": "Mon YYYY",
+    "present": "Present",
+    "spelling": "American English (organize, program, optimize; Canadian colour/centre also fine)",
+    "doc_title": "",
+    "cover": {
+      "style": "us",
+      "greeting": "Dear Hiring Manager,",
+      "greeting_named": "Dear {name},",
+      "closing": "Sincerely,",
+      "date_position": "top"
+    },
+    "notes": [
+      "No photo, date of birth, nationality or marital status.",
+      "2 pages max; Letter paper."
+    ]
+  },
+  "australia": {
+    "label": "Australia (resume)",
+    "paper": "A4",
+    "max_pages": 3,
+    "max_pages_by_years": [
+      {
+        "max_years": 3,
+        "pages": 1
+      },
+      {
+        "max_years": 10,
+        "pages": 2
+      },
+      {
+        "max_years": 99,
+        "pages": 3
+      }
+    ],
+    "bullets_per_role": {
+      "recent": [
+        3,
+        6
+      ],
+      "older": [
+        1,
+        3
+      ]
+    },
+    "bold_ratio": [
+      0.03,
+      0.1
+    ],
+    "projects_max": 2,
+    "photo": "no",
+    "layout": "classic",
+    "personal": [
+      "visa_status"
+    ],
+    "date_format": "Mon YYYY",
+    "present": "Present",
+    "spelling": "British English",
+    "doc_title": "",
+    "cover": {
+      "style": "standard",
+      "greeting": "Dear Hiring Manager,",
+      "greeting_named": "Dear {name},",
+      "closing": "Kind regards,",
+      "date_position": "top"
+    },
+    "notes": [
+      "2–3 pages are normal.",
+      "No photo or date of birth.",
+      "State visa status / sponsorship need clearly."
+    ]
+  },
+  "ireland": {
+    "label": "Ireland",
+    "paper": "A4",
+    "max_pages": 2,
+    "max_pages_by_years": [
+      {
+        "max_years": 3,
+        "pages": 1
+      },
+      {
+        "max_years": 10,
+        "pages": 2
+      }
+    ],
+    "bullets_per_role": {
+      "recent": [
+        3,
+        6
+      ],
+      "older": [
+        1,
+        3
+      ]
+    },
+    "bold_ratio": [
+      0.03,
+      0.1
+    ],
+    "projects_max": 2,
+    "photo": "no",
+    "layout": "classic",
+    "personal": [
+      "visa_status"
+    ],
+    "date_format": "Mon YYYY",
+    "present": "Present",
+    "spelling": "British English",
+    "doc_title": "",
+    "cover": {
+      "style": "uk",
+      "greeting": "Dear Hiring Manager,",
+      "greeting_named": "Dear {name},",
+      "closing": "Kind regards,",
+      "closing_named": "Yours sincerely,",
+      "date_position": "top"
+    },
+    "notes": [
+      "No photo or date of birth.",
+      "Mention Critical Skills Employment Permit eligibility if relevant."
+    ]
+  },
+  "netherlands": {
+    "label": "Netherlands",
+    "paper": "A4",
+    "max_pages": 2,
+    "max_pages_by_years": [
+      {
+        "max_years": 3,
+        "pages": 1
+      },
+      {
+        "max_years": 10,
+        "pages": 2
+      }
+    ],
+    "bullets_per_role": {
+      "recent": [
+        3,
+        6
+      ],
+      "older": [
+        1,
+        3
+      ]
+    },
+    "bold_ratio": [
+      0.03,
+      0.1
+    ],
+    "projects_max": 2,
+    "photo": "optional",
+    "layout": "classic",
+    "personal": [
+      "nationality",
+      "visa_status",
+      "languages"
+    ],
+    "date_format": "Mon YYYY",
+    "present": "Present",
+    "spelling": "British English",
+    "doc_title": "",
+    "cover": {
+      "style": "standard",
+      "greeting": "Dear Hiring Manager,",
+      "greeting_named": "Dear {name},",
+      "closing": "Kind regards,",
+      "date_position": "top"
+    },
+    "notes": [
+      "Short and direct; 1–2 pages.",
+      "Photo optional.",
+      "Mention that the employer must be an IND recognised sponsor for your permit."
+    ]
+  },
+  "france": {
+    "label": "France",
+    "paper": "A4",
+    "max_pages": 2,
+    "max_pages_by_years": [
+      {
+        "max_years": 3,
+        "pages": 1
+      },
+      {
+        "max_years": 10,
+        "pages": 2
+      }
+    ],
+    "bullets_per_role": {
+      "recent": [
+        3,
+        6
+      ],
+      "older": [
+        1,
+        3
+      ]
+    },
+    "bold_ratio": [
+      0.03,
+      0.1
+    ],
+    "projects_max": 2,
+    "photo": "optional",
+    "layout": "classic",
+    "personal": [
+      "nationality",
+      "visa_status",
+      "languages"
+    ],
+    "date_format": "Mon YYYY",
+    "present": "Present",
+    "spelling": "British English",
+    "doc_title": "",
+    "cover": {
+      "style": "standard",
+      "greeting": "Dear Hiring Manager,",
+      "greeting_named": "Dear {name},",
+      "closing": "Kind regards,",
+      "date_position": "top"
+    },
+    "notes": [
+      "1 page for juniors, 2 max.",
+      "Write in French when the ad is in French.",
+      "Photo optional, still common."
+    ]
+  },
+  "switzerland": {
+    "label": "Switzerland",
+    "paper": "A4",
+    "max_pages": 2,
+    "max_pages_by_years": [
+      {
+        "max_years": 3,
+        "pages": 1
+      },
+      {
+        "max_years": 10,
+        "pages": 2
+      }
+    ],
+    "bullets_per_role": {
+      "recent": [
+        3,
+        6
+      ],
+      "older": [
+        1,
+        3
+      ]
+    },
+    "bold_ratio": [
+      0.03,
+      0.1
+    ],
+    "projects_max": 2,
+    "photo": "optional",
+    "layout": "tabular",
+    "personal": [
+      "date_of_birth",
+      "nationality",
+      "visa_status",
+      "languages"
+    ],
+    "date_format": "MM/YYYY",
+    "present": "Present",
+    "spelling": "British English",
+    "doc_title": "",
+    "cover": {
+      "style": "din5008",
+      "greeting": "Dear Sir or Madam,",
+      "greeting_named": "Dear {name},",
+      "closing": "Kind regards",
+      "subject_prefix": "Application as",
+      "date_position": "right"
+    },
+    "notes": [
+      "Similar to German style: tabular, photo common, personal details incl. permit status.",
+      "Languages with CEFR levels."
+    ]
+  },
+  "japan": {
+    "label": "Japan (English CV)",
+    "paper": "A4",
+    "max_pages": 2,
+    "max_pages_by_years": [
+      {
+        "max_years": 3,
+        "pages": 1
+      },
+      {
+        "max_years": 10,
+        "pages": 2
+      }
+    ],
+    "bullets_per_role": {
+      "recent": [
+        3,
+        6
+      ],
+      "older": [
+        1,
+        3
+      ]
+    },
+    "bold_ratio": [
+      0.03,
+      0.1
+    ],
+    "projects_max": 2,
+    "photo": "no",
+    "layout": "classic",
+    "personal": [
+      "nationality",
+      "visa_status",
+      "languages"
+    ],
+    "date_format": "Mon YYYY",
+    "present": "Present",
+    "spelling": "American English",
+    "doc_title": "",
+    "cover": {
+      "style": "standard",
+      "greeting": "Dear Hiring Manager,",
+      "greeting_named": "Dear {name},",
+      "closing": "Best regards,",
+      "date_position": "top"
+    },
+    "notes": [
+      "International/English-speaking companies accept an English CV.",
+      "Japanese firms may ask for a rirekisho (fixed form) — not generated here.",
+      "Mention Japanese level (JLPT) if any."
+    ]
+  },
+  "saudi": {
+    "label": "Saudi Arabia",
+    "paper": "A4",
+    "max_pages": 2,
+    "max_pages_by_years": [
+      {
+        "max_years": 3,
+        "pages": 1
+      },
+      {
+        "max_years": 10,
+        "pages": 2
+      }
+    ],
+    "bullets_per_role": {
+      "recent": [
+        3,
+        6
+      ],
+      "older": [
+        1,
+        3
+      ]
+    },
+    "bold_ratio": [
+      0.03,
+      0.1
+    ],
+    "projects_max": 2,
+    "photo": "optional",
+    "layout": "classic",
+    "personal": [
+      "nationality",
+      "visa_status",
+      "notice_period",
+      "languages"
+    ],
+    "date_format": "Mon YYYY",
+    "present": "Present",
+    "spelling": "American English",
+    "doc_title": "",
+    "cover": {
+      "style": "standard",
+      "greeting": "Dear Hiring Manager,",
+      "greeting_named": "Dear {name},",
+      "closing": "Kind regards,",
+      "date_position": "top"
+    },
+    "notes": [
+      "Like UAE: nationality, visa status and notice period expected; photo common."
+    ]
+  },
+  "poland": {
+    "label": "Poland",
+    "paper": "A4",
+    "max_pages": 2,
+    "max_pages_by_years": [
+      {
+        "max_years": 3,
+        "pages": 1
+      },
+      {
+        "max_years": 10,
+        "pages": 2
+      }
+    ],
+    "bullets_per_role": {
+      "recent": [
+        3,
+        6
+      ],
+      "older": [
+        1,
+        3
+      ]
+    },
+    "bold_ratio": [
+      0.03,
+      0.1
+    ],
+    "projects_max": 2,
+    "photo": "no",
+    "layout": "classic",
+    "personal": [
+      "languages"
+    ],
+    "date_format": "Mon YYYY",
+    "present": "Present",
+    "spelling": "British English",
+    "doc_title": "",
+    "cover": {
+      "style": "standard",
+      "greeting": "Dear Hiring Manager,",
+      "greeting_named": "Dear {name},",
+      "closing": "Kind regards,",
+      "date_position": "top"
+    },
+    "notes": [
+      "Polish employers often expect a GDPR consent clause at the bottom of the CV (add it if the ad asks)."
+    ]
+  },
+  "italy": {
+    "label": "Italy",
+    "paper": "A4",
+    "max_pages": 2,
+    "max_pages_by_years": [
+      {
+        "max_years": 3,
+        "pages": 1
+      },
+      {
+        "max_years": 10,
+        "pages": 2
+      }
+    ],
+    "bullets_per_role": {
+      "recent": [
+        3,
+        6
+      ],
+      "older": [
+        1,
+        3
+      ]
+    },
+    "bold_ratio": [
+      0.03,
+      0.1
+    ],
+    "projects_max": 2,
+    "photo": "optional",
+    "layout": "classic",
+    "personal": [
+      "nationality",
+      "languages"
+    ],
+    "date_format": "Mon YYYY",
+    "present": "Present",
+    "spelling": "British English",
+    "doc_title": "",
+    "cover": {
+      "style": "standard",
+      "greeting": "Dear Hiring Manager,",
+      "greeting_named": "Dear {name},",
+      "closing": "Kind regards,",
+      "date_position": "top"
+    },
+    "notes": [
+      "Italian employers often expect a data-processing consent line (GDPR) at the bottom.",
+      "Write in Italian if the ad is Italian."
+    ]
+  }
+}

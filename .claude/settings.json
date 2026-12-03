@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Bash(python3 scripts/*)",
+      "Bash(python scripts/*)",
+      "Edit(data/tracker.md)",
+      "Edit(data/story-bank.md)",
+      "WebSearch",
+      "WebFetch",
+      "Edit(reports/daily/**)",
+      "Edit(reports/*.md)",
+      "Edit(config/profile.yml)",
+      "Edit(data/cv.json)",
+      "Edit(data/applications/**)",
+      "Edit(output/**)"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Read(**/.env)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)",
+      "Bash(rm:*)",
+      "Bash(sudo:*)",
+      "Bash(git push:*)"
+    ]
+  }
+}

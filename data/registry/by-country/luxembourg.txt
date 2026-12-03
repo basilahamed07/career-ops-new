@@ -1,0 +1,158 @@
+# companies with jobs in luxembourg
+# written by scripts/sort_registry.py 2026-12-01T21:33:50+00:00 · 156 companies · careers_url<TAB>name
+https://abinbev.wd1.myworkdayjobs.com/EUR	AB InBev
+https://advancis.jobs.personio.de	Advancis
+https://agropur.wd3.myworkdayjobs.com/Agropur_Careers	Agropur
+https://airmo.jobs.personio.de	AIRMO
+https://almavivadebelgique.recruitee.com	AlmavivA de Belgique
+https://apply.workable.com/apm-monaco	APM Monaco
+https://apply.workable.com/control-risks-6	Control Risks
+https://apply.workable.com/cxg	CXG
+https://apply.workable.com/dataone	DataOne
+https://apply.workable.com/eurobank	Eurobank Private Bank Luxembourg SA
+https://apply.workable.com/european-dynamics	EUROPEAN DYNAMICS
+https://apply.workable.com/fe-fundinfo	FE fundinfo
+https://apply.workable.com/fundcraft	Fundcraft
+https://apply.workable.com/gumption	Gumption
+https://apply.workable.com/helical	Helical
+https://apply.workable.com/hi-jobs	Handicap International
+https://apply.workable.com/intellecthq	Intellect
+https://apply.workable.com/partner-one-capital	Partner One Software Inc
+https://apply.workable.com/prophix	Prophix
+https://apply.workable.com/qnr-1	Quality & Reliability S.A. (QnR)
+https://apply.workable.com/solance	Solance
+https://apply.workable.com/suade	Suade
+https://apply.workable.com/visit	Visit.org
+https://apply.workable.com/zodia-custody	Zodia Custody
+https://ardian.wd103.myworkdayjobs.com/ArdianCareers	Ardian
+https://aresmgmt.wd1.myworkdayjobs.com/External	Ares Management
+https://asdadvancedstreetdefencesarl.recruitee.com	ASD Advanced Street Defence S.àr.l.
+https://ats.rippling.com/panthera-dental-inc/jobs	Panthera Dental Inc
+https://avega.jobs.personio.com	AVEGA
+https://ayvens.wd3.myworkdayjobs.com/AyvensCareers	Ayvens
+https://aztecgroup.wd103.myworkdayjobs.com/External	Aztec Group
+https://bethanien-diakonissen-stiftung.jobs.personio.de	Bethanien Diakonissen-Stiftung
+https://blackrock.wd1.myworkdayjobs.com/BlackRock_Professional	BlackRock
+https://boggimilano1.recruitee.com	Boggi Milano
+https://brookfield.wd5.myworkdayjobs.com/brookfield	Brookfield
+https://cafico-international.jobs.personio.de	Cafico International
+https://careers.smartrecruiters.com/ARHS	ARHS
+https://careers.smartrecruiters.com/Avaloq1	Avaloq
+https://careers.smartrecruiters.com/Bertelsmann-Jobs	Bertelsmann-Jobs
+https://careers.smartrecruiters.com/BESIX	BESIX
+https://careers.smartrecruiters.com/ERICBOMPARD	ERIC BOMPARD
+https://careers.smartrecruiters.com/HanaGroup	Hana Group
+https://careers.smartrecruiters.com/HMGroup	H&M Group
+https://careers.smartrecruiters.com/InPost	InPost
+https://careers.smartrecruiters.com/JYSK	JYSK
+https://careers.smartrecruiters.com/Kronospan	Kronospan
+https://careers.smartrecruiters.com/Netcompany1	Netcompany
+https://careers.smartrecruiters.com/Socotec	SOCOTEC
+https://careers.smartrecruiters.com/SopraSteria1	Sopra Steria
+https://careers.smartrecruiters.com/SQLI1	SQLI
+https://careers.smartrecruiters.com/Swissquote	Swissquote
+https://careers.smartrecruiters.com/Talan	Talan
+https://careers.smartrecruiters.com/WAREMARenkhoffSE	WAREMA Renkhoff SE
+https://carlyle.wd1.myworkdayjobs.com/Carlyle	Carlyle
+https://carrier.wd5.myworkdayjobs.com/jobs	Carrier
+https://cartesoft.breezy.hr	Cartesoft
+https://chtgroup.wd3.myworkdayjobs.com/CHT-jobs	CHT Group
+https://cronoseuropa.breezy.hr	Cronos Europa
+https://db.wd3.myworkdayjobs.com/DBWebsite	Deutsche Bank
+https://demegroup.wd3.myworkdayjobs.com/careers_external	DEME
+https://dennemeyer.wd3.myworkdayjobs.com/dennemeyer_careers	Dennemeyer
+https://doctenasa.recruitee.com	Doctena S.A.
+https://dupont.wd5.myworkdayjobs.com/Jobs	DuPont
+https://ebay.wd5.myworkdayjobs.com/apply	eBay
+https://emfg.fa.em4.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/jobs	ArcelorMittal Poland
+https://empira.jobs.personio.de	Empira Group
+https://extrashop.recruitee.com	eXtra Shop
+https://gea.wd3.myworkdayjobs.com/GEACareers	GEA
+https://globaljetluxembourg.recruitee.com	Global Jet Luxembourg
+https://goodyear.wd1.myworkdayjobs.com/GoodyearCareers	Goodyear
+https://gpfs.breezy.hr	GP Fund Solutions
+https://hq-capital-deutschland-gmbh.jobs.personio.de	HQ Capital
+https://hwp.jobs.personio.de	HWP Handwerkspartner GmbH
+https://ing.wd3.myworkdayjobs.com/ICSGBLCOR	ING
+https://job-boards.eu.greenhouse.io/constructorknowledgelabs	Constructor Labs
+https://job-boards.eu.greenhouse.io/convera	Convera
+https://job-boards.eu.greenhouse.io/ebury	Ebury
+https://job-boards.eu.greenhouse.io/littlepay	Littlepay
+https://job-boards.greenhouse.io/alphafmcroles	Alpha Financial Markets Consulting
+https://job-boards.greenhouse.io/alphafmcrolesearlycareers	Alpha Financial Markets Consulting - Early Careers
+https://job-boards.greenhouse.io/carta	Carta
+https://job-boards.greenhouse.io/coinbase	Coinbase
+https://job-boards.greenhouse.io/hootsuite	Hootsuite
+https://job-boards.greenhouse.io/moonfare	Moonfare
+https://job-boards.greenhouse.io/robinhood	Robinhood
+https://job-boards.greenhouse.io/stripe	Stripe
+https://job-boards.greenhouse.io/sumup	SumUp
+https://job-boards.greenhouse.io/tide	Tide
+https://job-boards.greenhouse.io/wundermanthompson	VML
+https://jobs.ashbyhq.com/axelera	Axelera AI
+https://jobs.ashbyhq.com/bunch	bunch
+https://jobs.ashbyhq.com/hopae	Hopae
+https://jobs.ashbyhq.com/junipersquare	Juniper Square
+https://jobs.ashbyhq.com/keyrock	Keyrock
+https://jobs.ashbyhq.com/mistral.ai	Mistral AI
+https://jobs.ashbyhq.com/salonkee	Salonkee
+https://jobs.ashbyhq.com/satispay	Satispay
+https://jobs.ashbyhq.com/SearchApi	SearchApi
+https://jobs.ashbyhq.com/the-exploration-company	The Exploration Company
+https://jobs.eu.lever.co/byborgenterprises	Byborg Enterprises
+https://jobs.eu.lever.co/engelvoelkers	Engel & Völkers
+https://jobs.eu.lever.co/seb	SEB
+https://jobs.eu.lever.co/unzer	Unzer
+https://jobs.lever.co/BTSE	BTSE
+https://jobs.lever.co/Civitta	Civitta
+https://jobs.lever.co/factor	Factor
+https://jobs.lever.co/infinit	INFINIT
+https://jobs.lever.co/ispace-inc	ispace, inc.
+https://jobs.lever.co/paytm	Paytm
+https://jobs.lever.co/sfeir	SFEIR
+https://jobs.lever.co/tsmg	TSMG
+https://jobs.lever.co/unisoninfra	Unison Infrastructure
+https://join.com/companies/allocator	Allocator One Group
+https://join.com/companies/bildbrauerei	bildbrauerei GmbH
+https://join.com/companies/oqtec	OQ Technology
+https://join.com/companies/q-perior	Wavestone Germany AG
+https://join.com/companies/tms	TMS S.A.
+https://join.com/companies/wallee	Wallee Group AG
+https://jost.recruitee.com	Jost
+https://linklaters.wd3.myworkdayjobs.com/Linklaters	Linklaters
+https://lnds.jobs.personio.de	LNDS (Luxembourg National Data Service)
+https://lombardodier.wd3.myworkdayjobs.com/Lombard_Odier_Careers	Lombard Odier
+https://loyensloeff.wd3.myworkdayjobs.com/LL	Loyens & Loeff
+https://mazarslu.wd3.myworkdayjobs.com/Forvis_Mazars	Forvis Mazars Luxembourg
+https://medimarketgroup.wd103.myworkdayjobs.com/MMG	Medi-Market Group
+https://miele.wd3.myworkdayjobs.com/miele-jobs	Miele
+https://montagu.pinpointhq.com	Montagu Private Equity
+https://monument-re-insurance.jobs.personio.de	Monument Re Group
+https://moore-tk.jobs.personio.de	Moore TK
+https://myhr.wd3.myworkdayjobs.com/PlanseeGroup_Career	Plansee Group
+https://nb.wd1.myworkdayjobs.com/NBCareers	Neuberger
+https://ntrs.wd1.myworkdayjobs.com/northerntrust	Northern Trust
+https://nttlimited.wd3.myworkdayjobs.com/NTT_Careers	NTT DATA
+https://open.wd103.myworkdayjobs.com/OPEN	OPEN Health
+https://paypal.wd1.myworkdayjobs.com/jobs	PayPal
+https://pmpg.recruitee.com	PMPG
+https://primecapital-ag.jobs.personio.de	Prime Capital AG
+https://primedus.jobs.personio.de	Primedus GmbH
+https://pru.wd5.myworkdayjobs.com/Careers	Prudential Financial
+https://r3robotics.jobs.personio.de	R3 Robotics
+https://schenk.recruitee.com	Schenk Tanktransport
+https://seic.wd1.myworkdayjobs.com/SEI_Global_Services	SEI
+https://signode.recruitee.com	Signode
+https://simmonssimmons.wd3.myworkdayjobs.com/SimmonsSimmonsExternal	Simmons & Simmons
+https://swisslife.wd3.myworkdayjobs.com/Swiss_Life_Division_France_Career_Site	Swiss Life France
+https://synechron.wd1.myworkdayjobs.com/SynechronCareers	Synechron
+https://tarkett.wd3.myworkdayjobs.com/Tarkett_Careers	Tarkett
+https://temenos.wd103.myworkdayjobs.com/Temenoscareers	Temenos
+https://theapexgroup.wd3.myworkdayjobs.com/apexgroupcareers	Apex Group Limited
+https://ufenau-capital-partners.jobs.personio.de	Ufenau Capital Partners AG
+https://ufundservices.jobs.personio.de	U Fund Services S.à r.l.
+https://vandervalkluxembourg.recruitee.com	Van der Valk Hotel Luxembourg
+https://vivid.jobs.personio.com	Vivid
+https://vivid.jobs.personio.de	Vivid
+https://vontobel.wd3.myworkdayjobs.com/Vontobel_External_Career	Vontobel
+https://wellington.wd5.myworkdayjobs.com/External	Wellington Management

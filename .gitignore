@@ -1,0 +1,64 @@
+# private data — keep the repo private, and never commit tokens
+.env
+data/cache/
+data/runs/
+output/*.pdf
+output/*.html
+__pycache__/
+site/
+logs/
+data/.run.lock
+data/last-run.jsonl
+data/dashboard.html
+data/followups.ics
+
+# ── personal data: stays on your machine, never shared (a new user starts from the *.example files) ──
+config/profile.yml
+data/resume.md
+data/cv.json
+data/.resume.sha256
+data/tracker.md
+data/tracker-history.jsonl
+data/applications/
+data/shortlist/
+data/evaluated.jsonl
+output/saved/
+output/cv-index.json
+reports/*
+!reports/README.md
+!reports/daily/
+reports/daily/*
+!reports/daily/.gitkeep
+docs/PROJECT-KNOWLEDGE.md
+# local machine state
+.mcp.json
+.claude/settings.local.json
+.claude/worktrees/
+data/.sort.lock
+data/.last-run.lock
+data/registry/raw/
+data/registry/backup/
+data/registry/sort-state.json
+data/registry/sort-status.json
+data/registry/sort.pid
+data/registry/.progress-mark.json
+data/story-bank.md
+
+# Google (Gmail) tokens
+data/google/
+output/.job-files.json
+data/*.lock
+config/agents.local.json
+data/backups/
+data/.pending/
+
+# local-only: other tools' skills, saved chat exports, runtime state
+.claude/skills/*
+!.claude/skills/job-finder/
+.agents/skills/*
+!.agents/skills/job-finder/
+/design-system/
+/2026-*-local-command-caveat*.txt
+data/.agent-cooldown.json
+config/agents.local.json
+config/admin.local.json

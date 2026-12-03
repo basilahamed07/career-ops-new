@@ -1,0 +1,21 @@
+[Unit]
+Description=Job finder nightly company sort (big company list by country)
+After=network-online.target
+Wants=network-online.target
+# phone alert (NOTIFY_URL in .env) when the run fails, crashes or is killed by the time limit
+OnFailure=kit-notify@%n.service
+
+[Service]
+Type=oneshot
+User=__USER__
+WorkingDirectory=__KIT__
+Environment=HOME=__HOME__
+# __HOME__/.local/bin first: that is where the Claude Code installer puts `claude` (the one you log in with)
+Environment=PATH=__HOME__/.local/bin:/usr/local/bin:/usr/bin:/bin
+# Loads optional settings (REGISTRY_SORT_MINUTES, REGISTRY_SORT_WORKERS) from .env the same way run_daily.sh does.
+# The sort stops itself at its time budget (default 60 min) and has its own lock (data/.sort.lock).
+ExecStart=/usr/bin/bash -c 'set -a; [ -f ./.env ] && . ./.env; set +a; exec python3 scripts/sort_registry.py'
+# safety net only, above the default 60-minute budget; raise it if you raise REGISTRY_SORT_MINUTES
+TimeoutStartSec=90min
+Nice=15
+IOSchedulingClass=idle

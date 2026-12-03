@@ -1,0 +1,32 @@
+
+/* ── theme: jake ───────────────────────────────────────────────────────────
+   Look ported from career-ops templates/cv-template.jake.html (MIT), itself
+   an HTML port of "Jake's Resume" (LaTeX). Centred name and plain contact
+   line, uppercase headings with a full-width black rule, bold role / italic
+   employer rows, small bullets, tight rhythm. Monochrome, no graphics.
+   Layered on top of the country style — make_pdf.py re-applies the country
+   rules (paper size, German tabular grid, photo box) after this file. */
+@page { margin: 12.7mm 12.7mm 12.7mm 12.7mm; }
+body.theme-jake {
+  font-family: "Liberation Serif", "Times New Roman", Georgia, "DejaVu Serif", serif;
+  font-size: 10.4pt; line-height: 1.36; color: #000;
+  font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "dlig" 0;
+}
+.theme-jake h1 { text-align: center; font-size: 22pt; font-weight: 400; letter-spacing: .005em; line-height: 1.1; color: #000; }
+.theme-jake .headline { text-align: center; font-size: 11pt; font-weight: 600; color: #000; margin: 1px 0 2px 0; }
+.theme-jake .contact { text-align: center; font-size: 9.6pt; color: #000; }
+.theme-jake .contact span + span::before { content: "\00a0| "; color: #000; }
+.theme-jake > .when:first-child,
+.theme-jake > .photo + .when { text-align: center; }
+.theme-jake .rule { display: none; }
+.theme-jake h2 { font-size: 11pt; font-weight: 400; text-transform: uppercase; letter-spacing: .04em; color: #000;
+  border-bottom: 0.8px solid #000; padding-bottom: 1px; margin: 9px 0 4px 0; }
+.theme-jake .entry { margin-bottom: 6px; }
+.theme-jake .title { font-weight: 700; color: #000; }
+.theme-jake .org { font-style: italic; color: #000; }
+.theme-jake .when { font-size: 10pt; color: #000; }
+.theme-jake .about { color: #444; }
+.theme-jake .gname { font-style: italic; font-weight: 700; }
+.theme-jake ul { margin-top: 1px; padding-left: 15px; }
+.theme-jake li { margin-bottom: 1px; font-size: 9.9pt; }
+.theme-jake .skills strong { font-weight: 700; }

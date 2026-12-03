@@ -1,0 +1,33 @@
+
+/* ── theme: leadership ─────────────────────────────────────────────────────
+   Look ported from career-ops templates/cv-template.leadership.html (MIT).
+   Executive "hybrid" CV: short summary, a core-competencies (skills) block
+   ahead of the work history (make_pdf.py moves it there), then reverse-
+   chronological roles. One restrained navy for the name, headings and
+   employers; no pills, no panels, no icons.
+   Layered on top of the country style — make_pdf.py re-applies the country
+   rules (paper size, German tabular grid, photo box) after this file. */
+body.theme-leadership {
+  --accent: hsl(213, 45%, 24%);
+  font-family: "Liberation Sans", "Helvetica Neue", Arial, "DejaVu Sans", sans-serif;
+  font-size: 10pt; line-height: 1.42; color: #1b1b1b;
+  font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "dlig" 0;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.theme-leadership h1 { font-size: 19pt; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); line-height: 1.1; }
+.theme-leadership .headline { font-size: 10.5pt; font-weight: 600; letter-spacing: .03em; text-transform: uppercase;
+  color: var(--accent); margin: 2px 0 2px 0; }
+.theme-leadership .contact { font-size: 9pt; color: #414141; }
+.theme-leadership .contact span + span::before { content: "\00a0| "; color: #a8a8a8; }
+.theme-leadership .rule { height: 2.5px; background: var(--accent); margin: 6px 0 9px 0; }
+.theme-leadership h2 { font-size: 9.6pt; letter-spacing: .04em; color: var(--accent);
+  border-bottom: 0.7px solid #bcc5d1; padding-bottom: 2px; margin: 11px 0 6px 0; }
+.theme-leadership p.summary { font-size: 10.3pt; line-height: 1.5; color: #23272c; }
+.theme-leadership .entry { margin-bottom: 9px; }
+.theme-leadership .title { font-size: 10.5pt; color: #1b1b1b; }
+.theme-leadership .org { font-weight: 700; letter-spacing: .02em; color: var(--accent); }
+.theme-leadership .when { font-size: 9.2pt; font-weight: 600; color: #55606d; }
+.theme-leadership .about { color: #55606d; }
+.theme-leadership .skills strong { font-size: 9.2pt; text-transform: uppercase; letter-spacing: .04em; color: var(--accent); }
+/* the competencies block (skills shown before experience) */
+.theme-leadership .competencies div { margin: 0 0 3px 0; line-height: 1.55; }

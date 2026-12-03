@@ -1,0 +1,76 @@
+{
+  "_about": "Example only (fictional person). Your master copy lives in data/cv.json — tailored copies in data/applications/<folder>/cv.json. A role has 'bullets', 'groups' (project sub-headings inside one job) or both; 'about' is one line of company context, not a bullet. Every bullet starts with a past-tense action verb; **bold** 1-2 key results or technologies per role.",
+  "language": "en",
+  "name": "Arjun Example",
+  "headline": "AI Engineer — LLM agents, RAG and automation",
+  "contact": {
+    "email": "arjun.example@example.com",
+    "phone": "+91 90000 00000",
+    "location": "Chennai, India",
+    "linkedin": "linkedin.com/in/arjun-example",
+    "github": "github.com/arjun-example"
+  },
+  "personal": {
+    "date_of_birth": "01.01.1998",
+    "nationality": "Indian",
+    "visa_status": "Requires work visa sponsorship",
+    "notice_period": "60 days",
+    "languages": [{"language": "English", "level": "C1"}, {"language": "Tamil", "level": "Native"}, {"language": "German", "level": "A2"}],
+    "photo": ""
+  },
+  "summary": "AI engineer with **3 years** building automation and LLM applications in Python. Shipped a **RAG assistant** used by 400 employees and cut manual processing time by 60% with agentic workflows on AWS.",
+  "skills": [
+    {"group": "AI / LLM", "items": ["LLM agents", "RAG", "Prompt engineering", "LangChain", "Amazon Bedrock"]},
+    {"group": "Languages", "items": ["Python", "SQL"]},
+    {"group": "Cloud & tools", "items": ["AWS", "Docker", "Git", "REST APIs"]},
+    {"group": "Automation", "items": ["UiPath", "Power Automate"]}
+  ],
+  "experience": [
+    {
+      "title": "AI Automation Engineer",
+      "company": "Example Tech Pvt Ltd",
+      "about": "Enterprise software company with 2,000 employees serving banks and insurers.",
+      "location": "Chennai, India",
+      "start": "2023-03", "end": "present",
+      "groups": [
+        {
+          "name": "Policy assistant",
+          "start": "2024-01", "end": "present",
+          "bullets": [
+            "Built a **RAG assistant** over 12,000 policy documents with Amazon Bedrock and LangChain, used by 400 employees.",
+            "Wrote Python REST integrations between SAP, Outlook and internal APIs."
+          ]
+        },
+        {
+          "name": "Invoice automation",
+          "start": "2023-03", "end": "2023-12",
+          "bullets": [
+            "Designed agentic workflows that cut invoice processing time by **60%**.",
+            "Deployed the workflows on AWS with Docker and monitored failures."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "RPA Developer",
+      "company": "Sample Systems",
+      "location": "Chennai, India",
+      "start": "2022-01", "end": "2023-02",
+      "bullets": [
+        "Delivered **15 UiPath and Power Automate bots** for finance and HR.",
+        "Automated Excel reporting with Python and SQL, saving **20 hours a week**."
+      ]
+    }
+  ],
+  "projects": [
+    {"name": "Agent security gateway", "link": "github.com/arjun-example/gateway", "tech": ["Python", "FastAPI"],
+     "bullets": ["Built a policy layer that blocks unsafe tool calls from LLM agents."]}
+  ],
+  "education": [
+    {"degree": "B.E. Electrical and Electronics Engineering", "school": "Example Institute of Technology",
+     "location": "Chennai, India", "start": "2017-08", "end": "2021-05", "details": ""}
+  ],
+  "certifications": [
+    {"name": "AWS Certified Cloud Practitioner", "issuer": "Amazon Web Services", "date": "2025-06"}
+  ]
+}

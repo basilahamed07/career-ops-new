@@ -1,0 +1,5 @@
+{"upload_max_bytes": 5242880, "allowed_types": ["pdf","docx","txt","md"], "resume_text_min_chars": 200, "resume_text_max_chars": 60000,
+ "password_min_length": 8, "kits_root": "~", "kit_prefix": "job-finder-", "copy_env_default": true, "env_drop_keys": ["SITE_DIR","JOB_COUNTRIES"],
+ "copy_exclude": ["data/backups","data/.pending",".claude/worktrees","data/registry/raw","data/registry/backup","data/registry/sort-state.json","data/registry/sort-status.json","data/registry/sort.pid"],
+ "extra_copy": ["config/agents.local.json"], "backups_keep": 10, "keep_original_upload": true, "ai_timeout_secs": 900, "ai_max_turns": 30,
+ "chat_max_chars": 2000, "pdftotext_timeout_secs": 30, "min_free_disk_mb": 500}

@@ -1,0 +1,188 @@
+{
+  "_about": "AI tools the kit can use, in failover order. Guide: docs/AI-AGENTS.md. Put your own changes in config/agents.local.json.",
+  "agents": [
+    {
+      "id": "claude",
+      "name": "Claude",
+      "bin": "claude",
+      "args": [
+        "-p",
+        "{prompt}",
+        "{model_args}",
+        "--max-turns",
+        "{max_turns}"
+      ],
+      "model_args": [
+        "--model",
+        "{model}"
+      ],
+      "task_args": {
+        "cv": [
+          "--strict-mcp-config",
+          "--disable-slash-commands",
+          "--setting-sources",
+          "project,local",
+          "--tools",
+          "Read,Write,Edit,Bash,Grep,Glob"
+        ]
+      },
+      "stream_args": [
+        "--output-format",
+        "stream-json",
+        "--verbose"
+      ],
+      "allow_flag": "--allowedTools",
+      "deny_flag": "--disallowedTools",
+      "flags_env": "CLAUDE_FLAGS",
+      "models": [
+        "haiku",
+        "sonnet",
+        "opus"
+      ],
+      "default_model": {
+        "quick": "claude-haiku-5-5",
+        "cv": "haiku",
+        "*": "claude-haiku-5-5"
+      },
+      "model_env": {
+        "quick": [
+          "QUICK_MODEL",
+          "AI_MODEL"
+        ],
+        "cv": [
+          "CV_MODEL",
+          "AI_MODEL"
+        ],
+        "*": [
+          "AI_MODEL"
+        ]
+      },
+      "ready": {
+        "env_any": [
+          "ANTHROPIC_API_KEY",
+          "CLAUDE_CODE_OAUTH_TOKEN"
+        ],
+        "command": [
+          "auth",
+          "status"
+        ],
+        "expect": "\"loggedIn\"\\s*:\\s*true",
+        "hint": "not logged in (run `claude` and /login)"
+      }
+    },
+    {
+      "id": "agy",
+      "name": "AGY (Antigravity)",
+      "bin": "agy",
+      "args": [
+        "-p",
+        "{prompt}",
+        "{model_args}",
+        "--dangerously-skip-permissions",
+        "--print-timeout",
+        "{timeout}s"
+      ],
+      "model_args": [
+        "--model",
+        "{model}"
+      ],
+      "stream_args": [
+        "--output-format",
+        "stream-json"
+      ],
+      "flags_env": "AGY_FLAGS",
+      "models_command": [
+        "models"
+      ],
+      "model_env": {
+        "quick": [
+          "AGY_QUICK_MODEL"
+        ],
+        "cv": [
+          "AGY_CV_MODEL",
+          "AGY_MODEL"
+        ],
+        "*": [
+          "AGY_MODEL"
+        ]
+      },
+      "note": "Runs with all permissions on this server."
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "bin": "codex",
+      "args": [
+        "exec",
+        "--full-auto",
+        "{model_args}",
+        "{prompt}"
+      ],
+      "model_args": [
+        "-m",
+        "{model}"
+      ],
+      "model_env": {
+        "*": [
+          "CODEX_MODEL"
+        ]
+      },
+      "ready": {
+        "env_any": [
+          "OPENAI_API_KEY"
+        ],
+        "files_any": [
+          "~/.codex/auth.json"
+        ],
+        "hint": "not logged in"
+      }
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini CLI",
+      "bin": "gemini",
+      "args": [
+        "-p",
+        "{prompt}",
+        "--yolo",
+        "{model_args}"
+      ],
+      "model_args": [
+        "-m",
+        "{model}"
+      ],
+      "model_env": {
+        "*": [
+          "GEMINI_MODEL"
+        ]
+      },
+      "note": "Runs with all permissions on this server.",
+      "ready": {
+        "env_any": [
+          "GEMINI_API_KEY",
+          "GOOGLE_API_KEY"
+        ],
+        "files_any": [
+          "~/.gemini/oauth_creds.json"
+        ],
+        "hint": "not logged in"
+      }
+    },
+    {
+      "id": "alphacode",
+      "name": "AlphaCode",
+      "bin": "alphacode",
+      "args": [
+        "run",
+        "{prompt}"
+      ],
+      "ready": {
+        "command": [
+          "usage"
+        ],
+        "reject": "No connected providers",
+        "hint": "no connected providers"
+      }
+    }
+  ]
+}

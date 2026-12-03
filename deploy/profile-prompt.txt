@@ -1,0 +1,1 @@
+Follow modes/profile-builder.md. Nobody can answer questions. Read data/resume.md and update config/profile.yml exactly as that mode says, write the summary to reports/profile-builder.md, never invent facts, never apply to anything. Last line of your output, exactly: DONE profile

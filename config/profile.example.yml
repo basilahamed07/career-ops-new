@@ -1,0 +1,95 @@
+# ─────────────────────────────────────────────────────────────
+# YOUR SETTINGS — the only file you need to edit regularly.
+# New user: this is config/profile.example.yml. `python3 scripts/setup.py init` copies it to config/profile.yml,
+# then say "build my profile" and the AI fills it from your resume.
+# Facts about you (skills, years) are NOT here: they come from the resume.
+# ─────────────────────────────────────────────────────────────
+
+candidate:
+  name: ""                        # filled from your resume by "build my profile"
+  resume_file: "data/resume.md"     # or attach the resume in chat
+  notice_period_days: 
+  years_experience:                  # optional; if blank the agent computes it from your resume dates (never hardcode)
+
+default_country: singapore
+
+sources: full                       # full = free + paid sites (LinkedIn, Indeed… via Apify, needs APIFY_TOKEN in .env, capped by cost_cap_usd_per_run)
+                                    # free = free sources only ($0): company career pages + local job sites + remote feeds
+                                    # see them: python3 scripts/setup.py sources
+
+search_window_days: 7               # look back this many days, for every country and source (blank = country default: 1 day, 3 on Mondays)
+                                    # jobs the AI already checked are skipped for 30 days (data/evaluated.jsonl), so each job is checked once          # singapore | india | uae | germany | uk | usa | <any file in countries/>
+
+target_roles:                       # used as search keywords (all listed roles are sent to scrapers, cost-capped)
+  - "AI Engineer"
+  - "AI Application Developer"
+  - "Agentic AI Engineer"
+  - "LLM Engineer"
+  - "Forward Deployed Engineer"     # FDE (added 2026-11-26). Only the first 4 roles are sent to paid scrapers.
+
+title_keywords:                     # gate G5: title must contain one of these OR a target role
+  - "AI"
+  - "GenAI"
+  - "LLM"
+  - "Agentic"
+  - "Agent"
+  - "RAG"
+  - "NLP"
+  - "Automation"
+  - "Python"
+  - "Forward Deployed"              # FDE roles: "Forward Deployed Engineer / AI Engineer / Software Engineer"
+  - "FDE"
+  - "Machine Learning"              # ML roles (added 2026-11-26)
+  - "ML"
+  - "MLOps"
+  - "Deep Learning"
+
+job_types: [permanent, contract, part-time]
+
+prefer:                             # small score boost
+  - "coding-heavy engineering work"
+  - "production AI / LLM systems"
+deprioritize:                       # small score penalty (not a hard drop)
+  - "Power BI / dashboard-heavy roles"
+  - "low-code / Power Apps roles"
+  - "business-analyst style roles"
+
+dealbreakers:                       # gate G6: hard drop
+  - "requires payment from the candidate"
+  - "unpaid / internship"
+
+blacklist_file: "data/blacklist.md" # companies you never want to see
+
+sponsorship:                        # see modes/_shared.md §4b
+  mode: normal                      # normal  = drop only posts that REFUSE sponsorship
+                                    # strict  = show only posts that MENTION visa / sponsorship / relocation
+                                    # off     = no sponsorship filtering (e.g. India)
+  per_country:                      # optional override per country
+    india: off
+    usa: strict
+
+work_authorization:                 # used by the work-authorisation check in every mode
+  authorized_in: []          # countries where you can ALREADY work without a visa — edit
+  needs_sponsorship: true           # true = you need a visa for every other country
+
+company_watchlist_day: monday       # day the company career-page check runs (free, web search)
+
+salary_floor:                       # gate-free: used for the Salary score. Fill these in.
+  singapore: "SGD ____ / month"
+  india: "INR ____ LPA"
+  uae: "AED ____ / month"
+
+schedule:                           # run days/time are set by the timer: python3 scripts/setup.py set-time
+  review_time: "10:00-11:00"        # when you read the results
+
+cost_cap_usd_per_run: 0.25          # Apify spend limit per run
+min_cards_per_run: 20
+max_cards_per_run: 30
+
+delivery:
+  show_in_chat: true
+  email: "" # used only if an email tool is connected
+
+cv:
+  max_pages: 1
+  format: "ATS, single column"

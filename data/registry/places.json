@@ -1,0 +1,6872 @@
+{
+"cities": {
+"'s-Hertogenbosch": [
+"NL"
+],
+"A Coruña": [
+"ES"
+],
+"Aachen": [
+"DE"
+],
+"Aalborg": [
+"DK"
+],
+"Aarhus": [
+"DK"
+],
+"Aberdeen": [
+"GB"
+],
+"Abu Dhabi": [
+"AE"
+],
+"Abuja": [
+"NG"
+],
+"Accra": [
+"GH"
+],
+"Addis Ababa": [
+"ET"
+],
+"Adelaide": [
+"AU"
+],
+"Ahmedabad": [
+"IN"
+],
+"Aix-en-Provence": [
+"FR"
+],
+"Ajman": [
+"AE"
+],
+"Al Ain": [
+"AE"
+],
+"Al Khobar": [
+"SA"
+],
+"Albany": [
+"US"
+],
+"Albuquerque": [
+"US"
+],
+"Alexandria": [
+"US",
+"EG"
+],
+"Alexandria Egypt": [
+"EG"
+],
+"Alicante": [
+"ES"
+],
+"Almaty": [
+"KZ"
+],
+"Almere": [
+"NL"
+],
+"Amersfoort": [
+"NL"
+],
+"Amman": [
+"JO"
+],
+"Amstelveen": [
+"NL"
+],
+"Amsterdam": [
+"NL"
+],
+"Anchorage": [
+"US"
+],
+"Angers": [
+"FR"
+],
+"Ankara": [
+"TR"
+],
+"Ann Arbor": [
+"US"
+],
+"Antwerp": [
+"BE"
+],
+"Antwerpen": [
+"BE"
+],
+"Arlington": [
+"US"
+],
+"Arnhem": [
+"NL"
+],
+"Astana": [
+"KZ"
+],
+"Athens": [
+"GR",
+"US"
+],
+"Athlone": [
+"IE"
+],
+"Atlanta": [
+"US"
+],
+"Auckland": [
+"NZ"
+],
+"Augsburg": [
+"DE"
+],
+"Austin": [
+"US"
+],
+"Aveiro": [
+"PT"
+],
+"Baden": [
+"CH",
+"DE",
+"AT"
+],
+"Baku": [
+"AZ"
+],
+"Bali": [
+"ID"
+],
+"Baltimore": [
+"US"
+],
+"Bandung": [
+"ID"
+],
+"Bangalore": [
+"IN"
+],
+"Bangkok": [
+"TH"
+],
+"Barcelona": [
+"ES"
+],
+"Bari": [
+"IT"
+],
+"Barranquilla": [
+"CO"
+],
+"Basel": [
+"CH"
+],
+"Basingstoke": [
+"GB"
+],
+"Bath": [
+"GB"
+],
+"Baton Rouge": [
+"US"
+],
+"Bay Area": [
+"US"
+],
+"Bedford": [
+"GB"
+],
+"Beersheba": [
+"IL"
+],
+"Beijing": [
+"CN"
+],
+"Beirut": [
+"LB"
+],
+"Belfast": [
+"GB"
+],
+"Belgrade": [
+"RS"
+],
+"Bellevue": [
+"US"
+],
+"Belo Horizonte": [
+"BR"
+],
+"Belval": [
+"LU"
+],
+"Bengaluru": [
+"IN"
+],
+"Bergamo": [
+"IT"
+],
+"Bergen": [
+"NO"
+],
+"Berkeley": [
+"US"
+],
+"Berlin": [
+"DE",
+"US"
+],
+"Bern": [
+"CH"
+],
+"Berne": [
+"CH"
+],
+"Bertrange": [
+"LU"
+],
+"Bethesda": [
+"US"
+],
+"Bhopal": [
+"IN"
+],
+"Bhubaneswar": [
+"IN"
+],
+"Bialystok": [
+"PL"
+],
+"Białystok": [
+"PL"
+],
+"Bielefeld": [
+"DE"
+],
+"Bilbao": [
+"ES"
+],
+"Birmingham": [
+"GB",
+"US"
+],
+"Birmingham AL": [
+"US"
+],
+"Boca Raton": [
+"US"
+],
+"Bochum": [
+"DE"
+],
+"Bogota": [
+"CO"
+],
+"Bogotá": [
+"CO"
+],
+"Boise": [
+"US"
+],
+"Bologna": [
+"IT"
+],
+"Bolton": [
+"GB"
+],
+"Bonn": [
+"DE"
+],
+"Bordeaux": [
+"FR"
+],
+"Boston": [
+"US"
+],
+"Boulder": [
+"US"
+],
+"Boulogne-Billancourt": [
+"FR"
+],
+"Bournemouth": [
+"GB"
+],
+"Bracknell": [
+"GB"
+],
+"Braga": [
+"PT"
+],
+"Brampton": [
+"CA"
+],
+"Brasilia": [
+"BR"
+],
+"Brasov": [
+"RO"
+],
+"Brasília": [
+"BR"
+],
+"Bratislava": [
+"SK"
+],
+"Braunschweig": [
+"DE"
+],
+"Breda": [
+"NL"
+],
+"Bremen": [
+"DE"
+],
+"Brescia": [
+"IT"
+],
+"Brest": [
+"FR"
+],
+"Brighton": [
+"GB"
+],
+"Brisbane": [
+"AU"
+],
+"Bristol": [
+"GB"
+],
+"Brno": [
+"CZ"
+],
+"Brooklyn": [
+"US"
+],
+"Bruges": [
+"BE"
+],
+"Brussel": [
+"BE"
+],
+"Brussels": [
+"BE"
+],
+"Bruxelles": [
+"BE"
+],
+"Bucharest": [
+"RO"
+],
+"Bucuresti": [
+"RO"
+],
+"Budapest": [
+"HU"
+],
+"Buenos Aires": [
+"AR"
+],
+"Buffalo": [
+"US"
+],
+"Burbank": [
+"US"
+],
+"Burlington": [
+"US",
+"CA"
+],
+"Burnaby": [
+"CA"
+],
+"Busan": [
+"KR"
+],
+"Bydgoszcz": [
+"PL"
+],
+"CDMX": [
+"MX"
+],
+"Cairns": [
+"AU"
+],
+"Cairo": [
+"EG"
+],
+"Calgary": [
+"CA"
+],
+"Cali": [
+"CO"
+],
+"Cambridge": [
+"GB",
+"US"
+],
+"Cambridge MA": [
+"US"
+],
+"Campinas": [
+"BR"
+],
+"Canary Wharf": [
+"GB"
+],
+"Canberra": [
+"AU"
+],
+"Cape Town": [
+"ZA"
+],
+"Capellen": [
+"LU"
+],
+"Caracas": [
+"VE"
+],
+"Cardiff": [
+"GB"
+],
+"Casablanca": [
+"MA"
+],
+"Catania": [
+"IT"
+],
+"Cebu": [
+"PH"
+],
+"Chandigarh": [
+"IN"
+],
+"Chandler": [
+"US"
+],
+"Changi": [
+"SG"
+],
+"Chapel Hill": [
+"US"
+],
+"Charleston": [
+"US"
+],
+"Charlotte": [
+"US"
+],
+"Chelmsford": [
+"GB"
+],
+"Cheltenham": [
+"GB"
+],
+"Chengdu": [
+"CN"
+],
+"Chennai": [
+"IN"
+],
+"Chester": [
+"GB"
+],
+"Chiang Mai": [
+"TH"
+],
+"Chicago": [
+"US"
+],
+"Chittagong": [
+"BD"
+],
+"Chiyoda": [
+"JP"
+],
+"Christchurch": [
+"NZ"
+],
+"Cincinnati": [
+"US"
+],
+"City of London": [
+"GB"
+],
+"Ciudad de México": [
+"MX"
+],
+"Clermont-Ferrand": [
+"FR"
+],
+"Cleveland": [
+"US"
+],
+"Cluj": [
+"RO"
+],
+"Cluj-Napoca": [
+"RO"
+],
+"Cochin": [
+"IN"
+],
+"Coimbatore": [
+"IN"
+],
+"Coimbra": [
+"PT"
+],
+"Colchester": [
+"GB"
+],
+"Cologne": [
+"DE"
+],
+"Colombo": [
+"LK"
+],
+"Columbus": [
+"US"
+],
+"Copenhagen": [
+"DK"
+],
+"Cordoba": [
+"AR",
+"ES"
+],
+"Cork": [
+"IE"
+],
+"Coventry": [
+"GB"
+],
+"Cracow": [
+"PL"
+],
+"Crawley": [
+"GB"
+],
+"Culver City": [
+"US"
+],
+"Cupertino": [
+"US"
+],
+"Curitiba": [
+"BR"
+],
+"Cyberjaya": [
+"MY"
+],
+"Córdoba": [
+"AR",
+"ES"
+],
+"DIFC": [
+"AE"
+],
+"Da Nang": [
+"VN"
+],
+"Dalian": [
+"CN"
+],
+"Dallas": [
+"US"
+],
+"Dammam": [
+"SA"
+],
+"Darmstadt": [
+"DE"
+],
+"Darwin": [
+"AU"
+],
+"Debrecen": [
+"HU"
+],
+"Dehradun": [
+"IN"
+],
+"Delft": [
+"NL"
+],
+"Delhi": [
+"IN"
+],
+"Den Bosch": [
+"NL"
+],
+"Den Haag": [
+"NL"
+],
+"Denver": [
+"US"
+],
+"Derby": [
+"GB"
+],
+"Des Moines": [
+"US"
+],
+"Detroit": [
+"US"
+],
+"Dhahran": [
+"SA"
+],
+"Dhaka": [
+"BD"
+],
+"Dijon": [
+"FR"
+],
+"Dnipro": [
+"UA"
+],
+"Doha": [
+"QA"
+],
+"Donostia": [
+"ES"
+],
+"Dortmund": [
+"DE"
+],
+"Dresden": [
+"DE"
+],
+"Drogheda": [
+"IE"
+],
+"Dubai": [
+"AE"
+],
+"Dubai Internet City": [
+"AE"
+],
+"Dublin": [
+"IE",
+"US"
+],
+"Duesseldorf": [
+"DE"
+],
+"Duisburg": [
+"DE"
+],
+"Dundalk": [
+"IE"
+],
+"Dundee": [
+"GB"
+],
+"Durban": [
+"ZA"
+],
+"Durham": [
+"US",
+"GB"
+],
+"Durham NC": [
+"US"
+],
+"Dusseldorf": [
+"DE"
+],
+"Düsseldorf": [
+"DE"
+],
+"Edinburgh": [
+"GB"
+],
+"Edmonton": [
+"CA"
+],
+"Eindhoven": [
+"NL"
+],
+"El Paso": [
+"US"
+],
+"Emeryville": [
+"US"
+],
+"Enschede": [
+"NL"
+],
+"Erlangen": [
+"DE"
+],
+"Esch-sur-Alzette": [
+"LU"
+],
+"Eschborn": [
+"DE"
+],
+"Espoo": [
+"FI"
+],
+"Essen": [
+"DE"
+],
+"Exeter": [
+"GB"
+],
+"Faisalabad": [
+"PK"
+],
+"Faridabad": [
+"IN"
+],
+"Farnborough": [
+"GB"
+],
+"Faro": [
+"PT"
+],
+"Firenze": [
+"IT"
+],
+"Florence": [
+"IT"
+],
+"Florianopolis": [
+"BR"
+],
+"Florianópolis": [
+"BR"
+],
+"Fort Lauderdale": [
+"US"
+],
+"Fort Worth": [
+"US"
+],
+"Fortaleza": [
+"BR"
+],
+"Foster City": [
+"US"
+],
+"Frankfurt": [
+"DE"
+],
+"Frankfurt am Main": [
+"DE"
+],
+"Fredericton": [
+"CA"
+],
+"Freiburg": [
+"DE"
+],
+"Fremont": [
+"US"
+],
+"Fribourg": [
+"CH"
+],
+"Frisco": [
+"US"
+],
+"Fujairah": [
+"AE"
+],
+"Fukuoka": [
+"JP"
+],
+"Funchal": [
+"PT"
+],
+"Galway": [
+"IE"
+],
+"Garching": [
+"DE"
+],
+"Gatineau": [
+"CA"
+],
+"Gdansk": [
+"PL"
+],
+"Gdańsk": [
+"PL"
+],
+"Gdynia": [
+"PL"
+],
+"Geelong": [
+"AU"
+],
+"Geneva": [
+"CH"
+],
+"Geneve": [
+"CH"
+],
+"Genf": [
+"CH"
+],
+"Genoa": [
+"IT"
+],
+"Genova": [
+"IT"
+],
+"Gent": [
+"BE"
+],
+"Genève": [
+"CH"
+],
+"Ghaziabad": [
+"IN"
+],
+"Ghent": [
+"BE"
+],
+"Gijón": [
+"ES"
+],
+"Girona": [
+"ES"
+],
+"Giza": [
+"EG"
+],
+"Glasgow": [
+"GB"
+],
+"Gliwice": [
+"PL"
+],
+"Gloucester": [
+"GB"
+],
+"Goa": [
+"IN"
+],
+"Gold Coast": [
+"AU"
+],
+"Goteborg": [
+"SE"
+],
+"Gothenburg": [
+"SE"
+],
+"Granada": [
+"ES"
+],
+"Graz": [
+"AT"
+],
+"Greater London": [
+"GB"
+],
+"Greater Noida": [
+"IN"
+],
+"Greenville": [
+"US"
+],
+"Grenoble": [
+"FR"
+],
+"Groningen": [
+"NL"
+],
+"Guadalajara": [
+"MX"
+],
+"Guangzhou": [
+"CN"
+],
+"Guatemala City": [
+"GT"
+],
+"Guayaquil": [
+"EC"
+],
+"Guelph": [
+"CA"
+],
+"Guildford": [
+"GB"
+],
+"Guimarães": [
+"PT"
+],
+"Gurgaon": [
+"IN"
+],
+"Gurugram": [
+"IN"
+],
+"Guwahati": [
+"IN"
+],
+"Göteborg": [
+"SE"
+],
+"Göttingen": [
+"DE"
+],
+"Gütersloh": [
+"DE"
+],
+"Ha Noi": [
+"VN"
+],
+"Haarlem": [
+"NL"
+],
+"Haifa": [
+"IL"
+],
+"Halifax": [
+"CA"
+],
+"Hamburg": [
+"DE"
+],
+"Hamilton": [
+"CA",
+"NZ",
+"GB"
+],
+"Hamilton ON": [
+"CA"
+],
+"Hangzhou": [
+"CN"
+],
+"Hannover": [
+"DE"
+],
+"Hanoi": [
+"VN"
+],
+"Hanover": [
+"DE"
+],
+"Harlow": [
+"GB"
+],
+"Hartford": [
+"US"
+],
+"Heidelberg": [
+"DE"
+],
+"Helsingborg": [
+"SE"
+],
+"Helsinki": [
+"FI"
+],
+"Hemel Hempstead": [
+"GB"
+],
+"Herndon": [
+"US"
+],
+"Herzliya": [
+"IL"
+],
+"Hilversum": [
+"NL"
+],
+"Ho Chi Minh City": [
+"VN"
+],
+"Hobart": [
+"AU"
+],
+"Hoboken": [
+"US"
+],
+"Honolulu": [
+"US"
+],
+"Hoofddorp": [
+"NL"
+],
+"Houston": [
+"US"
+],
+"Hsinchu": [
+"TW"
+],
+"Hull": [
+"GB"
+],
+"Huntsville": [
+"US"
+],
+"Hyderabad": [
+"IN",
+"PK"
+],
+"Iasi": [
+"RO"
+],
+"Iași": [
+"RO"
+],
+"Incheon": [
+"KR"
+],
+"Indianapolis": [
+"US"
+],
+"Indore": [
+"IN"
+],
+"Ingolstadt": [
+"DE"
+],
+"Innsbruck": [
+"AT"
+],
+"Inverness": [
+"GB"
+],
+"Ipswich": [
+"GB"
+],
+"Irvine": [
+"US"
+],
+"Irving": [
+"US"
+],
+"Islamabad": [
+"PK"
+],
+"Issy-les-Moulineaux": [
+"FR"
+],
+"Istanbul": [
+"TR"
+],
+"Izmir": [
+"TR"
+],
+"Jacksonville": [
+"US"
+],
+"Jaipur": [
+"IN"
+],
+"Jakarta": [
+"ID"
+],
+"Jeddah": [
+"SA"
+],
+"Jena": [
+"DE"
+],
+"Jersey City": [
+"US"
+],
+"Jerusalem": [
+"IL"
+],
+"Johannesburg": [
+"ZA"
+],
+"Johor Bahru": [
+"MY"
+],
+"Jubail": [
+"SA"
+],
+"Jurong": [
+"SG"
+],
+"Jönköping": [
+"SE"
+],
+"Kansas City": [
+"US"
+],
+"Kaohsiung": [
+"TW"
+],
+"Karachi": [
+"PK"
+],
+"Karlsruhe": [
+"DE"
+],
+"Kassel": [
+"DE"
+],
+"Kathmandu": [
+"NP"
+],
+"Katowice": [
+"PL"
+],
+"Kaunas": [
+"LT"
+],
+"Kawasaki": [
+"JP"
+],
+"Kelowna": [
+"CA"
+],
+"Kharkiv": [
+"UA"
+],
+"Khobar": [
+"SA"
+],
+"Kiel": [
+"DE"
+],
+"Kiev": [
+"UA"
+],
+"Kigali": [
+"RW"
+],
+"Kilkenny": [
+"IE"
+],
+"Kingston": [
+"CA",
+"JM",
+"GB"
+],
+"Kirchberg": [
+"LU"
+],
+"Kirkland": [
+"US"
+],
+"Kista": [
+"SE"
+],
+"Kitchener": [
+"CA"
+],
+"Klagenfurt": [
+"AT"
+],
+"Kobe": [
+"JP"
+],
+"Kochi": [
+"IN"
+],
+"Koeln": [
+"DE"
+],
+"Kolkata": [
+"IN"
+],
+"Kosice": [
+"SK"
+],
+"Kowloon": [
+"HK"
+],
+"Košice": [
+"SK"
+],
+"Krakow": [
+"PL"
+],
+"Kraków": [
+"PL"
+],
+"Kuala Lumpur": [
+"MY"
+],
+"Kuwait City": [
+"KW"
+],
+"Kyiv": [
+"UA"
+],
+"Kyoto": [
+"JP"
+],
+"Köln": [
+"DE"
+],
+"København": [
+"DK"
+],
+"La Defense": [
+"FR"
+],
+"La Défense": [
+"FR"
+],
+"Lagos": [
+"NG"
+],
+"Lahore": [
+"PK"
+],
+"Larnaca": [
+"CY"
+],
+"Las Palmas": [
+"ES"
+],
+"Las Vegas": [
+"US"
+],
+"Lausanne": [
+"CH"
+],
+"Laval": [
+"CA"
+],
+"Le Havre": [
+"FR"
+],
+"Leatherhead": [
+"GB"
+],
+"Leeds": [
+"GB"
+],
+"Lehi": [
+"US"
+],
+"Leicester": [
+"GB"
+],
+"Leiden": [
+"NL"
+],
+"Leipzig": [
+"DE"
+],
+"Leudelange": [
+"LU"
+],
+"Leuven": [
+"BE"
+],
+"Levallois-Perret": [
+"FR"
+],
+"Liege": [
+"BE"
+],
+"Lille": [
+"FR"
+],
+"Lima": [
+"PE",
+"US"
+],
+"Limassol": [
+"CY"
+],
+"Limerick": [
+"IE"
+],
+"Lincoln": [
+"GB"
+],
+"Linkoping": [
+"SE"
+],
+"Linköping": [
+"SE"
+],
+"Linz": [
+"AT"
+],
+"Lisboa": [
+"PT"
+],
+"Lisbon": [
+"PT"
+],
+"Little Rock": [
+"US"
+],
+"Liverpool": [
+"GB"
+],
+"Liège": [
+"BE"
+],
+"Ljubljana": [
+"SI"
+],
+"Lodz": [
+"PL"
+],
+"London": [
+"GB",
+"CA"
+],
+"Long Beach": [
+"US"
+],
+"Los Angeles": [
+"US"
+],
+"Los Gatos": [
+"US"
+],
+"Louisville": [
+"US"
+],
+"Lublin": [
+"PL"
+],
+"Lucerne": [
+"CH"
+],
+"Lucknow": [
+"IN"
+],
+"Lugano": [
+"CH"
+],
+"Lund": [
+"SE"
+],
+"Luton": [
+"GB"
+],
+"Luxembourg": [
+"LU"
+],
+"Luxembourg City": [
+"LU"
+],
+"Luzern": [
+"CH"
+],
+"Lviv": [
+"UA"
+],
+"Lyon": [
+"FR"
+],
+"Lübeck": [
+"DE"
+],
+"Maastricht": [
+"NL"
+],
+"Madinah": [
+"SA"
+],
+"Madison": [
+"US"
+],
+"Madrid": [
+"ES"
+],
+"Madurai": [
+"IN"
+],
+"Maidenhead": [
+"GB"
+],
+"Mainz": [
+"DE"
+],
+"Makati": [
+"PH"
+],
+"Makkah": [
+"SA"
+],
+"Malaga": [
+"ES"
+],
+"Malmo": [
+"SE"
+],
+"Malmö": [
+"SE"
+],
+"Manama": [
+"BH"
+],
+"Manchester": [
+"GB",
+"US"
+],
+"Mangalore": [
+"IN"
+],
+"Manhattan": [
+"US"
+],
+"Manila": [
+"PH"
+],
+"Mannheim": [
+"DE"
+],
+"Markham": [
+"CA"
+],
+"Marrakech": [
+"MA"
+],
+"Marseille": [
+"FR"
+],
+"Masdar City": [
+"AE"
+],
+"Massy": [
+"FR"
+],
+"Matosinhos": [
+"PT"
+],
+"McLean": [
+"US"
+],
+"Mecca": [
+"SA"
+],
+"Mechelen": [
+"BE"
+],
+"Medellin": [
+"CO"
+],
+"Medellín": [
+"CO"
+],
+"Medina": [
+"SA"
+],
+"Melbourne": [
+"AU"
+],
+"Memphis": [
+"US"
+],
+"Mendoza": [
+"AR"
+],
+"Menlo Park": [
+"US"
+],
+"Mexico City": [
+"MX"
+],
+"Miami": [
+"US"
+],
+"Middlesbrough": [
+"GB"
+],
+"Milan": [
+"IT"
+],
+"Milano": [
+"IT"
+],
+"Milpitas": [
+"US"
+],
+"Milton Keynes": [
+"GB"
+],
+"Milwaukee": [
+"US"
+],
+"Minato": [
+"JP"
+],
+"Minneapolis": [
+"US"
+],
+"Minsk": [
+"BY"
+],
+"Mississauga": [
+"CA"
+],
+"Modena": [
+"IT"
+],
+"Mombasa": [
+"KE"
+],
+"Monterrey": [
+"MX"
+],
+"Montevideo": [
+"UY"
+],
+"Montpellier": [
+"FR"
+],
+"Montreal": [
+"CA"
+],
+"Montréal": [
+"CA"
+],
+"Moscow": [
+"RU"
+],
+"Mountain View": [
+"US"
+],
+"Muenchen": [
+"DE"
+],
+"Muenster": [
+"DE"
+],
+"Mumbai": [
+"IN"
+],
+"Munich": [
+"DE"
+],
+"Munsbach": [
+"LU"
+],
+"Murcia": [
+"ES"
+],
+"Muscat": [
+"OM"
+],
+"Mysore": [
+"IN"
+],
+"Mysuru": [
+"IN"
+],
+"Málaga": [
+"ES"
+],
+"München": [
+"DE"
+],
+"Münster": [
+"DE"
+],
+"NEOM": [
+"SA"
+],
+"NYC": [
+"US"
+],
+"Nagoya": [
+"JP"
+],
+"Nagpur": [
+"IN"
+],
+"Nairobi": [
+"KE"
+],
+"Namur": [
+"BE"
+],
+"Nanjing": [
+"CN"
+],
+"Nanterre": [
+"FR"
+],
+"Nantes": [
+"FR"
+],
+"Naples": [
+"IT"
+],
+"Napoli": [
+"IT"
+],
+"Nashville": [
+"US"
+],
+"Navi Mumbai": [
+"IN"
+],
+"Netanya": [
+"IL"
+],
+"Neuchâtel": [
+"CH"
+],
+"New Delhi": [
+"IN"
+],
+"New Haven": [
+"US"
+],
+"New Orleans": [
+"US"
+],
+"New York": [
+"US"
+],
+"New York City": [
+"US"
+],
+"Newark": [
+"US"
+],
+"Newcastle": [
+"GB",
+"AU"
+],
+"Newcastle NSW": [
+"AU"
+],
+"Newcastle upon Tyne": [
+"GB"
+],
+"Nice": [
+"FR"
+],
+"Nicosia": [
+"CY"
+],
+"Nijmegen": [
+"NL"
+],
+"Noida": [
+"IN"
+],
+"Norfolk": [
+"US"
+],
+"Norrköping": [
+"SE"
+],
+"North Sydney": [
+"AU"
+],
+"Northampton": [
+"GB"
+],
+"Norwich": [
+"GB"
+],
+"Nottingham": [
+"GB"
+],
+"Novi Sad": [
+"RS"
+],
+"Nuernberg": [
+"DE"
+],
+"Nuremberg": [
+"DE"
+],
+"Nürnberg": [
+"DE"
+],
+"Oakland": [
+"US"
+],
+"Oakville": [
+"CA"
+],
+"Odense": [
+"DK"
+],
+"Odesa": [
+"UA"
+],
+"Odessa": [
+"UA"
+],
+"Oeiras": [
+"PT"
+],
+"Oklahoma City": [
+"US"
+],
+"Omaha": [
+"US"
+],
+"One-North": [
+"SG"
+],
+"Orlando": [
+"US"
+],
+"Osaka": [
+"JP"
+],
+"Oslo": [
+"NO"
+],
+"Ostrava": [
+"CZ"
+],
+"Ottawa": [
+"CA"
+],
+"Oulu": [
+"FI"
+],
+"Oxford": [
+"GB"
+],
+"Paderborn": [
+"DE"
+],
+"Padova": [
+"IT"
+],
+"Padua": [
+"IT"
+],
+"Palermo": [
+"IT"
+],
+"Palma": [
+"ES"
+],
+"Palma de Mallorca": [
+"ES"
+],
+"Palo Alto": [
+"US"
+],
+"Pamplona": [
+"ES"
+],
+"Panama City": [
+"PA"
+],
+"Pangyo": [
+"KR"
+],
+"Paris": [
+"FR",
+"US"
+],
+"Parma": [
+"IT"
+],
+"Parramatta": [
+"AU"
+],
+"Pasadena": [
+"US"
+],
+"Pasig": [
+"PH"
+],
+"Patna": [
+"IN"
+],
+"Penang": [
+"MY"
+],
+"Perth": [
+"AU",
+"GB"
+],
+"Petah Tikva": [
+"IL"
+],
+"Petaling Jaya": [
+"MY"
+],
+"Peterborough": [
+"GB"
+],
+"Philadelphia": [
+"US"
+],
+"Phoenix": [
+"US"
+],
+"Pisa": [
+"IT"
+],
+"Pittsburgh": [
+"US"
+],
+"Plano": [
+"US"
+],
+"Plovdiv": [
+"BG"
+],
+"Plymouth": [
+"GB"
+],
+"Portland": [
+"US"
+],
+"Porto": [
+"PT"
+],
+"Porto Alegre": [
+"BR"
+],
+"Potsdam": [
+"DE"
+],
+"Poznan": [
+"PL"
+],
+"Poznań": [
+"PL"
+],
+"Prague": [
+"CZ"
+],
+"Praha": [
+"CZ"
+],
+"Preston": [
+"GB"
+],
+"Pretoria": [
+"ZA"
+],
+"Princeton": [
+"US"
+],
+"Providence": [
+"US"
+],
+"Provo": [
+"US"
+],
+"Puebla": [
+"MX"
+],
+"Pune": [
+"IN"
+],
+"Quebec City": [
+"CA"
+],
+"Queretaro": [
+"MX"
+],
+"Querétaro": [
+"MX"
+],
+"Quezon City": [
+"PH"
+],
+"Quito": [
+"EC"
+],
+"Québec City": [
+"CA"
+],
+"Ra'anana": [
+"IL"
+],
+"Raanana": [
+"IL"
+],
+"Rabat": [
+"MA"
+],
+"Raleigh": [
+"US"
+],
+"Ranchi": [
+"IN"
+],
+"Ras Al Khaimah": [
+"AE"
+],
+"Rawalpindi": [
+"PK"
+],
+"Reading": [
+"GB",
+"US"
+],
+"Recife": [
+"BR"
+],
+"Redmond": [
+"US"
+],
+"Redwood City": [
+"US"
+],
+"Regensburg": [
+"DE"
+],
+"Regina": [
+"CA"
+],
+"Reims": [
+"FR"
+],
+"Rennes": [
+"FR"
+],
+"Research Triangle": [
+"US"
+],
+"Reston": [
+"US"
+],
+"Reykjavik": [
+"IS"
+],
+"Reykjavík": [
+"IS"
+],
+"Richmond": [
+"US",
+"CA",
+"GB"
+],
+"Richmond BC": [
+"CA"
+],
+"Riga": [
+"LV"
+],
+"Rio de Janeiro": [
+"BR"
+],
+"Riyadh": [
+"SA"
+],
+"Rochester": [
+"US"
+],
+"Rockville": [
+"US"
+],
+"Roma": [
+"IT"
+],
+"Rome": [
+"IT"
+],
+"Rosario": [
+"AR"
+],
+"Rostock": [
+"DE"
+],
+"Rotkreuz": [
+"CH"
+],
+"Rotterdam": [
+"NL"
+],
+"Rouen": [
+"FR"
+],
+"Rzeszow": [
+"PL"
+],
+"Rzeszów": [
+"PL"
+],
+"Saclay": [
+"FR"
+],
+"Sacramento": [
+"US"
+],
+"Saint Louis": [
+"US"
+],
+"Saint Petersburg": [
+"RU"
+],
+"Saint-Étienne": [
+"FR"
+],
+"Salford": [
+"GB"
+],
+"Salt Lake City": [
+"US"
+],
+"Salvador": [
+"BR"
+],
+"Salzburg": [
+"AT"
+],
+"San Antonio": [
+"US"
+],
+"San Diego": [
+"US"
+],
+"San Francisco": [
+"US"
+],
+"San Francisco Bay Area": [
+"US"
+],
+"San Jose": [
+"US",
+"CR"
+],
+"San José Costa Rica": [
+"CR"
+],
+"San Juan": [
+"PR"
+],
+"San Mateo": [
+"US"
+],
+"San Sebastián": [
+"ES"
+],
+"Sandton": [
+"ZA"
+],
+"Sant Cugat": [
+"ES"
+],
+"Santa Clara": [
+"US"
+],
+"Santa Monica": [
+"US"
+],
+"Santander": [
+"ES"
+],
+"Santiago": [
+"CL",
+"ES"
+],
+"Santiago de Chile": [
+"CL"
+],
+"Santo Domingo": [
+"DO"
+],
+"Sao Paulo": [
+"BR"
+],
+"Sapporo": [
+"JP"
+],
+"Saskatoon": [
+"CA"
+],
+"Schaffhausen": [
+"CH"
+],
+"Schiphol": [
+"NL"
+],
+"Scottsdale": [
+"US"
+],
+"Seattle": [
+"US"
+],
+"Sendai": [
+"JP"
+],
+"Seongnam": [
+"KR"
+],
+"Seoul": [
+"KR"
+],
+"Setúbal": [
+"PT"
+],
+"Sevilla": [
+"ES"
+],
+"Seville": [
+"ES"
+],
+"Shanghai": [
+"CN"
+],
+"Shannon": [
+"IE"
+],
+"Sharjah": [
+"AE"
+],
+"Sheffield": [
+"GB"
+],
+"Shenzhen": [
+"CN"
+],
+"Shibuya": [
+"JP"
+],
+"Shinjuku": [
+"JP"
+],
+"Silicon Valley": [
+"US"
+],
+"Singapore": [
+"SG"
+],
+"Singapore City": [
+"SG"
+],
+"Sliema": [
+"MT"
+],
+"Sligo": [
+"IE"
+],
+"Slough": [
+"GB"
+],
+"Sofia": [
+"BG"
+],
+"Solna": [
+"SE"
+],
+"Somerville": [
+"US"
+],
+"Sophia Antipolis": [
+"FR"
+],
+"Sopot": [
+"PL"
+],
+"South San Francisco": [
+"US"
+],
+"Southampton": [
+"GB"
+],
+"Split": [
+"HR"
+],
+"Spokane": [
+"US"
+],
+"St. Gallen": [
+"CH"
+],
+"St. John's": [
+"CA"
+],
+"St. Julian's": [
+"MT"
+],
+"St. Louis": [
+"US"
+],
+"St. Petersburg": [
+"RU"
+],
+"Stamford": [
+"US"
+],
+"Stavanger": [
+"NO"
+],
+"Stevenage": [
+"GB"
+],
+"Stirling": [
+"GB"
+],
+"Stockholm": [
+"SE"
+],
+"Stockport": [
+"GB"
+],
+"Stoke-on-Trent": [
+"GB"
+],
+"Strasbourg": [
+"FR"
+],
+"Strassen": [
+"LU"
+],
+"Stuttgart": [
+"DE"
+],
+"Sundbyberg": [
+"SE"
+],
+"Sunderland": [
+"GB"
+],
+"Sunnyvale": [
+"US"
+],
+"Sunshine Coast": [
+"AU"
+],
+"Surabaya": [
+"ID"
+],
+"Surat": [
+"IN"
+],
+"Surrey BC": [
+"CA"
+],
+"Suzhou": [
+"CN"
+],
+"Swansea": [
+"GB"
+],
+"Swindon": [
+"GB"
+],
+"Sydney": [
+"AU"
+],
+"Szczecin": [
+"PL"
+],
+"São Paulo": [
+"BR"
+],
+"Tabuk": [
+"SA"
+],
+"Tacoma": [
+"US"
+],
+"Taguig": [
+"PH"
+],
+"Taichung": [
+"TW"
+],
+"Taipei": [
+"TW"
+],
+"Tallinn": [
+"EE"
+],
+"Tampa": [
+"US"
+],
+"Tampere": [
+"FI"
+],
+"Tarragona": [
+"ES"
+],
+"Tartu": [
+"EE"
+],
+"Tashkent": [
+"UZ"
+],
+"Tbilisi": [
+"GE"
+],
+"Tel Aviv": [
+"IL"
+],
+"Tel Aviv-Yafo": [
+"IL"
+],
+"Tempe": [
+"US"
+],
+"Thane": [
+"IN"
+],
+"The Hague": [
+"NL"
+],
+"Thessaloniki": [
+"GR"
+],
+"Thiruvananthapuram": [
+"IN"
+],
+"Thuwal": [
+"SA"
+],
+"Tianjin": [
+"CN"
+],
+"Tijuana": [
+"MX"
+],
+"Tilburg": [
+"NL"
+],
+"Timisoara": [
+"RO"
+],
+"Timișoara": [
+"RO"
+],
+"Tokyo": [
+"JP"
+],
+"Torino": [
+"IT"
+],
+"Toronto": [
+"CA"
+],
+"Torun": [
+"PL"
+],
+"Toruń": [
+"PL"
+],
+"Toulon": [
+"FR"
+],
+"Toulouse": [
+"FR"
+],
+"Townsville": [
+"AU"
+],
+"Trieste": [
+"IT"
+],
+"Trivandrum": [
+"IN"
+],
+"Trondheim": [
+"NO"
+],
+"Tucson": [
+"US"
+],
+"Tulsa": [
+"US"
+],
+"Tunis": [
+"TN"
+],
+"Turin": [
+"IT"
+],
+"Turku": [
+"FI"
+],
+"Ulm": [
+"DE"
+],
+"Umeå": [
+"SE"
+],
+"Unterföhring": [
+"DE"
+],
+"Uppsala": [
+"SE"
+],
+"Utrecht": [
+"NL"
+],
+"Uxbridge": [
+"GB"
+],
+"Vadodara": [
+"IN"
+],
+"Valencia": [
+"ES",
+"VE"
+],
+"Valladolid": [
+"ES"
+],
+"Valletta": [
+"MT"
+],
+"Vancouver": [
+"CA"
+],
+"Vantaa": [
+"FI"
+],
+"Varna": [
+"BG"
+],
+"Vaughan": [
+"CA"
+],
+"Veldhoven": [
+"NL"
+],
+"Venezia": [
+"IT"
+],
+"Venice": [
+"IT"
+],
+"Verona": [
+"IT"
+],
+"Victoria": [
+"CA",
+"AU"
+],
+"Victoria BC": [
+"CA"
+],
+"Vienna": [
+"AT"
+],
+"Vigo": [
+"ES"
+],
+"Vijayawada": [
+"IN"
+],
+"Vilnius": [
+"LT"
+],
+"Visakhapatnam": [
+"IN"
+],
+"Vizag": [
+"IN"
+],
+"Västerås": [
+"SE"
+],
+"Wageningen": [
+"NL"
+],
+"Walldorf": [
+"DE"
+],
+"Waltham": [
+"US"
+],
+"Warrington": [
+"GB"
+],
+"Warsaw": [
+"PL"
+],
+"Warszawa": [
+"PL"
+],
+"Washington": [
+"US",
+"GB"
+],
+"Waterford": [
+"IE"
+],
+"Waterloo": [
+"CA",
+"BE"
+],
+"Watford": [
+"GB"
+],
+"Wellington": [
+"NZ"
+],
+"Wien": [
+"AT"
+],
+"Wiesbaden": [
+"DE"
+],
+"Windsor": [
+"CA",
+"GB"
+],
+"Winnipeg": [
+"CA"
+],
+"Winterthur": [
+"CH"
+],
+"Wolfsburg": [
+"DE"
+],
+"Wollongong": [
+"AU"
+],
+"Wolverhampton": [
+"GB"
+],
+"Worcester": [
+"GB"
+],
+"Wroclaw": [
+"PL"
+],
+"Wrocław": [
+"PL"
+],
+"Wuhan": [
+"CN"
+],
+"Wuppertal": [
+"DE"
+],
+"Xi'an": [
+"CN"
+],
+"Xiamen": [
+"CN"
+],
+"Yerevan": [
+"AM"
+],
+"Yogyakarta": [
+"ID"
+],
+"Yokohama": [
+"JP"
+],
+"York": [
+"GB"
+],
+"Zagreb": [
+"HR"
+],
+"Zaragoza": [
+"ES"
+],
+"Zuerich": [
+"CH"
+],
+"Zug": [
+"CH"
+],
+"Zurich": [
+"CH"
+],
+"Zwolle": [
+"NL"
+],
+"Zürich": [
+"CH"
+],
+"Örebro": [
+"SE"
+],
+"İstanbul": [
+"TR"
+],
+"İzmir": [
+"TR"
+],
+"Łódź": [
+"PL"
+]
+},
+"codes": {
+"AB": [
+{
+"country": "CA",
+"kind": "state"
+}
+],
+"ABW": [
+{
+"country": "AW",
+"kind": "country"
+}
+],
+"ACT": [
+{
+"country": "AU",
+"kind": "state"
+}
+],
+"AD": [
+{
+"country": "AD",
+"kind": "country"
+}
+],
+"AE": [
+{
+"country": "AE",
+"kind": "country"
+}
+],
+"AF": [
+{
+"country": "AF",
+"kind": "country"
+}
+],
+"AFG": [
+{
+"country": "AF",
+"kind": "country"
+}
+],
+"AG": [
+{
+"country": "AG",
+"kind": "country"
+}
+],
+"AGO": [
+{
+"country": "AO",
+"kind": "country"
+}
+],
+"AI": [
+{
+"country": "AI",
+"kind": "country"
+}
+],
+"AIA": [
+{
+"country": "AI",
+"kind": "country"
+}
+],
+"AK": [
+{
+"country": "US",
+"kind": "state"
+}
+],
+"AL": [
+{
+"country": "US",
+"kind": "state"
+},
+{
+"country": "AL",
+"kind": "country"
+}
+],
+"ALB": [
+{
+"country": "AL",
+"kind": "country"
+}
+],
+"AM": [
+{
+"country": "AM",
+"kind": "country"
+}
+],
+"AND": [
+{
+"country": "AD",
+"kind": "country"
+}
+],
+"AO": [
+{
+"country": "AO",
+"kind": "country"
+}
+],
+"AR": [
+{
+"country": "US",
+"kind": "state"
+},
+{
+"country": "AR",
+"kind": "country"
+}
+],
+"ARE": [
+{
+"country": "AE",
+"kind": "country"
+}
+],
+"ARG": [
+{
+"country": "AR",
+"kind": "country"
+}
+],
+"ARM": [
+{
+"country": "AM",
+"kind": "country"
+}
+],
+"AS": [
+{
+"country": "AS",
+"kind": "country"
+}
+],
+"ASM": [
+{
+"country": "AS",
+"kind": "country"
+}
+],
+"AT": [
+{
+"country": "AT",
+"kind": "country"
+}
+],
+"ATG": [
+{
+"country": "AG",
+"kind": "country"
+}
+],
+"AU": [
+{
+"country": "AU",
+"kind": "country"
+}
+],
+"AUS": [
+{
+"country": "AU",
+"kind": "country"
+}
+],
+"AUT": [
+{
+"country": "AT",
+"kind": "country"
+}
+],
+"AW": [
+{
+"country": "AW",
+"kind": "country"
+}
+],
+"AZ": [
+{
+"country": "US",
+"kind": "state"
+},
+{
+"country": "AZ",
+"kind": "country"
+}
+],
+"AZE": [
+{
+"country": "AZ",
+"kind": "country"
+}
+],
+"BA": [
+{
+"country": "BA",
+"kind": "country"
+}
+],
+"BB": [
+{
+"country": "BB",
+"kind": "country"
+}
+],
+"BC": [
+{
+"country": "CA",
+"kind": "state"
+}
+],
+"BD": [
+{
+"country": "BD",
+"kind": "country"
+}
+],
+"BDI": [
+{
+"country": "BI",
+"kind": "country"
+}
+],
+"BE": [
+{
+"country": "BE",
+"kind": "country"
+}
+],
+"BEL": [
+{
+"country": "BE",
+"kind": "country"
+}
+],
+"BEN": [
+{
+"country": "BJ",
+"kind": "country"
+}
+],
+"BF": [
+{
+"country": "BF",
+"kind": "country"
+}
+],
+"BFA": [
+{
+"country": "BF",
+"kind": "country"
+}
+],
+"BG": [
+{
+"country": "BG",
+"kind": "country"
+}
+],
+"BGD": [
+{
+"country": "BD",
+"kind": "country"
+}
+],
+"BGR": [
+{
+"country": "BG",
+"kind": "country"
+}
+],
+"BH": [
+{
+"country": "BH",
+"kind": "country"
+}
+],
+"BHR": [
+{
+"country": "BH",
+"kind": "country"
+}
+],
+"BHS": [
+{
+"country": "BS",
+"kind": "country"
+}
+],
+"BI": [
+{
+"country": "BI",
+"kind": "country"
+}
+],
+"BIH": [
+{
+"country": "BA",
+"kind": "country"
+}
+],
+"BJ": [
+{
+"country": "BJ",
+"kind": "country"
+}
+],
+"BLR": [
+{
+"country": "BY",
+"kind": "country"
+}
+],
+"BLZ": [
+{
+"country": "BZ",
+"kind": "country"
+}
+],
+"BM": [
+{
+"country": "BM",
+"kind": "country"
+}
+],
+"BMU": [
+{
+"country": "BM",
+"kind": "country"
+}
+],
+"BN": [
+{
+"country": "BN",
+"kind": "country"
+}
+],
+"BO": [
+{
+"country": "BO",
+"kind": "country"
+}
+],
+"BOL": [
+{
+"country": "BO",
+"kind": "country"
+}
+],
+"BR": [
+{
+"country": "BR",
+"kind": "country"
+}
+],
+"BRA": [
+{
+"country": "BR",
+"kind": "country"
+}
+],
+"BRB": [
+{
+"country": "BB",
+"kind": "country"
+}
+],
+"BRN": [
+{
+"country": "BN",
+"kind": "country"
+}
+],
+"BS": [
+{
+"country": "BS",
+"kind": "country"
+}
+],
+"BT": [
+{
+"country": "BT",
+"kind": "country"
+}
+],
+"BTN": [
+{
+"country": "BT",
+"kind": "country"
+}
+],
+"BW": [
+{
+"country": "BW",
+"kind": "country"
+}
+],
+"BWA": [
+{
+"country": "BW",
+"kind": "country"
+}
+],
+"BY": [
+{
+"country": "BY",
+"kind": "country"
+}
+],
+"BZ": [
+{
+"country": "BZ",
+"kind": "country"
+}
+],
+"CA": [
+{
+"country": "US",
+"kind": "state"
+},
+{
+"country": "CA",
+"kind": "country"
+}
+],
+"CAF": [
+{
+"country": "CF",
+"kind": "country"
+}
+],
+"CAN": [
+{
+"country": "CA",
+"kind": "country"
+}
+],
+"CD": [
+{
+"country": "CD",
+"kind": "country"
+}
+],
+"CF": [
+{
+"country": "CF",
+"kind": "country"
+}
+],
+"CG": [
+{
+"country": "CG",
+"kind": "country"
+}
+],
+"CH": [
+{
+"country": "CH",
+"kind": "country"
+}
+],
+"CHE": [
+{
+"country": "CH",
+"kind": "country"
+}
+],
+"CHL": [
+{
+"country": "CL",
+"kind": "country"
+}
+],
+"CHN": [
+{
+"country": "CN",
+"kind": "country"
+}
+],
+"CI": [
+{
+"country": "CI",
+"kind": "country"
+}
+],
+"CIV": [
+{
+"country": "CI",
+"kind": "country"
+}
+],
+"CL": [
+{
+"country": "CL",
+"kind": "country"
+}
+],
+"CM": [
+{
+"country": "CM",
+"kind": "country"
+}
+],
+"CMR": [
+{
+"country": "CM",
+"kind": "country"
+}
+],
+"CN": [
+{
+"country": "CN",
+"kind": "country"
+}
+],
+"CO": [
+{
+"country": "US",
+"kind": "state"
+},
+{
+"country": "CO",
+"kind": "country"
+}
+],
+"COD": [
+{
+"country": "CD",
+"kind": "country"
+}
+],
+"COG": [
+{
+"country": "CG",
+"kind": "country"
+}
+],
+"COL": [
+{
+"country": "CO",
+"kind": "country"
+}
+],
+"CPV": [
+{
+"country": "CV",
+"kind": "country"
+}
+],
+"CR": [
+{
+"country": "CR",
+"kind": "country"
+}
+],
+"CRI": [
+{
+"country": "CR",
+"kind": "country"
+}
+],
+"CT": [
+{
+"country": "US",
+"kind": "state"
+}
+],
+"CU": [
+{
+"country": "CU",
+"kind": "country"
+}
+],
+"CUB": [
+{
+"country": "CU",
+"kind": "country"
+}
+],
+"CUW": [
+{
+"country": "CW",
+"kind": "country"
+}
+],
+"CV": [
+{
+"country": "CV",
+"kind": "country"
+}
+],
+"CW": [
+{
+"country": "CW",
+"kind": "country"
+}
+],
+"CY": [
+{
+"country": "CY",
+"kind": "country"
+}
+],
+"CYM": [
+{
+"country": "KY",
+"kind": "country"
+}
+],
+"CYP": [
+{
+"country": "CY",
+"kind": "country"
+}
+],
+"CZ": [
+{
+"country": "CZ",
+"kind": "country"
+}
+],
+"CZE": [
+{
+"country": "CZ",
+"kind": "country"
+}
+],
+"DC": [
+{
+"country": "US",
+"kind": "state"
+}
+],
+"DE": [
+{
+"country": "US",
+"kind": "state"
+},
+{
+"country": "DE",
+"kind": "country"
+}
+],
+"DEU": [
+{
+"country": "DE",
+"kind": "country"
+}
+],
+"DJ": [
+{
+"country": "DJ",
+"kind": "country"
+}
+],
+"DJI": [
+{
+"country": "DJ",
+"kind": "country"
+}
+],
+"DK": [
+{
+"country": "DK",
+"kind": "country"
+}
+],
+"DM": [
+{
+"country": "DM",
+"kind": "country"
+}
+],
+"DMA": [
+{
+"country": "DM",
+"kind": "country"
+}
+],
+"DNK": [
+{
+"country": "DK",
+"kind": "country"
+}
+],
+"DO": [
+{
+"country": "DO",
+"kind": "country"
+}
+],
+"DOM": [
+{
+"country": "DO",
+"kind": "country"
+}
+],
+"DZ": [
+{
+"country": "DZ",
+"kind": "country"
+}
+],
+"DZA": [
+{
+"country": "DZ",
+"kind": "country"
+}
+],
+"EC": [
+{
+"country": "EC",
+"kind": "country"
+}
+],
+"ECU": [
+{
+"country": "EC",
+"kind": "country"
+}
+],
+"EE": [
+{
+"country": "EE",
+"kind": "country"
+}
+],
+"EG": [
+{
+"country": "EG",
+"kind": "country"
+}
+],
+"EGY": [
+{
+"country": "EG",
+"kind": "country"
+}
+],
+"ER": [
+{
+"country": "ER",
+"kind": "country"
+}
+],
+"ERI": [
+{
+"country": "ER",
+"kind": "country"
+}
+],
+"ES": [
+{
+"country": "ES",
+"kind": "country"
+}
+],
+"ESP": [
+{
+"country": "ES",
+"kind": "country"
+}
+],
+"EST": [
+{
+"country": "EE",
+"kind": "country"
+}
+],
+"ET": [
+{
+"country": "ET",
+"kind": "country"
+}
+],
+"ETH": [
+{
+"country": "ET",
+"kind": "country"
+}
+],
+"FI": [
+{
+"country": "FI",
+"kind": "country"
+}
+],
+"FIN": [
+{
+"country": "FI",
+"kind": "country"
+}
+],
+"FJ": [
+{
+"country": "FJ",
+"kind": "country"
+}
+],
+"FJI": [
+{
+"country": "FJ",
+"kind": "country"
+}
+],
+"FL": [
+{
+"country": "US",
+"kind": "state"
+}
+],
+"FO": [
+{
+"country": "FO",
+"kind": "country"
+}
+],
+"FR": [
+{
+"country": "FR",
+"kind": "country"
+}
+],
+"FRA": [
+{
+"country": "FR",
+"kind": "country"
+}
+],
+"FRO": [
+{
+"country": "FO",
+"kind": "country"
+}
+],
+"GA": [
+{
+"country": "US",
+"kind": "state"
+},
+{
+"country": "GA",
+"kind": "country"
+}
+],
+"GAB": [
+{
+"country": "GA",
+"kind": "country"
+}
+],
+"GB": [
+{
+"country": "GB",
+"kind": "country"
+}
+],
+"GBR": [
+{
+"country": "GB",
+"kind": "country"
+}
+],
+"GD": [
+{
+"country": "GD",
+"kind": "country"
+}
+],
+"GE": [
+{
+"country": "GE",
+"kind": "country"
+}
+],
+"GEO": [
+{
+"country": "GE",
+"kind": "country"
+}
+],
+"GH": [
+{
+"country": "GH",
+"kind": "country"
+}
+],
+"GHA": [
+{
+"country": "GH",
+"kind": "country"
+}
+],
+"GI": [
+{
+"country": "GI",
+"kind": "country"
+}
+],
+"GIB": [
+{
+"country": "GI",
+"kind": "country"
+}
+],
+"GIN": [
+{
+"country": "GN",
+"kind": "country"
+}
+],
+"GL": [
+{
+"country": "GL",
+"kind": "country"
+}
+],
+"GM": [
+{
+"country": "GM",
+"kind": "country"
+}
+],
+"GMB": [
+{
+"country": "GM",
+"kind": "country"
+}
+],
+"GN": [
+{
+"country": "GN",
+"kind": "country"
+}
+],
+"GNB": [
+{
+"country": "GW",
+"kind": "country"
+}
+],
+"GNQ": [
+{
+"country": "GQ",
+"kind": "country"
+}
+],
+"GQ": [
+{
+"country": "GQ",
+"kind": "country"
+}
+],
+"GR": [
+{
+"country": "GR",
+"kind": "country"
+}
+],
+"GRC": [
+{
+"country": "GR",
+"kind": "country"
+}
+],
+"GRD": [
+{
+"country": "GD",
+"kind": "country"
+}
+],
+"GRL": [
+{
+"country": "GL",
+"kind": "country"
+}
+],
+"GT": [
+{
+"country": "GT",
+"kind": "country"
+}
+],
+"GTM": [
+{
+"country": "GT",
+"kind": "country"
+}
+],
+"GU": [
+{
+"country": "GU",
+"kind": "country"
+}
+],
+"GUM": [
+{
+"country": "GU",
+"kind": "country"
+}
+],
+"GUY": [
+{
+"country": "GY",
+"kind": "country"
+}
+],
+"GW": [
+{
+"country": "GW",
+"kind": "country"
+}
+],
+"GY": [
+{
+"country": "GY",
+"kind": "country"
+}
+],
+"HI": [
+{
+"country": "US",
+"kind": "state"
+}
+],
+"HK": [
+{
+"country": "HK",
+"kind": "country"
+}
+],
+"HKG": [
+{
+"country": "HK",
+"kind": "country"
+}
+],
+"HN": [
+{
+"country": "HN",
+"kind": "country"
+}
+],
+"HND": [
+{
+"country": "HN",
+"kind": "country"
+}
+],
+"HR": [
+{
+"country": "HR",
+"kind": "country"
+}
+],
+"HRV": [
+{
+"country": "HR",
+"kind": "country"
+}
+],
+"HT": [
+{
+"country": "HT",
+"kind": "country"
+}
+],
+"HTI": [
+{
+"country": "HT",
+"kind": "country"
+}
+],
+"HU": [
+{
+"country": "HU",
+"kind": "country"
+}
+],
+"HUN": [
+{
+"country": "HU",
+"kind": "country"
+}
+],
+"IA": [
+{
+"country": "US",
+"kind": "state"
+}
+],
+"ID": [
+{
+"country": "US",
+"kind": "state"
+},
+{
+"country": "ID",
+"kind": "country"
+}
+],
+"IDN": [
+{
+"country": "ID",
+"kind": "country"
+}
+],
+"IE": [
+{
+"country": "IE",
+"kind": "country"
+}
+],
+"IL": [
+{
+"country": "US",
+"kind": "state"
+},
+{
+"country": "IL",
+"kind": "country"
+}
+],
+"IM": [
+{
+"country": "IM",
+"kind": "country"
+}
+],
+"IMN": [
+{
+"country": "IM",
+"kind": "country"
+}
+],
+"IN": [
+{
+"country": "US",
+"kind": "state"
+},
+{
+"country": "IN",
+"kind": "country"
+}
+],
+"IND": [
+{
+"country": "IN",
+"kind": "country"
+}
+],
+"IQ": [
+{
+"country": "IQ",
+"kind": "country"
+}
+],
+"IR": [
+{
+"country": "IR",
+"kind": "country"
+}
+],
+"IRL": [
+{
+"country": "IE",
+"kind": "country"
+}
+],
+"IRN": [
+{
+"country": "IR",
+"kind": "country"
+}
+],
+"IRQ": [
+{
+"country": "IQ",
+"kind": "country"
+}
+],
+"IS": [
+{
+"country": "IS",
+"kind": "country"
+}
+],
+"ISL": [
+{
+"country": "IS",
+"kind": "country"
+}
+],
+"ISR": [
+{
+"country": "IL",
+"kind": "country"
+}
+],
+"IT": [
+{
+"country": "IT",
+"kind": "country"
+}
+],
+"ITA": [
+{
+"country": "IT",
+"kind": "country"
+}
+],
+"JAM": [
+{
+"country": "JM",
+"kind": "country"
+}
+],
+"JE": [
+{
+"country": "JE",
+"kind": "country"
+}
+],
+"JEY": [
+{
+"country": "JE",
+"kind": "country"
+}
+],
+"JM": [
+{
+"country": "JM",
+"kind": "country"
+}
+],
+"JO": [
+{
+"country": "JO",
+"kind": "country"
+}
+],
+"JOR": [
+{
+"country": "JO",
+"kind": "country"
+}
+],
+"JP": [
+{
+"country": "JP",
+"kind": "country"
+}
+],
+"JPN": [
+{
+"country": "JP",
+"kind": "country"
+}
+],
+"KAZ": [
+{
+"country": "KZ",
+"kind": "country"
+}
+],
+"KE": [
+{
+"country": "KE",
+"kind": "country"
+}
+],
+"KEN": [
+{
+"country": "KE",
+"kind": "country"
+}
+],
+"KG": [
+{
+"country": "KG",
+"kind": "country"
+}
+],
+"KGZ": [
+{
+"country": "KG",
+"kind": "country"
+}
+],
+"KH": [
+{
+"country": "KH",
+"kind": "country"
+}
+],
+"KHM": [
+{
+"country": "KH",
+"kind": "country"
+}
+],
+"KN": [
+{
+"country": "KN",
+"kind": "country"
+}
+],
+"KNA": [
+{
+"country": "KN",
+"kind": "country"
+}
+],
+"KOR": [
+{
+"country": "KR",
+"kind": "country"
+}
+],
+"KR": [
+{
+"country": "KR",
+"kind": "country"
+}
+],
+"KS": [
+{
+"country": "US",
+"kind": "state"
+}
+],
+"KSA": [
+{
+"country": "SA",
+"kind": "country"
+}
+],
+"KW": [
+{
+"country": "KW",
+"kind": "country"
+}
+],
+"KWT": [
+{
+"country": "KW",
+"kind": "country"
+}
+],
+"KY": [
+{
+"country": "US",
+"kind": "state"
+},
+{
+"country": "KY",
+"kind": "country"
+}
+],
+"KZ": [
+{
+"country": "KZ",
+"kind": "country"
+}
+],
+"LA": [
+{
+"country": "US",
+"kind": "state"
+},
+{
+"country": "LA",
+"kind": "country"
+}
+],
+"LAO": [
+{
+"country": "LA",
+"kind": "country"
+}
+],
+"LB": [
+{
+"country": "LB",
+"kind": "country"
+}
+],
+"LBN": [
+{
+"country": "LB",
+"kind": "country"
+}
+],
+"LBR": [
+{
+"country": "LR",
+"kind": "country"
+}
+],
+"LBY": [
+{
+"country": "LY",
+"kind": "country"
+}
+],
+"LC": [
+{
+"country": "LC",
+"kind": "country"
+}
+],
+"LCA": [
+{
+"country": "LC",
+"kind": "country"
+}
+],
+"LI": [
+{
+"country": "LI",
+"kind": "country"
+}
+],
+"LIE": [
+{
+"country": "LI",
+"kind": "country"
+}
+],
+"LK": [
+{
+"country": "LK",
+"kind": "country"
+}
+],
+"LKA": [
+{
+"country": "LK",
+"kind": "country"
+}
+],
+"LR": [
+{
+"country": "LR",
+"kind": "country"
+}
+],
+"LS": [
+{
+"country": "LS",
+"kind": "country"
+}
+],
+"LSO": [
+{
+"country": "LS",
+"kind": "country"
+}
+],
+"LT": [
+{
+"country": "LT",
+"kind": "country"
+}
+],
+"LTU": [
+{
+"country": "LT",
+"kind": "country"
+}
+],
+"LU": [
+{
+"country": "LU",
+"kind": "country"
+}
+],
+"LUX": [
+{
+"country": "LU",
+"kind": "country"
+}
+],
+"LV": [
+{
+"country": "LV",
+"kind": "country"
+}
+],
+"LVA": [
+{
+"country": "LV",
+"kind": "country"
+}
+],
+"LY": [
+{
+"country": "LY",
+"kind": "country"
+}
+],
+"MA": [
+{
+"country": "US",
+"kind": "state"
+},
+{
+"country": "MA",
+"kind": "country"
+}
+],
+"MAC": [
+{
+"country": "MO",
+"kind": "country"
+}
+],
+"MAR": [
+{
+"country": "MA",
+"kind": "country"
+}
+],
+"MB": [
+{
+"country": "CA",
+"kind": "state"
+}
+],
+"MC": [
+{
+"country": "MC",
+"kind": "country"
+}
+],
+"MCO": [
+{
+"country": "MC",
+"kind": "country"
+}
+],
+"MD": [
+{
+"country": "US",
+"kind": "state"
+},
+{
+"country": "MD",
+"kind": "country"
+}
+],
+"MDA": [
+{
+"country": "MD",
+"kind": "country"
+}
+],
+"MDG": [
+{
+"country": "MG",
+"kind": "country"
+}
+],
+"MDV": [
+{
+"country": "MV",
+"kind": "country"
+}
+],
+"ME": [
+{
+"country": "US",
+"kind": "state"
+},
+{
+"country": "ME",
+"kind": "country"
+}
+],
+"MEX": [
+{
+"country": "MX",
+"kind": "country"
+}
+],
+"MG": [
+{
+"country": "MG",
+"kind": "country"
+}
+],
+"MI": [
+{
+"country": "US",
+"kind": "state"
+}
+],
+"MK": [
+{
+"country": "MK",
+"kind": "country"
+}
+],
+"MKD": [
+{
+"country": "MK",
+"kind": "country"
+}
+],
+"ML": [
+{
+"country": "ML",
+"kind": "country"
+}
+],
+"MLI": [
+{
+"country": "ML",
+"kind": "country"
+}
+],
+"MLT": [
+{
+"country": "MT",
+"kind": "country"
+}
+],
+"MM": [
+{
+"country": "MM",
+"kind": "country"
+}
+],
+"MMR": [
+{
+"country": "MM",
+"kind": "country"
+}
+],
+"MN": [
+{
+"country": "US",
+"kind": "state"
+},
+{
+"country": "MN",
+"kind": "country"
+}
+],
+"MNE": [
+{
+"country": "ME",
+"kind": "country"
+}
+],
+"MNG": [
+{
+"country": "MN",
+"kind": "country"
+}
+],
+"MO": [
+{
+"country": "US",
+"kind": "state"
+},
+{
+"country": "MO",
+"kind": "country"
+}
+],
+"MOZ": [
+{
+"country": "MZ",
+"kind": "country"
+}
+],
+"MS": [
+{
+"country": "US",
+"kind": "state"
+}
+],
+"MT": [
+{
+"country": "US",
+"kind": "state"
+},
+{
+"country": "MT",
+"kind": "country"
+}
+],
+"MU": [
+{
+"country": "MU",
+"kind": "country"
+}
+],
+"MUS": [
+{
+"country": "MU",
+"kind": "country"
+}
+],
+"MV": [
+{
+"country": "MV",
+"kind": "country"
+}
+],
+"MW": [
+{
+"country": "MW",
+"kind": "country"
+}
+],
+"MWI": [
+{
+"country": "MW",
+"kind": "country"
+}
+],
+"MX": [
+{
+"country": "MX",
+"kind": "country"
+}
+],
+"MY": [
+{
+"country": "MY",
+"kind": "country"
+}
+],
+"MYS": [
+{
+"country": "MY",
+"kind": "country"
+}
+],
+"MZ": [
+{
+"country": "MZ",
+"kind": "country"
+}
+],
+"NA": [
+{
+"country": "NA",
+"kind": "country"
+}
+],
+"NAM": [
+{
+"country": "NA",
+"kind": "country"
+}
+],
+"NB": [
+{
+"country": "CA",
+"kind": "state"
+}
+],
+"NC": [
+{
+"country": "US",
+"kind": "state"
+}
+],
+"ND": [
+{
+"country": "US",
+"kind": "state"
+}
+],
+"NE": [
+{
+"country": "US",
+"kind": "state"
+},
+{
+"country": "NE",
+"kind": "country"
+}
+],
+"NER": [
+{
+"country": "NE",
+"kind": "country"
+}
+],
+"NG": [
+{
+"country": "NG",
+"kind": "country"
+}
+],
+"NGA": [
+{
+"country": "NG",
+"kind": "country"
+}
+],
+"NH": [
+{
+"country": "US",
+"kind": "state"
+}
+],
+"NI": [
+{
+"country": "NI",
+"kind": "country"
+}
+],
+"NIC": [
+{
+"country": "NI",
+"kind": "country"
+}
+],
+"NJ": [
+{
+"country": "US",
+"kind": "state"
+}
+],
+"NL": [
+{
+"country": "CA",
+"kind": "state"
+},
+{
+"country": "NL",
+"kind": "country"
+}
+],
+"NLD": [
+{
+"country": "NL",
+"kind": "country"
+}
+],
+"NM": [
+{
+"country": "US",
+"kind": "state"
+}
+],
+"NO": [
+{
+"country": "NO",
+"kind": "country"
+}
+],
+"NOR": [
+{
+"country": "NO",
+"kind": "country"
+}
+],
+"NP": [
+{
+"country": "NP",
+"kind": "country"
+}
+],
+"NPL": [
+{
+"country": "NP",
+"kind": "country"
+}
+],
+"NS": [
+{
+"country": "CA",
+"kind": "state"
+}
+],
+"NSW": [
+{
+"country": "AU",
+"kind": "state"
+}
+],
+"NT": [
+{
+"country": "CA",
+"kind": "state"
+},
+{
+"country": "AU",
+"kind": "state"
+}
+],
+"NU": [
+{
+"country": "CA",
+"kind": "state"
+}
+],
+"NV": [
+{
+"country": "US",
+"kind": "state"
+}
+],
+"NY": [
+{
+"country": "US",
+"kind": "state"
+}
+],
+"NZ": [
+{
+"country": "NZ",
+"kind": "country"
+},
+{
+"country": "NZ",
+"kind": "country"
+}
+],
+"NZL": [
+{
+"country": "NZ",
+"kind": "country"
+}
+],
+"OH": [
+{
+"country": "US",
+"kind": "state"
+}
+],
+"OK": [
+{
+"country": "US",
+"kind": "state"
+}
+],
+"OM": [
+{
+"country": "OM",
+"kind": "country"
+}
+],
+"OMN": [
+{
+"country": "OM",
+"kind": "country"
+}
+],
+"ON": [
+{
+"country": "CA",
+"kind": "state"
+}
+],
+"OR": [
+{
+"country": "US",
+"kind": "state"
+}
+],
+"PA": [
+{
+"country": "US",
+"kind": "state"
+},
+{
+"country": "PA",
+"kind": "country"
+}
+],
+"PAK": [
+{
+"country": "PK",
+"kind": "country"
+}
+],
+"PAN": [
+{
+"country": "PA",
+"kind": "country"
+}
+],
+"PE": [
+{
+"country": "CA",
+"kind": "state"
+},
+{
+"country": "PE",
+"kind": "country"
+}
+],
+"PER": [
+{
+"country": "PE",
+"kind": "country"
+}
+],
+"PG": [
+{
+"country": "PG",
+"kind": "country"
+}
+],
+"PH": [
+{
+"country": "PH",
+"kind": "country"
+}
+],
+"PHL": [
+{
+"country": "PH",
+"kind": "country"
+}
+],
+"PK": [
+{
+"country": "PK",
+"kind": "country"
+}
+],
+"PL": [
+{
+"country": "PL",
+"kind": "country"
+}
+],
+"PNG": [
+{
+"country": "PG",
+"kind": "country"
+}
+],
+"POL": [
+{
+"country": "PL",
+"kind": "country"
+}
+],
+"PR": [
+{
+"country": "PR",
+"kind": "country"
+}
+],
+"PRC": [
+{
+"country": "CN",
+"kind": "country"
+}
+],
+"PRI": [
+{
+"country": "PR",
+"kind": "country"
+}
+],
+"PRT": [
+{
+"country": "PT",
+"kind": "country"
+}
+],
+"PRY": [
+{
+"country": "PY",
+"kind": "country"
+}
+],
+"PS": [
+{
+"country": "PS",
+"kind": "country"
+}
+],
+"PSE": [
+{
+"country": "PS",
+"kind": "country"
+}
+],
+"PT": [
+{
+"country": "PT",
+"kind": "country"
+}
+],
+"PY": [
+{
+"country": "PY",
+"kind": "country"
+}
+],
+"QA": [
+{
+"country": "QA",
+"kind": "country"
+}
+],
+"QAT": [
+{
+"country": "QA",
+"kind": "country"
+}
+],
+"QC": [
+{
+"country": "CA",
+"kind": "state"
+}
+],
+"QLD": [
+{
+"country": "AU",
+"kind": "state"
+}
+],
+"RI": [
+{
+"country": "US",
+"kind": "state"
+}
+],
+"RO": [
+{
+"country": "RO",
+"kind": "country"
+}
+],
+"ROK": [
+{
+"country": "KR",
+"kind": "country"
+}
+],
+"ROU": [
+{
+"country": "RO",
+"kind": "country"
+}
+],
+"RS": [
+{
+"country": "RS",
+"kind": "country"
+}
+],
+"RSA": [
+{
+"country": "ZA",
+"kind": "country"
+}
+],
+"RU": [
+{
+"country": "RU",
+"kind": "country"
+}
+],
+"RUS": [
+{
+"country": "RU",
+"kind": "country"
+}
+],
+"RW": [
+{
+"country": "RW",
+"kind": "country"
+}
+],
+"RWA": [
+{
+"country": "RW",
+"kind": "country"
+}
+],
+"SA": [
+{
+"country": "AU",
+"kind": "state"
+},
+{
+"country": "SA",
+"kind": "country"
+}
+],
+"SAU": [
+{
+"country": "SA",
+"kind": "country"
+}
+],
+"SC": [
+{
+"country": "US",
+"kind": "state"
+},
+{
+"country": "SC",
+"kind": "country"
+}
+],
+"SD": [
+{
+"country": "US",
+"kind": "state"
+},
+{
+"country": "SD",
+"kind": "country"
+}
+],
+"SDN": [
+{
+"country": "SD",
+"kind": "country"
+}
+],
+"SE": [
+{
+"country": "SE",
+"kind": "country"
+}
+],
+"SEN": [
+{
+"country": "SN",
+"kind": "country"
+}
+],
+"SG": [
+{
+"country": "SG",
+"kind": "country"
+}
+],
+"SGP": [
+{
+"country": "SG",
+"kind": "country"
+}
+],
+"SI": [
+{
+"country": "SI",
+"kind": "country"
+}
+],
+"SK": [
+{
+"country": "CA",
+"kind": "state"
+},
+{
+"country": "SK",
+"kind": "country"
+}
+],
+"SL": [
+{
+"country": "SL",
+"kind": "country"
+}
+],
+"SLE": [
+{
+"country": "SL",
+"kind": "country"
+}
+],
+"SLV": [
+{
+"country": "SV",
+"kind": "country"
+}
+],
+"SM": [
+{
+"country": "SM",
+"kind": "country"
+}
+],
+"SMR": [
+{
+"country": "SM",
+"kind": "country"
+}
+],
+"SN": [
+{
+"country": "SN",
+"kind": "country"
+}
+],
+"SO": [
+{
+"country": "SO",
+"kind": "country"
+}
+],
+"SOM": [
+{
+"country": "SO",
+"kind": "country"
+}
+],
+"SR": [
+{
+"country": "SR",
+"kind": "country"
+}
+],
+"SRB": [
+{
+"country": "RS",
+"kind": "country"
+}
+],
+"SS": [
+{
+"country": "SS",
+"kind": "country"
+}
+],
+"SSD": [
+{
+"country": "SS",
+"kind": "country"
+}
+],
+"SUR": [
+{
+"country": "SR",
+"kind": "country"
+}
+],
+"SV": [
+{
+"country": "SV",
+"kind": "country"
+}
+],
+"SVK": [
+{
+"country": "SK",
+"kind": "country"
+}
+],
+"SVN": [
+{
+"country": "SI",
+"kind": "country"
+}
+],
+"SWE": [
+{
+"country": "SE",
+"kind": "country"
+}
+],
+"SWZ": [
+{
+"country": "SZ",
+"kind": "country"
+}
+],
+"SY": [
+{
+"country": "SY",
+"kind": "country"
+}
+],
+"SYC": [
+{
+"country": "SC",
+"kind": "country"
+}
+],
+"SYR": [
+{
+"country": "SY",
+"kind": "country"
+}
+],
+"SZ": [
+{
+"country": "SZ",
+"kind": "country"
+}
+],
+"TAS": [
+{
+"country": "AU",
+"kind": "state"
+}
+],
+"TCD": [
+{
+"country": "TD",
+"kind": "country"
+}
+],
+"TD": [
+{
+"country": "TD",
+"kind": "country"
+}
+],
+"TG": [
+{
+"country": "TG",
+"kind": "country"
+}
+],
+"TGO": [
+{
+"country": "TG",
+"kind": "country"
+}
+],
+"TH": [
+{
+"country": "TH",
+"kind": "country"
+}
+],
+"THA": [
+{
+"country": "TH",
+"kind": "country"
+}
+],
+"TJ": [
+{
+"country": "TJ",
+"kind": "country"
+}
+],
+"TJK": [
+{
+"country": "TJ",
+"kind": "country"
+}
+],
+"TKM": [
+{
+"country": "TM",
+"kind": "country"
+}
+],
+"TL": [
+{
+"country": "TL",
+"kind": "country"
+}
+],
+"TLS": [
+{
+"country": "TL",
+"kind": "country"
+}
+],
+"TM": [
+{
+"country": "TM",
+"kind": "country"
+}
+],
+"TN": [
+{
+"country": "US",
+"kind": "state"
+},
+{
+"country": "TN",
+"kind": "country"
+}
+],
+"TR": [
+{
+"country": "TR",
+"kind": "country"
+}
+],
+"TT": [
+{
+"country": "TT",
+"kind": "country"
+}
+],
+"TTO": [
+{
+"country": "TT",
+"kind": "country"
+}
+],
+"TUN": [
+{
+"country": "TN",
+"kind": "country"
+}
+],
+"TUR": [
+{
+"country": "TR",
+"kind": "country"
+}
+],
+"TW": [
+{
+"country": "TW",
+"kind": "country"
+}
+],
+"TWN": [
+{
+"country": "TW",
+"kind": "country"
+}
+],
+"TX": [
+{
+"country": "US",
+"kind": "state"
+}
+],
+"TZ": [
+{
+"country": "TZ",
+"kind": "country"
+}
+],
+"TZA": [
+{
+"country": "TZ",
+"kind": "country"
+}
+],
+"UA": [
+{
+"country": "UA",
+"kind": "country"
+}
+],
+"UAE": [
+{
+"country": "AE",
+"kind": "country"
+}
+],
+"UG": [
+{
+"country": "UG",
+"kind": "country"
+}
+],
+"UGA": [
+{
+"country": "UG",
+"kind": "country"
+}
+],
+"UK": [
+{
+"country": "GB",
+"kind": "country"
+}
+],
+"UKR": [
+{
+"country": "UA",
+"kind": "country"
+}
+],
+"URY": [
+{
+"country": "UY",
+"kind": "country"
+}
+],
+"US": [
+{
+"country": "US",
+"kind": "country"
+}
+],
+"USA": [
+{
+"country": "US",
+"kind": "country"
+}
+],
+"UT": [
+{
+"country": "US",
+"kind": "state"
+}
+],
+"UY": [
+{
+"country": "UY",
+"kind": "country"
+}
+],
+"UZ": [
+{
+"country": "UZ",
+"kind": "country"
+}
+],
+"UZB": [
+{
+"country": "UZ",
+"kind": "country"
+}
+],
+"VA": [
+{
+"country": "US",
+"kind": "state"
+}
+],
+"VE": [
+{
+"country": "VE",
+"kind": "country"
+}
+],
+"VEN": [
+{
+"country": "VE",
+"kind": "country"
+}
+],
+"VG": [
+{
+"country": "VG",
+"kind": "country"
+}
+],
+"VGB": [
+{
+"country": "VG",
+"kind": "country"
+}
+],
+"VIC": [
+{
+"country": "AU",
+"kind": "state"
+}
+],
+"VN": [
+{
+"country": "VN",
+"kind": "country"
+}
+],
+"VNM": [
+{
+"country": "VN",
+"kind": "country"
+}
+],
+"VT": [
+{
+"country": "US",
+"kind": "state"
+}
+],
+"WA": [
+{
+"country": "US",
+"kind": "state"
+},
+{
+"country": "AU",
+"kind": "state"
+}
+],
+"WI": [
+{
+"country": "US",
+"kind": "state"
+}
+],
+"WV": [
+{
+"country": "US",
+"kind": "state"
+}
+],
+"WY": [
+{
+"country": "US",
+"kind": "state"
+}
+],
+"XK": [
+{
+"country": "XK",
+"kind": "country"
+}
+],
+"XKX": [
+{
+"country": "XK",
+"kind": "country"
+}
+],
+"YE": [
+{
+"country": "YE",
+"kind": "country"
+}
+],
+"YEM": [
+{
+"country": "YE",
+"kind": "country"
+}
+],
+"YT": [
+{
+"country": "CA",
+"kind": "state"
+}
+],
+"ZA": [
+{
+"country": "ZA",
+"kind": "country"
+}
+],
+"ZAF": [
+{
+"country": "ZA",
+"kind": "country"
+}
+],
+"ZM": [
+{
+"country": "ZM",
+"kind": "country"
+}
+],
+"ZMB": [
+{
+"country": "ZM",
+"kind": "country"
+}
+],
+"ZW": [
+{
+"country": "ZW",
+"kind": "country"
+}
+],
+"ZWE": [
+{
+"country": "ZW",
+"kind": "country"
+}
+]
+},
+"countries": {
+"AD": {
+"iso3": "AND",
+"name": "Andorra"
+},
+"AE": {
+"iso3": "ARE",
+"name": "United Arab Emirates"
+},
+"AF": {
+"iso3": "AFG",
+"name": "Afghanistan"
+},
+"AG": {
+"iso3": "ATG",
+"name": "Antigua and Barbuda"
+},
+"AI": {
+"iso3": "AIA",
+"name": "Anguilla"
+},
+"AL": {
+"iso3": "ALB",
+"name": "Albania"
+},
+"AM": {
+"iso3": "ARM",
+"name": "Armenia"
+},
+"AO": {
+"iso3": "AGO",
+"name": "Angola"
+},
+"AR": {
+"iso3": "ARG",
+"name": "Argentina"
+},
+"AS": {
+"iso3": "ASM",
+"name": "American Samoa"
+},
+"AT": {
+"iso3": "AUT",
+"name": "Austria"
+},
+"AU": {
+"iso3": "AUS",
+"name": "Australia"
+},
+"AW": {
+"iso3": "ABW",
+"name": "Aruba"
+},
+"AZ": {
+"iso3": "AZE",
+"name": "Azerbaijan"
+},
+"BA": {
+"iso3": "BIH",
+"name": "Bosnia and Herzegovina"
+},
+"BB": {
+"iso3": "BRB",
+"name": "Barbados"
+},
+"BD": {
+"iso3": "BGD",
+"name": "Bangladesh"
+},
+"BE": {
+"iso3": "BEL",
+"name": "Belgium"
+},
+"BF": {
+"iso3": "BFA",
+"name": "Burkina Faso"
+},
+"BG": {
+"iso3": "BGR",
+"name": "Bulgaria"
+},
+"BH": {
+"iso3": "BHR",
+"name": "Bahrain"
+},
+"BI": {
+"iso3": "BDI",
+"name": "Burundi"
+},
+"BJ": {
+"iso3": "BEN",
+"name": "Benin"
+},
+"BM": {
+"iso3": "BMU",
+"name": "Bermuda"
+},
+"BN": {
+"iso3": "BRN",
+"name": "Brunei"
+},
+"BO": {
+"iso3": "BOL",
+"name": "Bolivia"
+},
+"BR": {
+"iso3": "BRA",
+"name": "Brazil"
+},
+"BS": {
+"iso3": "BHS",
+"name": "Bahamas"
+},
+"BT": {
+"iso3": "BTN",
+"name": "Bhutan"
+},
+"BW": {
+"iso3": "BWA",
+"name": "Botswana"
+},
+"BY": {
+"iso3": "BLR",
+"name": "Belarus"
+},
+"BZ": {
+"iso3": "BLZ",
+"name": "Belize"
+},
+"CA": {
+"iso3": "CAN",
+"name": "Canada"
+},
+"CD": {
+"iso3": "COD",
+"name": "Democratic Republic of the Congo"
+},
+"CF": {
+"iso3": "CAF",
+"name": "Central African Republic"
+},
+"CG": {
+"iso3": "COG",
+"name": "Republic of the Congo"
+},
+"CH": {
+"iso3": "CHE",
+"name": "Switzerland"
+},
+"CI": {
+"iso3": "CIV",
+"name": "Côte d'Ivoire"
+},
+"CL": {
+"iso3": "CHL",
+"name": "Chile"
+},
+"CM": {
+"iso3": "CMR",
+"name": "Cameroon"
+},
+"CN": {
+"iso3": "CHN",
+"name": "China"
+},
+"CO": {
+"iso3": "COL",
+"name": "Colombia"
+},
+"CR": {
+"iso3": "CRI",
+"name": "Costa Rica"
+},
+"CU": {
+"iso3": "CUB",
+"name": "Cuba"
+},
+"CV": {
+"iso3": "CPV",
+"name": "Cabo Verde"
+},
+"CW": {
+"iso3": "CUW",
+"name": "Curaçao"
+},
+"CY": {
+"iso3": "CYP",
+"name": "Cyprus"
+},
+"CZ": {
+"iso3": "CZE",
+"name": "Czech Republic"
+},
+"DE": {
+"iso3": "DEU",
+"name": "Germany"
+},
+"DJ": {
+"iso3": "DJI",
+"name": "Djibouti"
+},
+"DK": {
+"iso3": "DNK",
+"name": "Denmark"
+},
+"DM": {
+"iso3": "DMA",
+"name": "Dominica"
+},
+"DO": {
+"iso3": "DOM",
+"name": "Dominican Republic"
+},
+"DZ": {
+"iso3": "DZA",
+"name": "Algeria"
+},
+"EC": {
+"iso3": "ECU",
+"name": "Ecuador"
+},
+"EE": {
+"iso3": "EST",
+"name": "Estonia"
+},
+"EG": {
+"iso3": "EGY",
+"name": "Egypt"
+},
+"ER": {
+"iso3": "ERI",
+"name": "Eritrea"
+},
+"ES": {
+"iso3": "ESP",
+"name": "Spain"
+},
+"ET": {
+"iso3": "ETH",
+"name": "Ethiopia"
+},
+"FI": {
+"iso3": "FIN",
+"name": "Finland"
+},
+"FJ": {
+"iso3": "FJI",
+"name": "Fiji"
+},
+"FO": {
+"iso3": "FRO",
+"name": "Faroe Islands"
+},
+"FR": {
+"iso3": "FRA",
+"name": "France"
+},
+"GA": {
+"iso3": "GAB",
+"name": "Gabon"
+},
+"GB": {
+"iso3": "GBR",
+"name": "United Kingdom"
+},
+"GD": {
+"iso3": "GRD",
+"name": "Grenada"
+},
+"GE": {
+"iso3": "GEO",
+"name": "Republic of Georgia"
+},
+"GH": {
+"iso3": "GHA",
+"name": "Ghana"
+},
+"GI": {
+"iso3": "GIB",
+"name": "Gibraltar"
+},
+"GL": {
+"iso3": "GRL",
+"name": "Greenland"
+},
+"GM": {
+"iso3": "GMB",
+"name": "Gambia"
+},
+"GN": {
+"iso3": "GIN",
+"name": "Guinea"
+},
+"GQ": {
+"iso3": "GNQ",
+"name": "Equatorial Guinea"
+},
+"GR": {
+"iso3": "GRC",
+"name": "Greece"
+},
+"GT": {
+"iso3": "GTM",
+"name": "Guatemala"
+},
+"GU": {
+"iso3": "GUM",
+"name": "Guam"
+},
+"GW": {
+"iso3": "GNB",
+"name": "Guinea-Bissau"
+},
+"GY": {
+"iso3": "GUY",
+"name": "Guyana"
+},
+"HK": {
+"iso3": "HKG",
+"name": "Hong Kong"
+},
+"HN": {
+"iso3": "HND",
+"name": "Honduras"
+},
+"HR": {
+"iso3": "HRV",
+"name": "Croatia"
+},
+"HT": {
+"iso3": "HTI",
+"name": "Haiti"
+},
+"HU": {
+"iso3": "HUN",
+"name": "Hungary"
+},
+"ID": {
+"iso3": "IDN",
+"name": "Indonesia"
+},
+"IE": {
+"iso3": "IRL",
+"name": "Ireland"
+},
+"IL": {
+"iso3": "ISR",
+"name": "Israel"
+},
+"IM": {
+"iso3": "IMN",
+"name": "Isle of Man"
+},
+"IN": {
+"iso3": "IND",
+"name": "India"
+},
+"IQ": {
+"iso3": "IRQ",
+"name": "Iraq"
+},
+"IR": {
+"iso3": "IRN",
+"name": "Iran"
+},
+"IS": {
+"iso3": "ISL",
+"name": "Iceland"
+},
+"IT": {
+"iso3": "ITA",
+"name": "Italy"
+},
+"JE": {
+"iso3": "JEY",
+"name": "Jersey"
+},
+"JM": {
+"iso3": "JAM",
+"name": "Jamaica"
+},
+"JO": {
+"iso3": "JOR",
+"name": "Jordan"
+},
+"JP": {
+"iso3": "JPN",
+"name": "Japan"
+},
+"KE": {
+"iso3": "KEN",
+"name": "Kenya"
+},
+"KG": {
+"iso3": "KGZ",
+"name": "Kyrgyzstan"
+},
+"KH": {
+"iso3": "KHM",
+"name": "Cambodia"
+},
+"KN": {
+"iso3": "KNA",
+"name": "Saint Kitts and Nevis"
+},
+"KR": {
+"iso3": "KOR",
+"name": "South Korea"
+},
+"KW": {
+"iso3": "KWT",
+"name": "Kuwait"
+},
+"KY": {
+"iso3": "CYM",
+"name": "Cayman Islands"
+},
+"KZ": {
+"iso3": "KAZ",
+"name": "Kazakhstan"
+},
+"LA": {
+"iso3": "LAO",
+"name": "Laos"
+},
+"LB": {
+"iso3": "LBN",
+"name": "Lebanon"
+},
+"LC": {
+"iso3": "LCA",
+"name": "Saint Lucia"
+},
+"LI": {
+"iso3": "LIE",
+"name": "Liechtenstein"
+},
+"LK": {
+"iso3": "LKA",
+"name": "Sri Lanka"
+},
+"LR": {
+"iso3": "LBR",
+"name": "Liberia"
+},
+"LS": {
+"iso3": "LSO",
+"name": "Lesotho"
+},
+"LT": {
+"iso3": "LTU",
+"name": "Lithuania"
+},
+"LU": {
+"iso3": "LUX",
+"name": "Luxembourg"
+},
+"LV": {
+"iso3": "LVA",
+"name": "Latvia"
+},
+"LY": {
+"iso3": "LBY",
+"name": "Libya"
+},
+"MA": {
+"iso3": "MAR",
+"name": "Morocco"
+},
+"MC": {
+"iso3": "MCO",
+"name": "Monaco"
+},
+"MD": {
+"iso3": "MDA",
+"name": "Moldova"
+},
+"ME": {
+"iso3": "MNE",
+"name": "Montenegro"
+},
+"MG": {
+"iso3": "MDG",
+"name": "Madagascar"
+},
+"MK": {
+"iso3": "MKD",
+"name": "North Macedonia"
+},
+"ML": {
+"iso3": "MLI",
+"name": "Mali"
+},
+"MM": {
+"iso3": "MMR",
+"name": "Myanmar"
+},
+"MN": {
+"iso3": "MNG",
+"name": "Mongolia"
+},
+"MO": {
+"iso3": "MAC",
+"name": "Macau"
+},
+"MT": {
+"iso3": "MLT",
+"name": "Malta"
+},
+"MU": {
+"iso3": "MUS",
+"name": "Mauritius"
+},
+"MV": {
+"iso3": "MDV",
+"name": "Maldives"
+},
+"MW": {
+"iso3": "MWI",
+"name": "Malawi"
+},
+"MX": {
+"iso3": "MEX",
+"name": "Mexico"
+},
+"MY": {
+"iso3": "MYS",
+"name": "Malaysia"
+},
+"MZ": {
+"iso3": "MOZ",
+"name": "Mozambique"
+},
+"NA": {
+"iso3": "NAM",
+"name": "Namibia"
+},
+"NE": {
+"iso3": "NER",
+"name": "Niger"
+},
+"NG": {
+"iso3": "NGA",
+"name": "Nigeria"
+},
+"NI": {
+"iso3": "NIC",
+"name": "Nicaragua"
+},
+"NL": {
+"iso3": "NLD",
+"name": "Netherlands"
+},
+"NO": {
+"iso3": "NOR",
+"name": "Norway"
+},
+"NP": {
+"iso3": "NPL",
+"name": "Nepal"
+},
+"NZ": {
+"iso3": "NZL",
+"name": "New Zealand"
+},
+"OM": {
+"iso3": "OMN",
+"name": "Oman"
+},
+"PA": {
+"iso3": "PAN",
+"name": "Panama"
+},
+"PE": {
+"iso3": "PER",
+"name": "Peru"
+},
+"PG": {
+"iso3": "PNG",
+"name": "Papua New Guinea"
+},
+"PH": {
+"iso3": "PHL",
+"name": "Philippines"
+},
+"PK": {
+"iso3": "PAK",
+"name": "Pakistan"
+},
+"PL": {
+"iso3": "POL",
+"name": "Poland"
+},
+"PR": {
+"iso3": "PRI",
+"name": "Puerto Rico"
+},
+"PS": {
+"iso3": "PSE",
+"name": "Palestine"
+},
+"PT": {
+"iso3": "PRT",
+"name": "Portugal"
+},
+"PY": {
+"iso3": "PRY",
+"name": "Paraguay"
+},
+"QA": {
+"iso3": "QAT",
+"name": "Qatar"
+},
+"RO": {
+"iso3": "ROU",
+"name": "Romania"
+},
+"RS": {
+"iso3": "SRB",
+"name": "Serbia"
+},
+"RU": {
+"iso3": "RUS",
+"name": "Russia"
+},
+"RW": {
+"iso3": "RWA",
+"name": "Rwanda"
+},
+"SA": {
+"iso3": "SAU",
+"name": "Saudi Arabia"
+},
+"SC": {
+"iso3": "SYC",
+"name": "Seychelles"
+},
+"SD": {
+"iso3": "SDN",
+"name": "Sudan"
+},
+"SE": {
+"iso3": "SWE",
+"name": "Sweden"
+},
+"SG": {
+"iso3": "SGP",
+"name": "Singapore"
+},
+"SI": {
+"iso3": "SVN",
+"name": "Slovenia"
+},
+"SK": {
+"iso3": "SVK",
+"name": "Slovakia"
+},
+"SL": {
+"iso3": "SLE",
+"name": "Sierra Leone"
+},
+"SM": {
+"iso3": "SMR",
+"name": "San Marino"
+},
+"SN": {
+"iso3": "SEN",
+"name": "Senegal"
+},
+"SO": {
+"iso3": "SOM",
+"name": "Somalia"
+},
+"SR": {
+"iso3": "SUR",
+"name": "Suriname"
+},
+"SS": {
+"iso3": "SSD",
+"name": "South Sudan"
+},
+"SV": {
+"iso3": "SLV",
+"name": "El Salvador"
+},
+"SY": {
+"iso3": "SYR",
+"name": "Syria"
+},
+"SZ": {
+"iso3": "SWZ",
+"name": "Eswatini"
+},
+"TD": {
+"iso3": "TCD",
+"name": "Chad"
+},
+"TG": {
+"iso3": "TGO",
+"name": "Togo"
+},
+"TH": {
+"iso3": "THA",
+"name": "Thailand"
+},
+"TJ": {
+"iso3": "TJK",
+"name": "Tajikistan"
+},
+"TL": {
+"iso3": "TLS",
+"name": "Timor-Leste"
+},
+"TM": {
+"iso3": "TKM",
+"name": "Turkmenistan"
+},
+"TN": {
+"iso3": "TUN",
+"name": "Tunisia"
+},
+"TR": {
+"iso3": "TUR",
+"name": "Turkey"
+},
+"TT": {
+"iso3": "TTO",
+"name": "Trinidad and Tobago"
+},
+"TW": {
+"iso3": "TWN",
+"name": "Taiwan"
+},
+"TZ": {
+"iso3": "TZA",
+"name": "Tanzania"
+},
+"UA": {
+"iso3": "UKR",
+"name": "Ukraine"
+},
+"UG": {
+"iso3": "UGA",
+"name": "Uganda"
+},
+"US": {
+"iso3": "USA",
+"name": "United States"
+},
+"UY": {
+"iso3": "URY",
+"name": "Uruguay"
+},
+"UZ": {
+"iso3": "UZB",
+"name": "Uzbekistan"
+},
+"VE": {
+"iso3": "VEN",
+"name": "Venezuela"
+},
+"VG": {
+"iso3": "VGB",
+"name": "British Virgin Islands"
+},
+"VN": {
+"iso3": "VNM",
+"name": "Vietnam"
+},
+"XK": {
+"iso3": "XKX",
+"name": "Kosovo"
+},
+"YE": {
+"iso3": "YEM",
+"name": "Yemen"
+},
+"ZA": {
+"iso3": "ZAF",
+"name": "South Africa"
+},
+"ZM": {
+"iso3": "ZMB",
+"name": "Zambia"
+},
+"ZW": {
+"iso3": "ZWE",
+"name": "Zimbabwe"
+}
+},
+"kit": {
+"australia": "AU",
+"canada": "CA",
+"france": "FR",
+"germany": "DE",
+"india": "IN",
+"ireland": "IE",
+"italy": "IT",
+"japan": "JP",
+"luxembourg": "LU",
+"netherlands": "NL",
+"poland": "PL",
+"portugal": "PT",
+"saudi": "SA",
+"singapore": "SG",
+"spain": "ES",
+"sweden": "SE",
+"switzerland": "CH",
+"uae": "AE",
+"uk": "GB",
+"usa": "US"
+},
+"names": {
+"Afghanistan": "AF",
+"Albania": "AL",
+"Algeria": "DZ",
+"American Samoa": "AS",
+"Andorra": "AD",
+"Angola": "AO",
+"Anguilla": "AI",
+"Antigua and Barbuda": "AG",
+"Aotearoa": "NZ",
+"Argentina": "AR",
+"Armenia": "AM",
+"Aruba": "AW",
+"Australia": "AU",
+"Austria": "AT",
+"Azerbaijan": "AZ",
+"Bahamas": "BS",
+"Bahrain": "BH",
+"Bangladesh": "BD",
+"Barbados": "BB",
+"Belarus": "BY",
+"Belgien": "BE",
+"Belgique": "BE",
+"Belgium": "BE",
+"België": "BE",
+"Belize": "BZ",
+"Benin": "BJ",
+"Bermuda": "BM",
+"Bharat": "IN",
+"Bhutan": "BT",
+"Bolivia": "BO",
+"Bosnia": "BA",
+"Bosnia and Herzegovina": "BA",
+"Botswana": "BW",
+"Brasil": "BR",
+"Brazil": "BR",
+"Britain": "GB",
+"British Virgin Islands": "VG",
+"Brunei": "BN",
+"Brunei Darussalam": "BN",
+"Bulgaria": "BG",
+"Burkina Faso": "BF",
+"Burma": "MM",
+"Burundi": "BI",
+"Cabo Verde": "CV",
+"Cambodia": "KH",
+"Cameroon": "CM",
+"Canada": "CA",
+"Cape Verde": "CV",
+"Cayman Islands": "KY",
+"Central African Republic": "CF",
+"Chad": "TD",
+"Chile": "CL",
+"China": "CN",
+"Colombia": "CO",
+"Congo": "CG",
+"Costa Rica": "CR",
+"Cote d'Ivoire": "CI",
+"Croatia": "HR",
+"Cuba": "CU",
+"Curacao": "CW",
+"Curaçao": "CW",
+"Cyprus": "CY",
+"Czech Republic": "CZ",
+"Czechia": "CZ",
+"Côte d'Ivoire": "CI",
+"DR Congo": "CD",
+"DRC": "CD",
+"Danmark": "DK",
+"Democratic Republic of the Congo": "CD",
+"Denmark": "DK",
+"Deutschland": "DE",
+"Djibouti": "DJ",
+"Dominica": "DM",
+"Dominican Republic": "DO",
+"East Timor": "TL",
+"Ecuador": "EC",
+"Eesti": "EE",
+"Egypt": "EG",
+"El Salvador": "SV",
+"Emirates": "AE",
+"England": "GB",
+"Equatorial Guinea": "GQ",
+"Eritrea": "ER",
+"Espana": "ES",
+"España": "ES",
+"Estonia": "EE",
+"Eswatini": "SZ",
+"Ethiopia": "ET",
+"Faroe Islands": "FO",
+"Fiji": "FJ",
+"Finland": "FI",
+"France": "FR",
+"Gabon": "GA",
+"Gambia": "GM",
+"Germany": "DE",
+"Ghana": "GH",
+"Gibraltar": "GI",
+"Great Britain": "GB",
+"Greece": "GR",
+"Greenland": "GL",
+"Grenada": "GD",
+"Guam": "GU",
+"Guatemala": "GT",
+"Guinea": "GN",
+"Guinea-Bissau": "GW",
+"Guyana": "GY",
+"Haiti": "HT",
+"Hellas": "GR",
+"Holland": "NL",
+"Honduras": "HN",
+"Hong Kong": "HK",
+"Hong Kong SAR": "HK",
+"Hrvatska": "HR",
+"Hungary": "HU",
+"Iceland": "IS",
+"India": "IN",
+"Indonesia": "ID",
+"Iran": "IR",
+"Iraq": "IQ",
+"Ireland": "IE",
+"Isle of Man": "IM",
+"Israel": "IL",
+"Italia": "IT",
+"Italy": "IT",
+"Ivory Coast": "CI",
+"Jamaica": "JM",
+"Japan": "JP",
+"Jersey": "JE",
+"Jordan": "JO",
+"Kazakhstan": "KZ",
+"Kenya": "KE",
+"Kingdom of Saudi Arabia": "SA",
+"Korea": "KR",
+"Kosovo": "XK",
+"Kuwait": "KW",
+"Kyrgyzstan": "KG",
+"Laos": "LA",
+"Latvia": "LV",
+"Latvija": "LV",
+"Lebanon": "LB",
+"Lesotho": "LS",
+"Liberia": "LR",
+"Libya": "LY",
+"Liechtenstein": "LI",
+"Lietuva": "LT",
+"Lithuania": "LT",
+"Luxembourg": "LU",
+"Luxemburg": "LU",
+"Macao": "MO",
+"Macau": "MO",
+"Macedonia": "MK",
+"Madagascar": "MG",
+"Magyarország": "HU",
+"Mainland China": "CN",
+"Malawi": "MW",
+"Malaysia": "MY",
+"Maldives": "MV",
+"Mali": "ML",
+"Malta": "MT",
+"Mauritius": "MU",
+"Mexico": "MX",
+"Moldova": "MD",
+"Monaco": "MC",
+"Mongolia": "MN",
+"Montenegro": "ME",
+"Morocco": "MA",
+"Mozambique": "MZ",
+"Myanmar": "MM",
+"México": "MX",
+"Namibia": "NA",
+"Nederland": "NL",
+"Nepal": "NP",
+"Netherlands": "NL",
+"New Zealand": "NZ",
+"Nicaragua": "NI",
+"Niger": "NE",
+"Nigeria": "NG",
+"Norge": "NO",
+"North Macedonia": "MK",
+"Northern Ireland": "GB",
+"Norway": "NO",
+"Oman": "OM",
+"Osterreich": "AT",
+"PRC": "CN",
+"Pakistan": "PK",
+"Palestine": "PS",
+"Panama": "PA",
+"Panamá": "PA",
+"Papua New Guinea": "PG",
+"Paraguay": "PY",
+"Peru": "PE",
+"Perú": "PE",
+"Philippines": "PH",
+"Poland": "PL",
+"Polska": "PL",
+"Portugal": "PT",
+"Puerto Rico": "PR",
+"Qatar": "QA",
+"Republic of Georgia": "GE",
+"Republic of Ireland": "IE",
+"Republic of Korea": "KR",
+"Republic of the Congo": "CG",
+"Romania": "RO",
+"România": "RO",
+"Russia": "RU",
+"Russian Federation": "RU",
+"Rwanda": "RW",
+"Saint Kitts and Nevis": "KN",
+"Saint Lucia": "LC",
+"San Marino": "SM",
+"Saudi Arabia": "SA",
+"Schweiz": "CH",
+"Scotland": "GB",
+"Senegal": "SN",
+"Serbia": "RS",
+"Seychelles": "SC",
+"Sierra Leone": "SL",
+"Singapore": "SG",
+"Slovakia": "SK",
+"Slovenia": "SI",
+"Slovenija": "SI",
+"Slovensko": "SK",
+"Somalia": "SO",
+"South Africa": "ZA",
+"South Korea": "KR",
+"South Sudan": "SS",
+"Spain": "ES",
+"Srbija": "RS",
+"Sri Lanka": "LK",
+"Sudan": "SD",
+"Suisse": "CH",
+"Suomi": "FI",
+"Suriname": "SR",
+"Sverige": "SE",
+"Svizzera": "CH",
+"Swaziland": "SZ",
+"Sweden": "SE",
+"Switzerland": "CH",
+"Syria": "SY",
+"Taiwan": "TW",
+"Tajikistan": "TJ",
+"Tanzania": "TZ",
+"Thailand": "TH",
+"The Netherlands": "NL",
+"Timor-Leste": "TL",
+"Togo": "TG",
+"Trinidad and Tobago": "TT",
+"Tunisia": "TN",
+"Turkey": "TR",
+"Turkiye": "TR",
+"Turkmenistan": "TM",
+"Türkiye": "TR",
+"U.A.E.": "AE",
+"U.K.": "GB",
+"U.S.": "US",
+"U.S.A.": "US",
+"UK": "GB",
+"Uganda": "UG",
+"Ukraine": "UA",
+"United Arab Emirates": "AE",
+"United Kingdom": "GB",
+"United States": "US",
+"United States of America": "US",
+"Uruguay": "UY",
+"Uzbekistan": "UZ",
+"Venezuela": "VE",
+"Viet Nam": "VN",
+"Vietnam": "VN",
+"Wales": "GB",
+"Yemen": "YE",
+"Zambia": "ZM",
+"Zimbabwe": "ZW",
+"Éire": "IE",
+"Österreich": "AT",
+"Česko": "CZ"
+},
+"states": {
+"Alabama": [
+"US"
+],
+"Alaska": [
+"US"
+],
+"Alberta": [
+"CA"
+],
+"Andhra Pradesh": [
+"IN"
+],
+"Arizona": [
+"US"
+],
+"Arkansas": [
+"US"
+],
+"Arunachal Pradesh": [
+"IN"
+],
+"Assam": [
+"IN"
+],
+"Australian Capital Territory": [
+"AU"
+],
+"Baden-Wurttemberg": [
+"DE"
+],
+"Baden-Württemberg": [
+"DE"
+],
+"Bavaria": [
+"DE"
+],
+"Bayern": [
+"DE"
+],
+"Bihar": [
+"IN"
+],
+"Brandenburg": [
+"DE"
+],
+"British Columbia": [
+"CA"
+],
+"California": [
+"US"
+],
+"Chandigarh": [
+"IN"
+],
+"Chhattisgarh": [
+"IN"
+],
+"Colorado": [
+"US"
+],
+"Connecticut": [
+"US"
+],
+"Delaware": [
+"US"
+],
+"Delhi NCR": [
+"IN"
+],
+"District of Columbia": [
+"US"
+],
+"Florida": [
+"US"
+],
+"Georgia": [
+"US"
+],
+"Goa": [
+"IN"
+],
+"Gujarat": [
+"IN"
+],
+"Haryana": [
+"IN"
+],
+"Hawaii": [
+"US"
+],
+"Hesse": [
+"DE"
+],
+"Hessen": [
+"DE"
+],
+"Himachal Pradesh": [
+"IN"
+],
+"Idaho": [
+"US"
+],
+"Illinois": [
+"US"
+],
+"Indiana": [
+"US"
+],
+"Iowa": [
+"US"
+],
+"Jammu and Kashmir": [
+"IN"
+],
+"Jharkhand": [
+"IN"
+],
+"Kansas": [
+"US"
+],
+"Karnataka": [
+"IN"
+],
+"Kentucky": [
+"US"
+],
+"Kerala": [
+"IN"
+],
+"Ladakh": [
+"IN"
+],
+"Louisiana": [
+"US"
+],
+"Lower Saxony": [
+"DE"
+],
+"Madhya Pradesh": [
+"IN"
+],
+"Maharashtra": [
+"IN"
+],
+"Maine": [
+"US"
+],
+"Manipur": [
+"IN"
+],
+"Manitoba": [
+"CA"
+],
+"Maryland": [
+"US"
+],
+"Massachusetts": [
+"US"
+],
+"Mecklenburg-Vorpommern": [
+"DE"
+],
+"Meghalaya": [
+"IN"
+],
+"Michigan": [
+"US"
+],
+"Minnesota": [
+"US"
+],
+"Mississippi": [
+"US"
+],
+"Missouri": [
+"US"
+],
+"Mizoram": [
+"IN"
+],
+"Montana": [
+"US"
+],
+"NCR": [
+"IN"
+],
+"NRW": [
+"DE"
+],
+"Nagaland": [
+"IN"
+],
+"National Capital Region": [
+"IN"
+],
+"Nebraska": [
+"US"
+],
+"Nevada": [
+"US"
+],
+"New Brunswick": [
+"CA"
+],
+"New Hampshire": [
+"US"
+],
+"New Jersey": [
+"US"
+],
+"New Mexico": [
+"US"
+],
+"New South Wales": [
+"AU"
+],
+"New York State": [
+"US"
+],
+"Newfoundland": [
+"CA"
+],
+"Newfoundland and Labrador": [
+"CA"
+],
+"Niedersachsen": [
+"DE"
+],
+"Nordrhein-Westfalen": [
+"DE"
+],
+"North Carolina": [
+"US"
+],
+"North Dakota": [
+"US"
+],
+"North Rhine-Westphalia": [
+"DE"
+],
+"Northern Territory": [
+"AU"
+],
+"Northwest Territories": [
+"CA"
+],
+"Nova Scotia": [
+"CA"
+],
+"Nunavut": [
+"CA"
+],
+"Odisha": [
+"IN"
+],
+"Ohio": [
+"US"
+],
+"Oklahoma": [
+"US"
+],
+"Ontario": [
+"CA"
+],
+"Oregon": [
+"US"
+],
+"Orissa": [
+"IN"
+],
+"Pennsylvania": [
+"US"
+],
+"Prince Edward Island": [
+"CA"
+],
+"Puducherry": [
+"IN"
+],
+"Quebec": [
+"CA"
+],
+"Queensland": [
+"AU"
+],
+"Québec": [
+"CA"
+],
+"Rajasthan": [
+"IN"
+],
+"Rheinland-Pfalz": [
+"DE"
+],
+"Rhineland-Palatinate": [
+"DE"
+],
+"Rhode Island": [
+"US"
+],
+"Saarland": [
+"DE"
+],
+"Sachsen": [
+"DE"
+],
+"Sachsen-Anhalt": [
+"DE"
+],
+"Saskatchewan": [
+"CA"
+],
+"Saxony": [
+"DE"
+],
+"Saxony-Anhalt": [
+"DE"
+],
+"Schleswig-Holstein": [
+"DE"
+],
+"Sikkim": [
+"IN"
+],
+"South Australia": [
+"AU"
+],
+"South Carolina": [
+"US"
+],
+"South Dakota": [
+"US"
+],
+"Tamil Nadu": [
+"IN"
+],
+"Tasmania": [
+"AU"
+],
+"Telangana": [
+"IN"
+],
+"Tennessee": [
+"US"
+],
+"Texas": [
+"US"
+],
+"Thuringia": [
+"DE"
+],
+"Thüringen": [
+"DE"
+],
+"Tripura": [
+"IN"
+],
+"Utah": [
+"US"
+],
+"Uttar Pradesh": [
+"IN"
+],
+"Uttarakhand": [
+"IN"
+],
+"Vermont": [
+"US"
+],
+"Victoria State": [
+"AU"
+],
+"Virginia": [
+"US"
+],
+"Washington D.C.": [
+"US"
+],
+"Washington DC": [
+"US"
+],
+"Washington State": [
+"US"
+],
+"Washington, D.C.": [
+"US"
+],
+"West Bengal": [
+"IN"
+],
+"West Virginia": [
+"US"
+],
+"Western Australia": [
+"AU"
+],
+"Wisconsin": [
+"US"
+],
+"Wyoming": [
+"US"
+],
+"Yukon": [
+"CA"
+]
+}
+}

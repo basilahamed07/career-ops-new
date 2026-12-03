@@ -1,0 +1,12 @@
+[Unit]
+Description=Job finder — sort the big company list by country, every night
+
+[Timer]
+# 02:00 Asia/Kolkata, every day. Set by: python3 scripts/setup.py set-time (the nightly sort runs 5 h before the daily run).
+# Apply with: sudo bash scripts/install_timers.sh
+OnCalendar=*-*-* 02:00 Asia/Kolkata
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target
