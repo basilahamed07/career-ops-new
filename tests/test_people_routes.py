@@ -324,5 +324,51 @@ class TestPersonRoutes(Base):
         self.assertEqual(c.get(f"/api/people/job/{jid}").status_code, 200)
 
 
+class TestPersonScriptRunner(Base):
+    def wait_task(self, c, tid):
+        for _ in range(100):
+            s = c.get(f"/api/people/task/{tid}").get_json()
+            if s and s["state"] != "running":
+                return s
+            time.sleep(0.05)
+        self.fail("person task did not finish")
+
+    def test_run_access_admin_only(self):
+        anon = self.client()
+        self.assertEqual(anon.post("/api/people/carol/run/daily", headers=ORIGIN).status_code, 401)
+        self.assertEqual(anon.get("/api/people/task/abc").status_code, 401)
+        non = self.client("her")
+        for act in ("daily", "site", "log"):
+            self.assertEqual(non.post(f"/api/people/carol/run/{act}", headers=ORIGIN).status_code, 403)
+        self.assertEqual(non.get("/api/people/task/abc").status_code, 403)
+        adm = self.client("alice")
+        self.assertEqual(adm.post("/api/people/carol/run/daily").status_code, 403)  # missing Origin
+
+    def test_admin_can_run_person_scripts_and_check_log(self):
+        ck = self.kits["carol"]
+        write(os.path.join(ck, "scripts", "run_daily.sh"),
+              "#!/usr/bin/env bash\necho ran-for-carol\necho site=$SITE_DIR\n")
+        write(os.path.join(ck, "data", "last-run.jsonl"),
+              '{"step":"careers:uk","rc":0,"secs":1,"at":"2026-12-03T03:00:00Z"}\n')
+        day = time.strftime("%Y-%m-%d", time.gmtime())
+        write(os.path.join(ck, "logs", day + ".log"), "line 1\nline 2\n")
+        c = self.client("alice")
+        hist = c.get("/api/people/carol/history").get_json()
+        self.assertEqual(hist["run"]["last_at"], "2026-12-03 03:00 UTC")
+        self.assertTrue(hist["run"]["last_ok"])
+        r = c.post("/api/people/carol/run/daily", headers=ORIGIN)
+        self.assertEqual(r.status_code, 200)
+        s = self.wait_task(c, r.get_json()["id"])
+        self.assertEqual(s["state"], "done")
+        self.assertEqual(s["person"], "carol")
+        self.assertIn("ran-for-carol", s["log"])
+        self.assertIn("site=" + os.path.join(ck, "site"), s["log"])
+        log_r = c.post("/api/people/carol/run/log", headers=ORIGIN)
+        ls = self.wait_task(c, log_r.get_json()["id"])
+        self.assertEqual(ls["log"], ["line 1", "line 2"])
+        self.assertEqual(c.post("/api/people/nobody/run/daily", headers=ORIGIN).status_code, 404)
+        self.assertEqual(c.post("/api/people/carol/run/nope", headers=ORIGIN).status_code, 404)
+
+
 if __name__ == "__main__":
     unittest.main()

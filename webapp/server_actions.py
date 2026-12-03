@@ -42,6 +42,20 @@ ACTIONS = collections.OrderedDict([
                  "argv": None, "cwd": "kit", "timeout": 15, "background": False, "confirm": True}),
 ])
 
+PERSON_ACTIONS = collections.OrderedDict([
+    ("daily", {"label": "Run daily search now",
+               "help": "Collects jobs, scores them, and updates this person's website.",
+               "argv": ["bash", "scripts/run_daily.sh"], "cwd": "kit", "timeout": 3600, "background": True,
+               "confirm": True}),
+    ("site", {"label": "Rebuild their website",
+              "help": "Rebuilds this person's job pages from saved data (no new search).",
+              "argv": ["python3", "scripts/build_site.py", "--out", "{site_dir}"], "cwd": "kit",
+              "timeout": 120, "background": False}),
+    ("log", {"label": "Today's run log",
+             "help": "Last 200 lines of today's search log for this person.",
+             "argv": None, "cwd": "kit", "timeout": 15, "background": False}),
+])
+
 
 class Busy(Exception):
     pass
@@ -67,13 +81,14 @@ class ServerTasks:
         with self._lock:
             return any(t["state"] == "running" for t in self._tasks.values())
 
-    def start(self, action_id, kit_dir, site_dir):
-        act = self.actions.get(action_id)
+    def start(self, action_id, kit_dir, site_dir, actions=None, extra_env=None, person=None):
+        pool = self.actions if actions is None else actions
+        act = pool.get(action_id)
         if act is None or act.get("argv") is None and action_id != "log":
             raise KeyError(action_id)
         tid = uuid.uuid4().hex
-        task = {"state": "running", "action": action_id, "label": act["label"], "log": [], "base": 0,
-                "exit_code": None}
+        task = {"state": "running", "action": action_id, "label": act["label"], "person": person,
+                "log": [], "base": 0, "exit_code": None}
         if action_id == "log":  # pure python, instant, never blocks other tasks
             task.update(state="done", exit_code=0, log=[l[:LINE_MAX] for l in tail_today_log(kit_dir)])
             with self._lock:
@@ -86,7 +101,7 @@ class ServerTasks:
             if any(t["state"] == "running" for t in self._tasks.values()):
                 raise Busy()
             self._tasks[tid] = task
-        threading.Thread(target=self._run, args=(tid, argv, kit_dir, act.get("timeout", 60)),
+        threading.Thread(target=self._run, args=(tid, argv, kit_dir, act.get("timeout", 60), extra_env),
                          daemon=True).start()
         return tid
 
@@ -96,7 +111,7 @@ class ServerTasks:
             if not t:
                 return None
             total = t["base"] + len(t["log"])
-            return {"state": t["state"], "action": t["action"], "label": t["label"],
+            return {"state": t["state"], "action": t["action"], "label": t["label"], "person": t.get("person"),
                     "log": t["log"][max(0, since - t["base"]):], "log_total": total,
                     "exit_code": t["exit_code"]}
 
@@ -115,9 +130,11 @@ class ServerTasks:
         with self._lock:
             self._tasks[tid].update(state="done" if code == 0 else "failed", exit_code=code)
 
-    def _run(self, tid, argv, kit_dir, timeout):
+    def _run(self, tid, argv, kit_dir, timeout, extra_env=None):
         env = dict(os.environ)
         env.update(read_env(kit_dir))
+        if extra_env:
+            env.update({k: v for k, v in extra_env.items() if v is not None})
         secrets = sorted({v for k, v in env.items() if len(v) >= 6 and _SECRET_KEY_RE.search(k)},
                          key=len, reverse=True)
         try:

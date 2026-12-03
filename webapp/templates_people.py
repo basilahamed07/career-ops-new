@@ -30,6 +30,8 @@ display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;overflow-wrap:anywhe
 details.chg{margin:6px 0}details.chg summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
 .add{color:var(--apply)}.rem{color:var(--bad)}
 .note{font-size:.88rem}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.85rem;font-weight:700;border:1px solid var(--border)}
+.chip.run{color:var(--blue);background:var(--blue-bg)}.chip.ok{color:var(--apply);background:var(--apply-bg)}.chip.bad{color:var(--bad);background:var(--bad-bg)}
 """
 
 # Shared by the hub and the person page. Everything is inside the page's own function (see the pages below).
@@ -153,6 +155,12 @@ PERSON_PAGE = HEAD.replace("TITLE", "Person") + BASE_CSS + PEOPLE_CSS + _bar(
 <p class="muted" style="margin:0">Update this person's resume. Nothing changes until you press Accept on the review.</p>
 <div class="actions"><a class="btn" href="/people">All people</a> <a class="btn" href="{site}">View their jobs</a></div>
 
+<div class="sect"><h2>Daily search &amp; scripts (admin only)</h2>
+<p class="muted note" id="runstat">Loading status...</p>
+<div class="actions"><button class="btn primary" id="rundaily" type="button">Run daily search now</button> <button class="btn" id="runsite" type="button">Rebuild their website</button> <button class="btn" id="runlog" type="button">Today's run log</button></div>
+<div id="runout" class="hide"><p><strong><span id="runtitle"></span></strong> <span class="chip run" id="runchip" role="status">Running</span> <span class="muted">Elapsed <span id="runt">00:00</span></span></p>
+<pre class="log" id="runpre" aria-live="polite"></pre></div></div>
+
 <div class="sect"><h2>Which AI</h2>
 """ + _FORM_AI + r"""</div>
 
@@ -175,7 +183,7 @@ PERSON_PAGE = HEAD.replace("TITLE", "Person") + BASE_CSS + PEOPLE_CSS + _bar(
 <button class="btn" id="discard" type="button">Throw them away</button></div></div>
 
 <div class="sect"><h2>Earlier versions</h2>
-<p class="muted note">A copy of the old files is saved every time you accept. Restore puts an old version back (and saves the current one first).</p>
+<p class="muted note">A copy of the old files is saved for 7 days every time you accept. Restore puts an old version back (and saves the current one first).</p>
 <ul class="rows" id="backups"></ul></div>
 
 <div class="sect"><h2>Recent requests</h2><ul class="rows" id="history"></ul></div>
@@ -185,9 +193,50 @@ PERSON_PAGE = HEAD.replace("TITLE", "Person") + BASE_CSS + PEOPLE_CSS + _bar(
 {sharedjs}
 var main=$('main'),person=main.dataset.person,max=parseInt(main.dataset.max||'5242880',10)||5242880;
 var types=(main.dataset.types||'pdf,docx,txt,md').split(',');
-var key=person;
+var key=person,taskLive=null;
 afterEnd=function(){busy(false);};
-function busy(on){['upload','send','accept','discard'].forEach(function(i){var e=$(i);if(e){e.disabled=!!on;}});}
+function busy(on){['upload','send','accept','discard','rundaily','runsite','runlog'].forEach(function(i){var e=$(i);if(e){e.disabled=!!on;}});}
+function stopTaskClock(){if(taskLive&&taskLive.clock){clearInterval(taskLive.clock);taskLive.clock=null;}}
+function taskTick(){
+  if(!taskLive){return;}
+  var s=Math.floor((Date.now()-taskLive.t0)/1000),m=Math.floor(s/60);s=s%60;
+  $('runt').textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+}
+function addRunLines(a){
+  var el=$('runpre');
+  if(!a||!a.length){return;}
+  el.textContent+=(el.textContent?'\n':'')+a.join('\n');
+  el.scrollTop=el.scrollHeight;
+}
+function setRunChip(cls,txt){var c=$('runchip');if(c){c.className='chip '+cls;c.textContent=txt;}}
+function beginTask(label){
+  stopTaskClock();
+  taskLive={t0:Date.now(),n:0,clock:setInterval(taskTick,1000)};
+  $('runtitle').textContent=label;$('runpre').textContent='';$('runt').textContent='00:00';
+  setRunChip('run','Running');setCls('runout',true);
+}
+function pollTask(id,label){
+  if(!taskLive){beginTask(label||'Working');}
+  fetch('/api/people/task/'+id+'?since='+taskLive.n,{credentials:'same-origin'}).then(function(r){
+    return r.json().then(function(j){return {status:r.status,j:j};});
+  }).then(function(x){
+    var s=x.j||{};
+    if(x.status===404){stopTaskClock();remember('peopleTask:'+key,null);setRunChip('bad','Not found');busy(false);return;}
+    if(s.label){$('runtitle').textContent=s.label;}
+    addRunLines(s.log);if(typeof s.log_total==='number'){taskLive.n=s.log_total;}
+    if(s.state==='done'){stopTaskClock();remember('peopleTask:'+key,null);setRunChip('ok','Done');busy(false);loadHistory();}
+    else if(s.state==='failed'){stopTaskClock();remember('peopleTask:'+key,null);setRunChip('bad','Failed (code '+s.exit_code+')');busy(false);loadHistory();}
+    else{setTimeout(function(){pollTask(id,label);},2000);}
+  }).catch(function(){setTimeout(function(){pollTask(id,label);},4000);});
+}
+function startRun(act,label,ask){
+  if(ask&&typeof confirm==='function'&&!confirm(label+' for '+person+'?')){return;}
+  busy(true);beginTask(label);
+  sendJson('/api/people/'+encodeURIComponent(person)+'/run/'+act,{},function(x){
+    if(x.j&&x.j.id){remember('peopleTask:'+key,x.j.id);pollTask(x.j.id,label);}
+    else{stopTaskClock();setRunChip('bad','Failed');addRunLines([(x.j&&x.j.error)||'Could not start.']);busy(false);}
+  });
+}
 function line(parent,text,cls){var li=document.createElement('li');if(cls){li.className=cls;}li.textContent=text;parent.appendChild(li);return li;}
 function fillList(el,items,empty){
   el.textContent='';
@@ -196,7 +245,14 @@ function fillList(el,items,empty){
 }
 function loadHistory(){
   fetch('/api/people/'+encodeURIComponent(person)+'/history',{credentials:'same-origin'}).then(function(r){return r.json();}).then(function(j){
-    var h=$('history'),b=$('backups');
+    var h=$('history'),b=$('backups'),rs=$('runstat');
+    if(rs&&j.run){
+      var bits=[];
+      if(j.run.country){bits.push('Country: '+j.run.country);}
+      if(j.run.last_at){bits.push('Last run: '+j.run.last_at+(j.run.last_ok===false?' (failed)':' (ok)'));}
+      else{bits.push('No search run yet');}
+      rs.textContent=bits.join(' | ');
+    }
     if(fillList(h,j.chat,'Nothing yet.')){
       j.chat.forEach(function(c){
         line(h,(c.at||'')+' - '+(c.kind==='refresh'?'Resume upload':'Change request')+' ('+c.state+'): '+(c.request||'')
@@ -295,7 +351,12 @@ $('discard').addEventListener('click',function(){
     else{failBox(x.j&&x.j.error);}
   });
 });
+$('rundaily').addEventListener('click',function(){startRun('daily','Run daily search now',true);});
+$('runsite').addEventListener('click',function(){startRun('site','Rebuild their website',false);});
+$('runlog').addEventListener('click',function(){startRun('log',"Today's run log",false);});
 loadAgents();loadHistory();
+var oldTask=remember('peopleTask:'+key);
+if(oldTask){busy(true);beginTask('Daily search');pollTask(oldTask,'Daily search');}
 var old=remember('peopleJob:'+key);
 if(old){busy(true);begin();follow(old,{key:key,review:showReview,done:onDone});}
 })();

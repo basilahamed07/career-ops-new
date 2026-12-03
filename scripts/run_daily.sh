@@ -38,6 +38,7 @@ find logs -name '*.log' -mtime +30 -delete 2>/dev/null || true
 find data/runs -name '*-raw.json' -mtime +30 -delete 2>/dev/null || true
 
 PY="$(command -v python3 || command -v python)"
+"$PY" -m webapp.people_admin --prune "$ROOT" 2>/dev/null || true
 AI_MODEL="${AI_MODEL:-claude-haiku-5-5}"   # all AI steps use this model (cheap Haiku by default)
 SITE_DIR="${SITE_DIR:-$ROOT/site}"
 COUNTRIES="${JOB_COUNTRIES:-$("$PY" -c "import sys; sys.path.insert(0,'scripts'); import common as C; print(C.profile_value('default_country') or 'singapore')")}"

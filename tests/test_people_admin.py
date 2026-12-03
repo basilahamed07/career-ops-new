@@ -719,6 +719,22 @@ class TestBackups(Person):
         PA.backup(self.ck)
         self.assertLessEqual(len(PA.list_backups(self.ck, )), 10)
 
+    def test_seven_day_resume_retention_prunes_backups_and_uploads(self):
+        now = time.mktime(time.strptime("20261210-120000", "%Y%m%d-%H%M%S"))
+        bdir = os.path.join(self.ck, "data", "backups")
+        udir = os.path.join(self.ck, "data", "uploads")
+        write(os.path.join(bdir, "20261202-110000", "resume.md"), "old-8d")
+        write(os.path.join(bdir, "20261204-120000", "resume.md"), "keep-6d")
+        write(os.path.join(bdir, "20261208-120000", "resume.md"), "keep-2d")
+        write(os.path.join(udir, "resume-20261201-090000.pdf"), "old-9d")
+        write(os.path.join(udir, "resume-20261207-090000.pdf"), "keep-3d")
+        orig = os.path.join(udir, "resume-original.pdf")
+        write(orig, "orig-10d")
+        os.utime(orig, (now - 10 * 86400, now - 10 * 86400))
+        PA.prune_resume_history(self.ck, days=7, now=now)
+        self.assertEqual([b["id"] for b in PA.list_backups(self.ck)], ["20261208-120000", "20261204-120000"])
+        self.assertEqual(os.listdir(udir), ["resume-20261207-090000.pdf"])
+
     def test_list_people(self):
         rows = PA.list_people(users_path=self.users, home=self.home)
         by = {r["name"]: r for r in rows}

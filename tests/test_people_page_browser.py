@@ -233,7 +233,8 @@ class TestPeoplePagesInBrowser(unittest.TestCase):
         self.assertIn('<option value="netherlands">Netherlands</option>', hub)   # dropdown is built from countries/
         person = op.open(base + "/people/carol").read().decode()
         for i in ("newresume", "upload", "chatmsg", "send", "history", "agent", "model", "wait", "log", "fail",
-                  "ok", "okmsg", "review", "rsum", "rchanges", "rwarn", "accept", "discard", "backups"):
+                  "ok", "okmsg", "review", "rsum", "rchanges", "rwarn", "accept", "discard", "backups",
+                  "runstat", "rundaily", "runsite", "runlog", "runout", "runtitle", "runchip", "runt", "runpre"):
             self.assertIn('id="%s"' % i, person, i)
 
     def test_create_flow_reaches_ok(self):

@@ -27,9 +27,9 @@ DEFAULTS = {
     "copy_exclude": ["data/backups", "data/.pending", ".claude/worktrees", "data/registry/raw",
                      "data/registry/backup", "data/registry/sort-state.json", "data/registry/sort-status.json",
                      "data/registry/sort.pid"],
-    "extra_copy": ["config/agents.local.json"], "backups_keep": 10, "keep_original_upload": True,
-    "ai_timeout_secs": 900, "ai_max_turns": 30, "chat_max_chars": 2000, "pdftotext_timeout_secs": 30,
-    "min_free_disk_mb": 500,
+    "extra_copy": ["config/agents.local.json"], "backups_keep": 10, "resume_retention_days": 7,
+    "keep_original_upload": True, "ai_timeout_secs": 900, "ai_max_turns": 30, "chat_max_chars": 2000,
+    "pdftotext_timeout_secs": 30, "min_free_disk_mb": 500,
 }
 # never copied to a new person's kit (personal or generated)
 PERSONAL = [".env", "config/profile.yml", "data/resume.md", "data/cv.json", "data/google", "data/runs", "site", "logs",
@@ -306,7 +306,60 @@ def _backups_dir(kit_dir):
     return os.path.join(kit_dir, "data", "backups")
 
 
-def backup(kit_dir, note="", keep=10):
+def _ts_from_id(text):
+    m = re.search(r"(\d{8}-\d{6})", text or "")
+    if not m:
+        return None
+    try:
+        return time.mktime(time.strptime(m.group(1), "%Y%m%d-%H%M%S"))
+    except ValueError:
+        return None
+
+
+def prune_resume_history(kit_dir, days=7, keep=None, now=None):
+    """Remove stored resume backups and uploaded resume copies older than `days` days (and above `keep`)."""
+    now_ts = time.time() if now is None else float(now)
+    days = max(0, int(days)) if days is not None else 7
+    cutoff = now_ts - days * 86400
+    bdir = _backups_dir(kit_dir)
+    if os.path.isdir(bdir):
+        ids = sorted(d for d in os.listdir(bdir) if BACKUP_RE.match(d))
+        kept = []
+        for bid in ids:
+            p = os.path.join(bdir, bid)
+            ts = _ts_from_id(bid)
+            if ts is None:
+                try:
+                    ts = os.path.getmtime(p)
+                except OSError:
+                    ts = now_ts
+            if days > 0 and ts < cutoff:
+                shutil.rmtree(p, ignore_errors=True)
+            else:
+                kept.append(bid)
+        if keep is not None:
+            for old in kept[:-max(1, int(keep))]:
+                shutil.rmtree(os.path.join(bdir, old), ignore_errors=True)
+    udir = os.path.join(kit_dir, "data", "uploads")
+    if days > 0 and os.path.isdir(udir):
+        for fn in os.listdir(udir):
+            p = os.path.join(udir, fn)
+            if not os.path.isfile(p):
+                continue
+            ts = _ts_from_id(fn)
+            if ts is None:
+                try:
+                    ts = os.path.getmtime(p)
+                except OSError:
+                    continue
+            if ts < cutoff:
+                try:
+                    os.unlink(p)
+                except OSError:
+                    pass
+
+
+def backup(kit_dir, note="", keep=10, days=None):
     """Save the live resume.md, cv.json and profile.yml to data/backups/<YYYYmmdd-HHMMSS>/. Returns the id."""
     ts = time.time()
     while True:
@@ -323,9 +376,8 @@ def backup(kit_dir, note="", keep=10):
             shutil.copy2(src, os.path.join(folder, os.path.basename(rel)))
     if note:
         _write(os.path.join(folder, "note.txt"), note[:300] + "\n")
-    ids = sorted(d for d in os.listdir(_backups_dir(kit_dir)) if BACKUP_RE.match(d))
-    for old in ids[:-max(1, int(keep))]:
-        shutil.rmtree(os.path.join(_backups_dir(kit_dir), old), ignore_errors=True)
+    ret = int(load_settings(kit_dir).get("resume_retention_days", 7)) if days is None else int(days)
+    prune_resume_history(kit_dir, days=ret, keep=keep, now=ts)
     return bid
 
 
@@ -476,6 +528,30 @@ def apply_country(kit_dir, country, needs_sponsorship=True):
 def person_country(kit_dir):
     m = re.search(r"^default_country:\s*[\"']?([a-z][a-z0-9_-]*)", _read(os.path.join(kit_dir, "config", "profile.yml")), re.M)
     return m.group(1) if m else ""
+
+
+def person_run_info(kit_dir):
+    """Return country and latest daily-run summary for one person's kit."""
+    info = {"country": person_country(kit_dir), "last_at": "", "last_ok": None, "steps": 0}
+    raw = _read(os.path.join(kit_dir, "data", "last-run.jsonl")).strip().splitlines()
+    if raw:
+        ok = True
+        last_at = ""
+        steps = 0
+        for line in raw:
+            try:
+                rec = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(rec, dict):
+                steps += 1
+                if rec.get("at"):
+                    last_at = str(rec["at"])[:16].replace("T", " ") + " UTC"
+                if rec.get("rc", 0) != 0:
+                    ok = False
+        if steps:
+            info.update(last_at=last_at, last_ok=ok, steps=steps)
+    return info
 
 
 def list_people(users_path=None, home=None, pending=None):
@@ -930,10 +1006,9 @@ class PeopleJobs:
             except ValueError as e:
                 raise PeopleError(str(e))
             self._step(jid, "login", "done")
-            admin = self._jobs[jid]["admin"]
             short = _short_path(kit_dir, self.home)
-            self._finish(jid, "done", "%s can now sign in. Daily search runs only for %s now. "
-                         "To run it once for %s: bash %s/scripts/run_daily.sh" % (name, admin, name, short))
+            self._finish(jid, "done", "%s can now sign in. Open their page to run their first search from the website "
+                         "(or run: bash %s/scripts/run_daily.sh)." % (name, short))
         except PeopleError as e:
             self._abort_create(jid, kit_dir, name, made, str(e))
         except Exception:
@@ -1072,7 +1147,8 @@ class PeopleJobs:
             if not os.path.isfile(os.path.join(pend, "resume.md")):
                 raise PeopleError("The waiting changes are gone. Nothing was changed.")
             bid = backup(kit_dir, "Saved before accepting: %s" % _short(j["request"], 100),
-                         int(self.settings.get("backups_keep", 10)))
+                         int(self.settings.get("backups_keep", 10)),
+                         days=int(self.settings.get("resume_retention_days", 7)))
             for rel in LIVE_FILES:
                 src = os.path.join(pend, os.path.basename(rel))
                 if os.path.isfile(src):
@@ -1116,3 +1192,14 @@ class PeopleJobs:
     def history(self, person):
         with self._lock:
             return [dict(h) for h in reversed(self._history.get(person, []))]
+
+
+if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser(description="Admin People helpers.")
+    ap.add_argument("--prune", metavar="KIT_DIR", help="Remove resume backups and uploads older than retention days.")
+    args = ap.parse_args()
+    if args.prune:
+        st = load_settings(args.prune)
+        prune_resume_history(args.prune, days=int(st.get("resume_retention_days", 7)),
+                             keep=int(st.get("backups_keep", 10)))

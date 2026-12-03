@@ -92,6 +92,9 @@ function onDone(s){
   if(nm&&s.state==='done'){
     var li=document.createElement('li'),a=document.createElement('a');
     a.className='pname';a.href='/people/'+encodeURIComponent(nm);a.textContent=nm;li.appendChild(a);$('plist').appendChild(li);
+    var ok=$('ok'),lnk=document.createElement('a');
+    lnk.className='btn primary';lnk.href='/people/'+encodeURIComponent(nm);lnk.textContent='Open '+nm+' and run search';
+    ok.appendChild(lnk);
   }
   $('password').value='';
 }

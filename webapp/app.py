@@ -21,7 +21,7 @@ from webapp import track as TR
 from webapp import users as U
 from webapp.cvjobs import CVBusy, CVJobs, cv_download_name, inside_output, saved_cv
 from webapp import agents as AG
-from webapp.server_actions import BUSY_MSG, Busy, ServerTasks
+from webapp.server_actions import BUSY_MSG, PERSON_ACTIONS, Busy, ServerTasks
 from webapp.cvjobs import FN  # noqa: E402  (scripts/filenames.py)
 from webapp import people_admin as PA  # noqa: E402
 from webapp import resume_extract as RX  # noqa: E402
@@ -322,6 +322,8 @@ def create_app(users_path=None, cvjobs=None, server_tasks=None, exit_fn=None, re
         u, err = api_admin()
         if err:
             return err
+        if tasks.any_running():
+            return jsonify(error=BUSY_MSG), 409
         form = request.form
         try:
             name = PA.validate_name((form.get("name") or "").strip().lower())
@@ -354,6 +356,8 @@ def create_app(users_path=None, cvjobs=None, server_tasks=None, exit_fn=None, re
             return err
         if not known_person(name):
             return jsonify(error="No such person."), 404
+        if tasks.any_running():
+            return jsonify(error=BUSY_MSG), 409
         try:
             agent, model, bad = agent_choice(u, request.form)
             if bad:
@@ -378,6 +382,8 @@ def create_app(users_path=None, cvjobs=None, server_tasks=None, exit_fn=None, re
         msg = data.get("message")
         if not isinstance(msg, str) or not msg.strip():
             return jsonify(error="Please type what you want changed.", field="message"), 400
+        if tasks.any_running():
+            return jsonify(error=BUSY_MSG), 409
         try:
             agent, model, bad = agent_choice(u, data)
             if bad:
@@ -447,10 +453,58 @@ def create_app(users_path=None, cvjobs=None, server_tasks=None, exit_fn=None, re
         if not known_person(name):
             return jsonify(error="No such person."), 404
         try:
-            backups = PA.list_backups(person_kit(name))
+            kit = person_kit(name)
+            st = people_settings()
+            PA.prune_resume_history(kit, days=int(st.get("resume_retention_days", 7)),
+                                    keep=int(st.get("backups_keep", 10)))
+            backups = PA.list_backups(kit)
+            run_info = PA.person_run_info(kit)
         except PA.PeopleError:
             backups = []
-        return jsonify(chat=people_jobs.history(name), backups=backups)
+            run_info = {"country": "", "last_at": "", "last_ok": None, "steps": 0}
+        return jsonify(chat=people_jobs.history(name), backups=backups, run=run_info)
+
+    @app.route("/api/people/<name>/run/<action_id>", methods=["POST"])
+    def people_run(name, action_id):
+        _, err = api_admin()
+        if err:
+            return err
+        row = known_person(name)
+        if not row:
+            return jsonify(error="No such person."), 404
+        if action_id not in PERSON_ACTIONS:
+            return jsonify(error="Unknown action."), 404
+        try:
+            kit = person_kit(name)
+        except PA.PeopleError as e:
+            return people_error(e)
+        if not kit or not os.path.isdir(kit):
+            return jsonify(error="That person has no kit folder."), 400
+        if action_id != "log" and people_jobs.any_running():
+            return jsonify(error=BUSY_MSG), 409
+        site_dir = row.get("site_dir") or os.path.join(kit, "site")
+        extra_env = {"SITE_DIR": site_dir} if site_dir else None
+        try:
+            tid = tasks.start(action_id, kit, site_dir, actions=PERSON_ACTIONS, extra_env=extra_env, person=name)
+        except Busy:
+            return jsonify(error=BUSY_MSG), 409
+        except (KeyError, ValueError):
+            return jsonify(error="That action is not available."), 400
+        return jsonify(id=tid)
+
+    @app.route("/api/people/task/<tid>")
+    def people_task(tid):
+        _, err = api_admin()
+        if err:
+            return err
+        try:
+            since = max(0, int(request.args.get("since", "0")))
+        except ValueError:
+            since = 0
+        s = tasks.status(tid, since)
+        if not s:
+            return jsonify(error="No such task."), 404
+        return jsonify(s)
 
     @app.route("/api/people/<name>/restore", methods=["POST"])
     def people_restore(name):
@@ -463,7 +517,7 @@ def create_app(users_path=None, cvjobs=None, server_tasks=None, exit_fn=None, re
         bid = data.get("backup") if isinstance(data, dict) else None
         if not isinstance(bid, str) or not bid:
             return jsonify(error="Choose a version to restore."), 400
-        if people_jobs.any_running():
+        if people_jobs.any_running() or tasks.any_running():
             return jsonify(error="Another people job is running. Please wait for it to finish."), 409
         try:
             made = PA.restore_backup(person_kit(name), bid)

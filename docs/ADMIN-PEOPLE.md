@@ -31,20 +31,23 @@ message and the current resume. It never invents dates, employers, numbers or sk
 - **Accept**: first a dated backup is saved in `<their folder>/data/backups/`, then the files are replaced.
 - **Discard**: the AI's copies are deleted. Nothing changed.
 - **Undo** after Accept: in the person's Backups list click **Restore** on the backup. The current files are
-  backed up first, so you can undo the undo. The newest 10 backups are kept.
+  backed up first, so you can undo the undo. Stored resume backups and uploaded resume copies are kept for **7 days**
+  (`resume_retention_days`, up to `backups_keep` versions) and older ones are removed automatically.
 
 Only one job runs at a time on the whole website, and each person can have only one waiting review.
 Restarting or updating the website waits for a running job.
 
-## Daily search
-The daily timer is not set up for new people. It runs only for the main folder. To run it once for someone:
-`bash ~/job-finder-<name>/scripts/run_daily.sh`. Cards on the People page say "Daily search: not scheduled yet".
+## Daily search (run from the website, admin only)
+The automatic daily timer runs only for the main folder (`~job-finder`). To run a specific person's search from
+the website, open their page (`/people/<name>`, visible only to admins) and click **Run daily search now**
+(or **Rebuild their website** / **Today's run log**). You can also run `bash ~/job-finder-<name>/scripts/run_daily.sh`
+in a terminal.
 
 ## Settings: `config/admin.json`
 Defaults are in `config/admin.json`. To change them on one server, put only the keys you want in
 `config/admin.local.json` (not tracked). Main keys: `upload_max_bytes`, `allowed_types`, `resume_text_min_chars`,
 `resume_text_max_chars`, `password_min_length`, `kits_root`, `kit_prefix`, `copy_env_default`, `backups_keep`,
-`ai_timeout_secs`, `chat_max_chars`, `min_free_disk_mb`.
+`resume_retention_days`, `ai_timeout_secs`, `chat_max_chars`, `min_free_disk_mb`.
 
 ## If something fails
 A failed add removes the half-made folder (never an existing one) and creates no login. A failed update is
