@@ -96,7 +96,17 @@ class T(Base):
 
     def test_daily_argv_fixed(self):
         self.assertEqual(SA.ACTIONS["daily"]["argv"], ["bash", "scripts/run_all.sh"])
+        self.assertIsNone(SA.ACTIONS["daily"]["timeout"])
+        self.assertIsNone(SA.PERSON_ACTIONS["daily"]["timeout"])
         self.assertEqual(list(SA.ACTIONS), ["daily", "besttime", "besttime_apply", "log", "timer", "disk", "site", "restart"])
+
+    def test_unbounded_timeout_task_runs_without_kill_timer(self):
+        acts = {"u": {"label": "U", "help": "h", "argv": ["sh", "-c", "echo live-line"], "cwd": "kit",
+                      "timeout": None, "background": False}}
+        c = self.server_client(acts)
+        s = self.wait_task(c, c.post("/api/server/u", headers=ORIGIN).get_json()["id"])
+        self.assertEqual(s["state"], "done")
+        self.assertEqual(s["log"], ["live-line"])
 
     def test_log_action_missing(self):
         c = self.server_client()

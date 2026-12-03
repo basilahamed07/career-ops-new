@@ -110,28 +110,36 @@ collect() {
   step "boards:$c"    "$PY" scripts/scan_boards.py --country "$c"
 }
 
-PARLOG="logs/.parallel-$DAY"
-rm -rf "$PARLOG"; mkdir -p "$PARLOG"
 echo "── collecting $NCOUNTRIES country(ies), up to $MAXPAR at a time (careers flags: ${CAREERS_FLAGS[*]})"
-# Wait only on our own job PIDs: a bare `wait` would also wait for the `tee` log process above and hang.
-PIDS=()
-for c in $COUNTRIES; do
-  while [ "${#PIDS[@]}" -ge "$MAXPAR" ]; do
-    wait -n "${PIDS[@]}" 2>/dev/null || true
-    ALIVE=(); for p in "${PIDS[@]}"; do kill -0 "$p" 2>/dev/null && ALIVE+=("$p"); done
-    PIDS=("${ALIVE[@]}")
+if [ "$NCOUNTRIES" -le 1 ]; then
+  # Single country: stream output live so website/terminal logs show every line as it runs.
+  for c in $COUNTRIES; do
+    echo "──── $c (collection) ────"
+    PYTHONUNBUFFERED=1 collect "$c"
   done
-  echo "   start $c"
-  collect "$c" > "$PARLOG/$c.log" 2>&1 &
-  PIDS+=("$!")
-done
-for p in "${PIDS[@]}"; do wait "$p" 2>/dev/null || true; done
-# each country's output as its own section, in order (not mixed line by line)
-for c in $COUNTRIES; do
-  echo "──── $c (collection) ────"
-  cat "$PARLOG/$c.log" 2>/dev/null
-done
-rm -rf "$PARLOG"
+else
+  PARLOG="logs/.parallel-$DAY"
+  rm -rf "$PARLOG"; mkdir -p "$PARLOG"
+  # Wait only on our own job PIDs: a bare `wait` would also wait for the `tee` log process above and hang.
+  PIDS=()
+  for c in $COUNTRIES; do
+    while [ "${#PIDS[@]}" -ge "$MAXPAR" ]; do
+      wait -n "${PIDS[@]}" 2>/dev/null || true
+      ALIVE=(); for p in "${PIDS[@]}"; do kill -0 "$p" 2>/dev/null && ALIVE+=("$p"); done
+      PIDS=("${ALIVE[@]}")
+    done
+    echo "   start $c"
+    PYTHONUNBUFFERED=1 collect "$c" > "$PARLOG/$c.log" 2>&1 &
+    PIDS+=("$!")
+  done
+  for p in "${PIDS[@]}"; do wait "$p" 2>/dev/null || true; done
+  # each country's output as its own section, in order (not mixed line by line)
+  for c in $COUNTRIES; do
+    echo "──── $c (collection) ────"
+    cat "$PARLOG/$c.log" 2>/dev/null
+  done
+  rm -rf "$PARLOG"
+fi
 
 # ── 1b. Apify (paid) one country at a time, so the cost cap holds; then the free pre-score ───────
 SOURCES_MODE="$("$PY" -c "import sys; sys.path.insert(0,'scripts'); import common as C; print((C.profile_value('sources') or 'full').strip().lower())" 2>/dev/null)"

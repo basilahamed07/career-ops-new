@@ -9,14 +9,14 @@ import uuid
 
 from webapp.cvjobs import _SECRET_KEY_RE, read_env
 
-LOG_CAP = 500
+LOG_CAP = 2000
 LINE_MAX = 300
 BUSY_MSG = "Busy — a CV or task is running. Try again when it finishes."
 
 ACTIONS = collections.OrderedDict([
     ("daily", {"label": "Run daily search now",
-               "help": "Uses Apify and Claude (costs a little) and takes about 5–15 minutes.",
-               "argv": ["bash", "scripts/run_all.sh"], "cwd": "kit", "timeout": 3600, "background": True,
+               "help": "Uses Apify and Claude (costs a little) and runs until finished.",
+               "argv": ["bash", "scripts/run_all.sh"], "cwd": "kit", "timeout": None, "background": True,
                "confirm": True}),
     ("besttime", {"label": "Find the best time to search",
                   "help": "Reads the jobs already collected (free, no AI, no internet) and shows which days and hours "
@@ -44,8 +44,8 @@ ACTIONS = collections.OrderedDict([
 
 PERSON_ACTIONS = collections.OrderedDict([
     ("daily", {"label": "Run daily search now",
-               "help": "Collects jobs, scores them, and updates this person's website.",
-               "argv": ["bash", "scripts/run_daily.sh"], "cwd": "kit", "timeout": 3600, "background": True,
+               "help": "Collects jobs, scores them, and updates this person's website (runs until finished).",
+               "argv": ["bash", "scripts/run_daily.sh"], "cwd": "kit", "timeout": None, "background": True,
                "confirm": True}),
     ("site", {"label": "Rebuild their website",
               "help": "Rebuilds this person's job pages from saved data (no new search).",
@@ -101,7 +101,8 @@ class ServerTasks:
             if any(t["state"] == "running" for t in self._tasks.values()):
                 raise Busy()
             self._tasks[tid] = task
-        threading.Thread(target=self._run, args=(tid, argv, kit_dir, act.get("timeout", 60), extra_env),
+        timeout = act["timeout"] if "timeout" in act else 60
+        threading.Thread(target=self._run, args=(tid, argv, kit_dir, timeout, extra_env),
                          daemon=True).start()
         return tid
 
@@ -133,6 +134,7 @@ class ServerTasks:
     def _run(self, tid, argv, kit_dir, timeout, extra_env=None):
         env = dict(os.environ)
         env.update(read_env(kit_dir))
+        env.setdefault("PYTHONUNBUFFERED", "1")
         if extra_env:
             env.update({k: v for k, v in extra_env.items() if v is not None})
         secrets = sorted({v for k, v in env.items() if len(v) >= 6 and _SECRET_KEY_RE.search(k)},
@@ -153,8 +155,9 @@ class ServerTasks:
             except OSError:
                 pass
 
-        timer = threading.Timer(timeout, kill)
-        timer.start()
+        timer = threading.Timer(timeout, kill) if timeout and timeout > 0 else None
+        if timer:
+            timer.start()
         try:
             for raw in p.stdout:
                 self._add(tid, raw, secrets)
@@ -162,7 +165,8 @@ class ServerTasks:
         except Exception:
             self._add(tid, "Output reading failed.", secrets)
         finally:
-            timer.cancel()
+            if timer:
+                timer.cancel()
             try:
                 p.stdout.close()
             except OSError:

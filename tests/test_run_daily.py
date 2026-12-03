@@ -103,6 +103,14 @@ class RunDailyTests(unittest.TestCase):
         self.assertTrue(all("--registry" not in c and "--share 2" in c for c in careers), careers)
         self.assertFalse(any(c.startswith("run_apify") for c in calls))  # no APIFY_TOKEN
 
+    def test_single_country_streams_live(self):
+        kit = self.make_kit()
+        p, calls, steps = self.run_kit(kit, JOB_COUNTRIES="india", SKIP_REGISTRY="1")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertIn("──── india (collection) ────\n── careers:india\n── boards:india", p.stdout)
+        self.assertNotIn("   start india", p.stdout)
+        self.assertEqual({s["step"] for s in steps} >= {"careers:india", "boards:india", "prescore:india", "site"}, True)
+
     def test_timers(self):
         def read(name):
             with open(os.path.join(ROOT, "deploy", name), encoding="utf-8") as f:
