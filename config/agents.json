@@ -1,5 +1,11 @@
 {
   "_about": "AI tools the kit can use, in failover order. Guide: docs/AI-AGENTS.md. Put your own changes in config/agents.local.json.",
+  "routing": {
+    "careful": ["claude", "agy", "kiro", "copilot", "cursor", "codex", "gemini", "aider", "openhands", "ori", "alphacode"],
+    "cv": ["claude", "agy", "codex", "kiro", "copilot", "cursor", "gemini", "aider", "openhands", "ori", "alphacode"],
+    "profile": ["claude", "agy", "gemini", "codex", "kiro", "copilot", "cursor", "aider", "openhands", "ori", "alphacode"],
+    "quick": ["claude", "agy", "gemini", "aider", "copilot", "codex", "kiro", "cursor", "openhands", "ori", "alphacode"]
+  },
   "agents": [
     {
       "id": "claude",
@@ -166,6 +172,164 @@
           "~/.gemini/oauth_creds.json"
         ],
         "hint": "not logged in"
+      }
+    },
+    {
+      "id": "kiro",
+      "name": "Kiro CLI",
+      "bin": "kiro-cli",
+      "args": [
+        "chat",
+        "--no-interactive",
+        "--trust-all-tools",
+        "{prompt}"
+      ],
+      "note": "Runs with all tools trusted on this server.",
+      "ready": {
+        "env_any": [
+          "KIRO_API_KEY"
+        ],
+        "files_any": [
+          "~/.kiro/auth.json",
+          "~/.local/share/kiro-cli/auth.json"
+        ],
+        "hint": "not logged in (set KIRO_API_KEY or run `kiro-cli login`)"
+      }
+    },
+    {
+      "id": "copilot",
+      "name": "GitHub Copilot CLI",
+      "bin": "copilot",
+      "args": [
+        "-p",
+        "{prompt}",
+        "--allow-all-tools",
+        "{model_args}"
+      ],
+      "model_args": [
+        "--model",
+        "{model}"
+      ],
+      "model_env": {
+        "*": [
+          "COPILOT_MODEL"
+        ]
+      },
+      "note": "Runs with all tools allowed on this server.",
+      "ready": {
+        "env_any": [
+          "GITHUB_TOKEN",
+          "GH_TOKEN",
+          "COPILOT_GITHUB_TOKEN"
+        ],
+        "files_any": [
+          "~/.config/gh/hosts.yml"
+        ],
+        "hint": "not logged in (set GITHUB_TOKEN or run `copilot` /login)"
+      }
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor Agent CLI",
+      "bin": "cursor-agent",
+      "args": [
+        "-p",
+        "--force",
+        "{model_args}",
+        "{prompt}"
+      ],
+      "model_args": [
+        "--model",
+        "{model}"
+      ],
+      "model_env": {
+        "*": [
+          "CURSOR_MODEL"
+        ]
+      },
+      "note": "Runs with --force permissions on this server.",
+      "ready": {
+        "env_any": [
+          "CURSOR_API_KEY"
+        ],
+        "files_any": [
+          "~/.cursor/cli-config.json"
+        ],
+        "hint": "not logged in (set CURSOR_API_KEY or run `cursor-agent login`)"
+      }
+    },
+    {
+      "id": "aider",
+      "name": "Aider",
+      "bin": "aider",
+      "args": [
+        "--no-git",
+        "--yes-always",
+        "{model_args}",
+        "--message",
+        "{prompt}"
+      ],
+      "model_args": [
+        "--model",
+        "{model}"
+      ],
+      "model_env": {
+        "quick": [
+          "AIDER_QUICK_MODEL",
+          "AIDER_MODEL"
+        ],
+        "*": [
+          "AIDER_MODEL"
+        ]
+      },
+      "ready": {
+        "env_any": [
+          "OPENROUTER_API_KEY",
+          "ANTHROPIC_API_KEY",
+          "OPENAI_API_KEY",
+          "GEMINI_API_KEY"
+        ],
+        "hint": "set OPENROUTER_API_KEY / ANTHROPIC_API_KEY / OPENAI_API_KEY / GEMINI_API_KEY"
+      }
+    },
+    {
+      "id": "openhands",
+      "name": "OpenHands CLI",
+      "bin": "openhands",
+      "args": [
+        "--headless",
+        "--override-with-envs",
+        "-t",
+        "{prompt}"
+      ],
+      "ready": {
+        "env_any": [
+          "LLM_API_KEY",
+          "OPENROUTER_API_KEY",
+          "ANTHROPIC_API_KEY",
+          "OPENAI_API_KEY"
+        ],
+        "hint": "set LLM_API_KEY or OPENROUTER_API_KEY"
+      }
+    },
+    {
+      "id": "ori",
+      "name": "OpenRouter (Ori + Claude)",
+      "bin": "ori",
+      "args": [
+        "claude",
+        "-p",
+        "{prompt}"
+      ],
+      "ready": {
+        "env_any": [
+          "OPENROUTER_API_KEY"
+        ],
+        "files_any": [
+          "~/.config/ori/auth.json",
+          "~/.ori/auth.json"
+        ],
+        "hint": "set OPENROUTER_API_KEY or run `ori auth login`"
       }
     },
     {

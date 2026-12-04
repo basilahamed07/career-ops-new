@@ -25,7 +25,7 @@ if name == "scan_careers":
     mark = "data/running/" + country
     open(mark, "w").close()
     log("concurrent %d" % len(os.listdir("data/running")))
-    time.sleep(0.6)
+    time.sleep(0.25)
     os.remove(mark)
 if name == "scan_boards" and country == "bad":
     sys.exit(3)

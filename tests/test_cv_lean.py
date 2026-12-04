@@ -4,6 +4,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -22,6 +23,11 @@ def put(kit, rel, text):
 
 
 class LeanCommandTests(unittest.TestCase):
+    def setUp(self):
+        p = mock.patch.object(AR, "CONFIG_FILES", ("config/agents.json",))
+        p.start()
+        self.addCleanup(p.stop)
+
     def test_cv_run_skips_connectors_skills_and_user_plugins(self):
         c = AR.build_command("claude", "/bin/claude", "p", task="cv", env={})
         self.assertIn("--strict-mcp-config", c)

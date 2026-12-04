@@ -210,8 +210,12 @@ def run_date():
         return dt.date.today()
 
 
+def runs_dir():
+    return os.environ.get("RUNS_DIR") or path("data", "runs")
+
+
 def save_run(name, meta, jobs):
-    out_dir = path("data", "runs")
+    out_dir = runs_dir()
     os.makedirs(out_dir, exist_ok=True)
     out = os.path.join(out_dir, name)
     with open(out, "w", encoding="utf-8") as f:

@@ -334,6 +334,124 @@ def finalists(country, date, n=30):
     return len(out), used
 
 
+# ── quick-pass resume helpers ────────────────────────────────────────────
+def _shortlist_paths(country, date):
+    d = C.path("data", "shortlist")
+    return {
+        "dir": d,
+        "shortlist": os.path.join(d, f"{date}-{country}.json"),
+        "full": os.path.join(d, f"{date}-{country}.full.json"),
+        "quick": os.path.join(d, f"{date}-{country}-quick.json"),
+        "partial": os.path.join(d, f"{date}-{country}-quick.partial.json"),
+    }
+
+
+def _restore_full_shortlist(paths):
+    if os.path.exists(paths["full"]):
+        os.replace(paths["full"], paths["shortlist"])
+
+
+def _load_quick_map(path):
+    out = {}
+    try:
+        with open(path, encoding="utf-8") as f:
+            jobs = json.load(f).get("jobs", [])
+    except (OSError, ValueError, AttributeError):
+        return out
+    if not isinstance(jobs, list):
+        return out
+    for q in jobs:
+        if isinstance(q, dict) and q.get("url"):
+            out[norm_url(q["url"])] = q
+    return out
+
+
+def prepare_quick_resume(country, date):
+    """Inspect shortlist + quick output for same-day resume.
+
+    Returns (status, have, total):
+      - ('complete', have, total): quick pass already scored all shortlist jobs (or shortlist empty).
+      - ('partial', have, total): quick pass scored some jobs; saves partial + writes only remaining jobs to shortlist.
+      - ('missing', 0, total): no valid quick scores yet.
+    """
+    paths = _shortlist_paths(country, date)
+    _restore_full_shortlist(paths)
+    try:
+        with open(paths["shortlist"], encoding="utf-8") as f:
+            sl = json.load(f)
+    except (OSError, ValueError):
+        return "missing", 0, 0
+    jobs = sl.get("jobs", [])
+    total = len(jobs)
+    if total == 0:
+        return "complete", 0, 0
+    quick_map = _load_quick_map(paths["quick"])
+    if os.path.exists(paths["partial"]):
+        # Combine any previously saved partial with newer quick scores
+        prev = _load_quick_map(paths["partial"])
+        prev.update(quick_map)
+        quick_map = prev
+    if not quick_map:
+        return "missing", 0, total
+
+    remaining = [j for j in jobs if norm_url(j.get("url")) not in quick_map]
+    have = total - len(remaining)
+    if not remaining:
+        if os.path.exists(paths["partial"]):
+            merge_quick_scores(country, date)
+        return "complete", total, total
+    if have == 0:
+        return "missing", 0, total
+
+    os.makedirs(paths["dir"], exist_ok=True)
+    with open(paths["partial"], "w", encoding="utf-8") as f:
+        json.dump({"model_pass": "quick", "date": date, "country": country,
+                   "jobs": list(quick_map.values())}, f, ensure_ascii=False, indent=1)
+    shutil_copy = False
+    try:
+        with open(paths["full"], "w", encoding="utf-8") as f:
+            json.dump(sl, f, ensure_ascii=False, indent=1)
+        shutil_copy = True
+    except OSError:
+        pass
+    if shutil_copy:
+        meta = dict(sl.get("meta", {}), resume_remaining=len(remaining), resume_total=total)
+        with open(paths["shortlist"], "w", encoding="utf-8") as f:
+            json.dump({"meta": meta, "jobs": remaining}, f, ensure_ascii=False, indent=1)
+    return "partial", have, total
+
+
+def merge_quick_scores(country, date):
+    """Merge partial quick scores + new quick scores and restore the full shortlist."""
+    paths = _shortlist_paths(country, date)
+    _restore_full_shortlist(paths)
+    merged = _load_quick_map(paths["partial"])
+    merged.update(_load_quick_map(paths["quick"]))
+    try:
+        with open(paths["shortlist"], encoding="utf-8") as f:
+            sl_jobs = json.load(f).get("jobs", [])
+    except (OSError, ValueError):
+        sl_jobs = []
+    ordered = []
+    seen = set()
+    for j in sl_jobs:
+        u = norm_url(j.get("url"))
+        if u in merged and u not in seen:
+            ordered.append(merged[u])
+            seen.add(u)
+    for u, q in merged.items():
+        if u not in seen:
+            ordered.append(q)
+    with open(paths["quick"], "w", encoding="utf-8") as f:
+        json.dump({"model_pass": "quick", "date": date, "country": country, "jobs": ordered},
+                  f, ensure_ascii=False, indent=1)
+    try:
+        os.remove(paths["partial"])
+    except OSError:
+        pass
+    return len(ordered)
+
+
 # ── CLI ──────────────────────────────────────────────────────────────────
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
@@ -343,14 +461,28 @@ def main(argv=None):
                     help="after the quick pass: keep the best N (merging <date>-<country>-quick.json) → -final.json")
     ap.add_argument("--mark-checked", action="store_true",
                     help="after the AI step: record today's shortlist as checked (skipped for 30 days)")
+    ap.add_argument("--quick-status", action="store_true",
+                    help="check if quick scoring is complete/partial/missing and stage remaining jobs for resume")
+    ap.add_argument("--merge-quick", action="store_true",
+                    help="merge partial quick scores with newly scored ones and restore full shortlist")
     ap.add_argument("--date", default=dt.datetime.utcnow().date().isoformat())
     a = ap.parse_args(argv)
+    if a.quick_status:
+        st, have, total = prepare_quick_resume(a.country, a.date)
+        print(f"quick-status {a.country} {a.date}: {st} ({have}/{total})")
+        return 0 if st == "complete" else (2 if st == "partial" else 1)
+    if a.merge_quick:
+        n = merge_quick_scores(a.country, a.date)
+        print(f"merge-quick {a.country} {a.date}: merged {n} quick score(s)")
+        return 0
     if a.finalists:
+        _restore_full_shortlist(_shortlist_paths(a.country, a.date))
         n, used = finalists(a.country, a.date, a.finalists)
         print(f"prescore {a.country} {a.date}: {n} finalist(s) for the careful AI step "
               f"({'ranked by the quick pass' if used else 'no quick scores — ranked by prescore'})")
         return 0
     if a.mark_checked:
+        _restore_full_shortlist(_shortlist_paths(a.country, a.date))
         n = mark_checked(a.country, a.date)
         print(f"prescore {a.country} {a.date}: marked {n} job(s) as checked by the AI")
         return 0

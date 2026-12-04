@@ -24,6 +24,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import apify_keys as AK
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 API = "https://api.apify.com/v2/acts/{actor}/run-sync-get-dataset-items"
 
@@ -96,6 +99,28 @@ def fit_budget(providers, n_keywords, budget):
             break
         worst["max_items"] = max(5, int(worst["max_items"] * 0.8))
     return sum(cost(p, n_keywords) for p in providers)
+
+
+def dedupe_keywords(items):
+    out, seen = [], set()
+    for raw in items:
+        s = (raw or "").strip()
+        low = s.lower()
+        if s and low not in seen:
+            seen.add(low)
+            out.append(s)
+    return out
+
+
+def select_kw_runs(p, keywords, budget_share):
+    """Pick keywords to run for a provider without exceeding its start-fee budget."""
+    if not p.get("per_keyword_runs"):
+        return [keywords[0]]
+    fee = float(p.get("start_fee_usd") or 0)
+    if fee <= 0 or budget_share <= 0:
+        return list(keywords)
+    max_runs = max(1, int(budget_share // fee))
+    return list(keywords[:max_runs])
 
 
 def days_enum(p, days):
@@ -215,6 +240,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--country", required=True)
     ap.add_argument("--keywords", help="comma-separated; default: target_roles in config/profile.yml")
+    ap.add_argument("--keywords-file", help="newline/JSON file of keywords (merged with --keywords)")
+    ap.add_argument("--out-dir", help="output directory for the run JSON (default: data/runs)")
     ap.add_argument("--my-years", type=int, help="candidate years from the resume (optional)")
     ap.add_argument("--window-days", type=int, help="override the run window")
     ap.add_argument("--only", help="comma-separated provider ids to run")
@@ -224,7 +251,20 @@ def main():
     today = dt.date.today()
     country_cfg = json_block(os.path.join(ROOT, "countries", f"{a.country}.md"))
     roles, cap = read_profile()
-    keywords = [k.strip() for k in a.keywords.split(",")] if a.keywords else roles
+    kw_raw = []
+    if a.keywords:
+        kw_raw.extend(a.keywords.split(","))
+    if a.keywords_file and os.path.exists(a.keywords_file):
+        with open(a.keywords_file, encoding="utf-8") as f:
+            txt = f.read().strip()
+        if txt.startswith("["):
+            try:
+                kw_raw.extend(json.loads(txt))
+            except ValueError:
+                kw_raw.extend(txt.splitlines())
+        else:
+            kw_raw.extend(txt.splitlines())
+    keywords = dedupe_keywords(kw_raw) if kw_raw else dedupe_keywords(roles)
     if not keywords:
         sys.exit("No keywords: set target_roles in config/profile.yml or pass --keywords")
     days = a.window_days or window_days(country_cfg, today)
@@ -234,7 +274,8 @@ def main():
         wanted = {s.strip() for s in a.only.split(",")}
         ids = [i for i in ids if i in wanted]
     providers = [json_block(os.path.join(ROOT, "providers", f"{i}.md")) for i in ids]
-    total = fit_budget(providers, len(keywords), cap * 0.9)
+    effective_cap = cap * 0.9
+    total = fit_budget(providers, len(keywords), effective_cap)
 
     print(f"Country: {a.country} · window: {days} day(s) · keywords: {', '.join(keywords)}")
     for p in providers:
@@ -243,12 +284,12 @@ def main():
     if a.dry_run:
         return
 
-    token = os.environ.get("APIFY_TOKEN")
-    if not token:
-        sys.exit("Set APIFY_TOKEN first (see the top of this file).")
+    tokens = AK.load_tokens()
+    if not tokens:
+        sys.exit("Set APIFY_TOKENS or APIFY_TOKEN first (see the top of this file).")
 
     seen = tracker_urls()
-    jobs, status = [], {}
+    jobs, status, keys_used = [], {}, []
     base_ctx = {
         "keywords_list": keywords,
         "keywords_or": " OR ".join(f'"{k}"' for k in keywords),
@@ -258,12 +299,13 @@ def main():
         "from_date": (today - dt.timedelta(days=days)).isoformat(),
         "my_years": a.my_years,
     }
+    per_provider_cap = effective_cap / max(1, len(providers))
     for p in providers:
-        runs = runs_for(p, len(keywords))
-        kw_runs = keywords if p.get("per_keyword_runs") else [keywords[0]]
+        kw_runs = select_kw_runs(p, keywords, per_provider_cap)
+        runs = len(kw_runs)
         per_run = max(1, p["max_items"] // runs)
         if p.get("limit_is_per_keyword"):
-            per_run = max(1, p["max_items"] // len(keywords))
+            per_run = max(1, p["max_items"] // len(kw_runs))
         got = 0
         try:
             for kw in kw_runs:
@@ -271,11 +313,18 @@ def main():
                 payload = fill(p["input"], ctx)
                 payload.update(p.get("countries", {}).get(a.country, {}))
                 budget = p["start_fee_usd"] + per_run * p["per_result_usd"] * 1.2 + 0.005
-                for item in call_actor(p["actor"], payload, token, budget):
+                items, used_label = AK.call_with_rotation(
+                    lambda tok: call_actor(p["actor"], payload, tok, budget),
+                    tokens=tokens,
+                    on_log=print,
+                )
+                if used_label not in keys_used:
+                    keys_used.append(used_label)
+                for item in items:
                     jobs.append(normalise(item, p["id"]))
                     got += 1
             status[p["id"]] = f"ok ({got})"
-        except (urllib.error.URLError, TimeoutError, ValueError) as e:
+        except (urllib.error.URLError, TimeoutError, ValueError, RuntimeError) as e:
             status[p["id"]] = f"failed: {e}"
         print(f"  {p['id']:<16} {status[p['id']]}")
 
@@ -293,7 +342,7 @@ def main():
         urls.add(j["url"])
         unique.append(j)
 
-    out_dir = os.path.join(ROOT, "data", "runs")
+    out_dir = a.out_dir or os.path.join(ROOT, "data", "runs")
     os.makedirs(out_dir, exist_ok=True)
     run_day = os.environ.get("RUN_DATE") or today.isoformat()   # one date for the whole daily run
     out = os.path.join(out_dir, f"{run_day}-{a.country}.json")
@@ -301,7 +350,8 @@ def main():
         json.dump({
             "meta": {"country": a.country, "date": run_day, "window_days": days,
                      "keywords": keywords, "planned_cost_usd": round(total, 3),
-                     "sources": status, "found": len(jobs), "dropped_seen": dropped_seen,
+                     "sources": status, "apify_keys_used": keys_used,
+                     "found": len(jobs), "dropped_seen": dropped_seen,
                      "dropped_no_link": dropped_nolink, "kept": len(unique)},
             "jobs": unique,
         }, f, ensure_ascii=False, indent=1)

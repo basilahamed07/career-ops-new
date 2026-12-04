@@ -31,6 +31,7 @@ import sys
 import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import apify_keys as AK
 import common as C  # noqa: E402
 
 ACTOR = "apify~google-search-scraper"
@@ -296,8 +297,14 @@ def main():
         for c, qs in queries.items():
             print(f"\n[{c}]\n  " + "\n  ".join(qs))
         return
-    token = os.environ.get("APIFY_TOKEN") or sys.exit("Set APIFY_TOKEN first.")
-    items = run_search([q for qs in queries.values() for q in qs], token, a.pages)
+    tokens = AK.load_tokens()
+    if not tokens:
+        sys.exit("Set APIFY_TOKENS or APIFY_TOKEN first.")
+    items, _ = AK.call_with_rotation(
+        lambda tok: run_search([q for qs in queries.values() for q in qs], tok, a.pages),
+        tokens=tokens,
+        on_log=print,
+    )
     per = {}
     for c in countries:
         places, loc = places_for(c)

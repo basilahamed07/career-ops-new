@@ -4,6 +4,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -15,14 +16,24 @@ from webapp.cvjobs import parse_event  # noqa: E402
 
 class AiRunnerTests(unittest.TestCase):
     def setUp(self):
+        p = mock.patch.object(AR, "CONFIG_FILES", ("config/agents.json",))
+        p.start()
+        self.addCleanup(p.stop)
         self.kit = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.kit, True)
         os.makedirs(os.path.join(self.kit, "data"), exist_ok=True)
 
     def test_agent_order_and_override(self):
-        self.assertEqual(AR.agent_order({}), ["claude", "agy", "codex", "gemini", "alphacode"])
+        self.assertEqual(
+            AR.agent_order({}),
+            ["claude", "agy", "codex", "gemini", "kiro", "copilot", "cursor", "aider", "openhands", "ori", "alphacode"],
+        )
         self.assertEqual(AR.agent_order({"AI_AGENTS": "agy, codex, unknown, claude, agy"}),
                          ["agy", "codex", "claude"])
+        # Task-specific routing from config/agents.json and env override
+        self.assertEqual(AR.agent_order({}, task="quick")[:4], ["claude", "agy", "gemini", "aider"])
+        self.assertEqual(AR.agent_order({}, task="careful")[:4], ["claude", "agy", "kiro", "copilot"])
+        self.assertEqual(AR.agent_order({"AI_AGENTS_QUICK": "gemini, agy"}, task="quick"), ["gemini", "agy"])
 
     def test_rate_limit_detection(self):
         self.assertTrue(AR.is_rate_limited("You've hit your 5-hour limit · resets 1:10pm (UTC)"))
@@ -48,6 +59,25 @@ class AiRunnerTests(unittest.TestCase):
 
         g = AR.build_command("gemini", "/bin/gemini", "hi")
         self.assertEqual(g[:4], ["/bin/gemini", "-p", "hi", "--yolo"])
+
+        k = AR.build_command("kiro", "/bin/kiro-cli", "hi")
+        self.assertEqual(k, ["/bin/kiro-cli", "chat", "--no-interactive", "--trust-all-tools", "hi"])
+
+        cp = AR.build_command("copilot", "/bin/copilot", "hi")
+        self.assertEqual(cp[:4], ["/bin/copilot", "-p", "hi", "--allow-all-tools"])
+
+        cu = AR.build_command("cursor", "/bin/cursor-agent", "hi")
+        self.assertEqual(cu[:4], ["/bin/cursor-agent", "-p", "--force", "hi"])
+
+        ai = AR.build_command("aider", "/bin/aider", "hi", env={"AIDER_MODEL": "openrouter/anthropic/claude-3.5-haiku"})
+        self.assertEqual(ai, ["/bin/aider", "--no-git", "--yes-always", "--model",
+                              "openrouter/anthropic/claude-3.5-haiku", "--message", "hi"])
+
+        oh = AR.build_command("openhands", "/bin/openhands", "hi")
+        self.assertEqual(oh, ["/bin/openhands", "--headless", "--override-with-envs", "-t", "hi"])
+
+        oi = AR.build_command("ori", "/bin/ori", "hi")
+        self.assertEqual(oi, ["/bin/ori", "claude", "-p", "hi"])
 
     def test_failover_on_rate_limit_and_cooldown(self):
         calls = []
@@ -96,6 +126,29 @@ class AiRunnerTests(unittest.TestCase):
             "hi", self.kit, agents=[("agy", "/bin/agy")], exec_fn=ok_exec
         )
         self.assertEqual((rc, used, calls), (0, "agy", ["agy"]))
+
+    def test_busy_agent_routes_to_next_free_agent_and_shares_state_dir(self):
+        state_dir = os.path.join(self.kit, "shared-pool")
+        env = {"AI_STATE_DIR": state_dir}
+        calls = []
+        logs = []
+
+        def ok_exec(cmd, kit_dir, e, timeout_secs, on_line):
+            calls.append(os.path.basename(cmd[0]))
+            return 0, ["OK"]
+
+        # Simulate claude currently working on another task (holding its busy lock)
+        with AR._hold_busy_lock(self.kit, "claude", env=env):
+            self.assertTrue(AR.is_agent_busy(self.kit, "claude", env=env))
+            self.assertFalse(AR.is_agent_busy(self.kit, "agy", env=env))
+            rc, used, _ = AR.run_with_failover(
+                "score", self.kit, task="careful", env=env,
+                agents=[("claude", "/bin/claude"), ("agy", "/bin/agy")],
+                exec_fn=ok_exec, on_line=logs.append,
+            )
+        self.assertEqual((rc, used, calls), (0, "agy", ["agy"]))
+        self.assertTrue(any("claude is busy on another task" in l for l in logs))
+        self.assertFalse(AR.is_agent_busy(self.kit, "claude", env=env))
 
     def test_parse_event_supports_agy_and_failover_lines(self):
         self.assertEqual(parse_event("[ai_runner] claude rate/usage limit — switching automatically to agy"),

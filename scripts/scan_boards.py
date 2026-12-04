@@ -164,7 +164,11 @@ def main():
     ap.add_argument("--all-locations", action="store_true")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--no-more", action="store_true", help="skip the country job sites in boards_more.py")
+    ap.add_argument("--roles-file", help="JSON file with {roles, keywords} union for shared multi-user collection")
+    ap.add_argument("--out-dir", help="output directory for run JSON (default: data/runs or RUNS_DIR)")
     a = ap.parse_args()
+    if a.out_dir:
+        os.environ["RUNS_DIR"] = a.out_dir
     if a.list:
         print("\n".join(BOARDS))
         return
@@ -177,13 +181,19 @@ def main():
         C.path("countries", f"{country}.md")) else {}
     days = a.days if a.days is not None else (C.window_days(cfg) if cfg else 7)
     loc_words = [] if a.all_locations else cfg.get("location_keywords", [])
+    roles, keywords = C.target_roles(), C.title_keywords()
+    if a.roles_file and os.path.exists(a.roles_file):
+        with open(a.roles_file, encoding="utf-8") as f:
+            rf = json.load(f)
+        roles = rf.get("roles") or roles
+        keywords = rf.get("keywords") if rf.get("keywords") is not None else keywords
     print(f"Job boards · {country or 'any country'} · last {days} day(s)")
-    jobs, status, counts = scan(sources, days, C.target_roles(), C.title_keywords(), loc_words, not a.no_remote)
+    jobs, status, counts = scan(sources, days, roles, keywords, loc_words, not a.no_remote)
     if not a.only and not a.no_more:
         # country job sites + extra remote feeds (scripts/boards_more.py)
         try:  # a crash in the extra sites must never lose the boards already read above
             import boards_more as M
-            more, more_status, more_counts = M.run(country, C.target_roles(), C.title_keywords(), loc_words, days,
+            more, more_status, more_counts = M.run(country, roles, keywords, loc_words, days,
                                                   allow_remote=not a.no_remote)
         except Exception as e:  # noqa: BLE001
             more, more_status, more_counts = [], {"boards_more": f"failed ({type(e).__name__}: {e})"}, {}

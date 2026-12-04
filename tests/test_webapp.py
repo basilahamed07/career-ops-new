@@ -6,6 +6,9 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest import mock
+
+from werkzeug.security import generate_password_hash as _gen_hash
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -20,6 +23,10 @@ ORIGIN = {"Origin": "http://localhost"}
 
 class Base(unittest.TestCase):
     def setUp(self):
+        p = mock.patch.object(U, "generate_password_hash",
+                              lambda pw, method="pbkdf2:sha256:1": _gen_hash(pw, method=method))
+        p.start()
+        self.addCleanup(p.stop)
         self.tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.tmp, True)
         self.users = os.path.join(self.tmp, "users.json")
@@ -54,11 +61,11 @@ class Base(unittest.TestCase):
         return 0, "done\nPDF: output/alice-acme-singapore-cv.pdf\n"
 
     def wait(self, c, jid, want=("done", "failed")):
-        for _ in range(100):
+        for _ in range(1000):
             s = c.get(f"/api/cv/{jid}").get_json()
             if s["state"] in want:
                 return s
-            time.sleep(0.05)
+            time.sleep(0.005)
         self.fail("job did not finish")
 
 
@@ -183,31 +190,44 @@ class TestCV(Base):
         self.assertEqual(s["message"], "This job is no longer in your saved job data.")
 
     def test_cv_second_click_reuses_running_job(self):
+        import threading
         calls = []
+        entered, gate = threading.Event(), threading.Event()
+        self.addCleanup(gate.set)
 
         def slow(kit, prompt, env, on_line=None):
             calls.append(1)
-            time.sleep(0.5)
+            entered.set()
+            gate.wait(5)
             return self.good_runner(kit, prompt, env, on_line)
 
         c = self.client(runner=slow, login="alice")
         a = c.post("/api/cv", json={"url": JOB_URL}, headers=ORIGIN).get_json()["id"]
+        self.assertTrue(entered.wait(5))
         b = c.post("/api/cv", json={"url": JOB_URL}, headers=ORIGIN).get_json()["id"]
         self.assertEqual(a, b)
+        gate.set()
         self.wait(c, a)
         self.assertEqual(len(calls), 1)
 
     def test_cv_different_url_while_running_is_busy(self):
+        import threading
+        entered, gate = threading.Event(), threading.Event()
+        self.addCleanup(gate.set)
+
         def slow(kit, prompt, env, on_line=None):
-            time.sleep(0.5)
+            entered.set()
+            gate.wait(5)
             return self.good_runner(kit, prompt, env, on_line)
 
         c = self.client(runner=slow, login="alice")
         a = c.post("/api/cv", json={"url": JOB_URL}, headers=ORIGIN).get_json()["id"]
+        self.assertTrue(entered.wait(5))
         r = c.post("/api/cv", json={"url": "https://example.com/jobs/2"}, headers=ORIGIN)
         self.assertEqual(r.status_code, 409)
         self.assertEqual(r.get_json()["error"],
                          "Another CV is still being made. Please wait for it to finish, then try again.")
+        gate.set()
         self.wait(c, a)
 
     def test_cv_other_user_cannot_read_job(self):

@@ -36,6 +36,7 @@ PERSONAL = [".env", "config/profile.yml", "data/resume.md", "data/cv.json", "dat
             "data/.resume.sha256", "data/tracker-history.jsonl", "data/dashboard.html", "data/followups.ics",
             "data/cache", "data/shortlist", "data/applications", "data/last-run.jsonl", "data/evaluated.jsonl",
             "data/tracker.md.lock", "data/.agent-cooldown.json", "data/uploads", "reports/profile-builder.md",
+            "data/shared-runs", "data/apify-key-state.json", "data/.run.lock", "data/.run_all.lock",
             "webapp/users.json", "webapp/secret.key"]
 PERSONAL_KEEP_DIRS = {"reports/daily": ".gitkeep", "output": "README.md"}   # dir -> the only file kept
 SKIP_DIRS = {".git", "__pycache__", "node_modules"}

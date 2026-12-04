@@ -429,7 +429,7 @@ def registry_dir():
 
 
 def runs_dir():
-    return RUNS_DIR or C.path("data", "runs")
+    return RUNS_DIR or os.environ.get("RUNS_DIR") or C.path("data", "runs")
 
 
 def registry_enabled(flag, env=None):
@@ -652,6 +652,9 @@ def _file_lock(path, deadline=None):
 
 
 def unknown_cache_path(day):
+    override = os.environ.get("SHARED_UNKNOWN_CACHE")
+    if override:
+        return override
     return os.path.join(runs_dir(), f"{day.isoformat()}-unknown-raw.json")
 
 
@@ -716,7 +719,7 @@ def unknown_jobs(pool, rows, roles, keywords, today, deadline=None):
 
 # ── main scan ────────────────────────────────────────────────────────────
 def scan(companies, country, days, roles, keywords, loc_words, unknown=None, budget_s=None, share=1,
-         workers=None, today=None, quiet_registry=True):
+         workers=None, today=None, quiet_registry=True, unknown_roles=None, unknown_keywords=None):
     """Read every company (in parallel), keep jobs that pass the filters. Returns (jobs, status, counts).
     unknown: rows of the _unknown registry list (read once per day, see unknown_jobs)."""
     today = today or dt.date.today()
@@ -744,7 +747,10 @@ def scan(companies, country, days, roles, keywords, loc_words, unknown=None, bud
             if not (quiet_registry and row.get("registry")) or n:
                 print(f"  {key:<28} {note}")
         if unknown:
-            unk = _scan_unknown(pool, unknown, flt, status, roles, keywords, today, deadline)
+            unk_r = list(unknown_roles) if unknown_roles is not None else roles
+            unk_k = list(unknown_keywords) if unknown_keywords is not None else keywords
+            unk = _scan_unknown(pool, unknown, flt, status, roles, keywords, today, deadline,
+                                unk_roles=unk_r, unk_keywords=unk_k)
     jobs = [j for i in sorted(kept_at) for j in kept_at[i]]
     if unk:
         jobs += unk.pop("jobs")
@@ -756,8 +762,10 @@ def scan(companies, country, days, roles, keywords, loc_words, unknown=None, bud
     return jobs, status, counts
 
 
-def _scan_unknown(pool, rows, flt, status, roles, keywords, today, deadline):
-    data, reused = unknown_jobs(pool, rows, roles, keywords, today, deadline)
+def _scan_unknown(pool, rows, flt, status, roles, keywords, today, deadline, unk_roles=None, unk_keywords=None):
+    ur = list(unk_roles) if unk_roles is not None else roles
+    uk = list(unk_keywords) if unk_keywords is not None else keywords
+    data, reused = unknown_jobs(pool, rows, ur, uk, today, deadline)
     if data is None:
         status["_unknown (registry)"] = "not read — another country run held the lock until the time budget ran out"
         print(f"  {'_unknown (registry)':<28} {status['_unknown (registry)']}")
@@ -766,10 +774,11 @@ def _scan_unknown(pool, rows, flt, status, roles, keywords, today, deadline):
     meta = data["meta"]
     flt.counts["fetched"] += meta.get("fetched", 0)
     flt.counts["wrong_role"] += meta.get("wrong_role", 0)
+    check_role = (list(ur) != list(roles)) or (list(uk) != list(keywords))
     kept = []
     for j in data.get("jobs", []):
         j = dict(j)
-        if flt.keep(j, check_role=False):
+        if flt.keep(j, check_role=check_role):
             kept.append(j)
     summary = {k: meta.get(k, 0) for k in ("companies", "read", "failed", "skipped", "not_read")}
     summary.update(reused=reused, kept=len(kept), jobs=kept)
@@ -801,7 +810,14 @@ def main():
                          "(default: env PARALLEL_SHARE or 1)")
     ap.add_argument("--minutes", type=float, default=None,
                     help="time budget for the scan (default: env CAREERS_SCAN_MINUTES or 20; 0 = no limit)")
+    ap.add_argument("--roles-file", help="JSON file with {roles, keywords} union for shared multi-user collection")
+    ap.add_argument("--unknown-roles-file", help="JSON file with global {roles, keywords} for shared _unknown cache")
+    ap.add_argument("--out-dir", help="output directory for run JSON (default: data/runs or RUNS_DIR)")
     a = ap.parse_args()
+    if a.out_dir:
+        global RUNS_DIR
+        RUNS_DIR = a.out_dir
+        os.environ["RUNS_DIR"] = a.out_dir
 
     if a.detect:
         ats, info = detect(a.detect)
@@ -848,6 +864,17 @@ def main():
     days = a.days if a.days is not None else (C.window_days(cfg) if cfg else 7)
     loc_words = [] if a.all_locations else cfg.get("location_keywords", [])
     roles, keywords = C.target_roles(), C.title_keywords()
+    if a.roles_file and os.path.exists(a.roles_file):
+        with open(a.roles_file, encoding="utf-8") as f:
+            rf = json.load(f)
+        roles = rf.get("roles") or roles
+        keywords = rf.get("keywords") if rf.get("keywords") is not None else keywords
+    unk_roles, unk_keywords = roles, keywords
+    if a.unknown_roles_file and os.path.exists(a.unknown_roles_file):
+        with open(a.unknown_roles_file, encoding="utf-8") as f:
+            urf = json.load(f)
+        unk_roles = urf.get("roles") or unk_roles
+        unk_keywords = urf.get("keywords") if urf.get("keywords") is not None else unk_keywords
 
     share = a.share if a.share is not None else _env_number("PARALLEL_SHARE", 1, int)
     minutes = a.minutes if a.minutes is not None else _env_number("CAREERS_SCAN_MINUTES", 20, float)
@@ -857,7 +884,8 @@ def main():
     print(f"Career pages · {country or 'one company'} · last {days} day(s) · {len(companies)} companies{extra}"
           f" · budget {f'{minutes:g} min' if budget_s else 'none'} · share {max(1, share)}")
     jobs, status, counts = scan(companies, country, days, roles, keywords, loc_words, unknown=unknown,
-                                budget_s=budget_s, share=share)
+                                budget_s=budget_s, share=share,
+                                unknown_roles=unk_roles, unknown_keywords=unk_keywords)
     t = counts["companies_read"]
     summary = (f"Companies: read {t['read']} · failed {t['failed']} · skipped (system not supported yet) "
                f"{t['skipped']} · no careers URL {t['no_url']}")

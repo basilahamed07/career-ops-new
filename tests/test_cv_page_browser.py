@@ -19,6 +19,8 @@ import urllib.parse
 import urllib.request
 from unittest import mock
 
+from werkzeug.security import generate_password_hash as _gen_hash
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from werkzeug.serving import make_server  # noqa: E402
 
@@ -54,6 +56,8 @@ global.fetch = (path, opts = {}) => {
   opts.headers = Object.assign({}, opts.headers || {}, { Cookie: COOKIE, Origin: BASE });
   return realFetch(BASE + path, opts);
 };
+const realSetTimeout = global.setTimeout;
+global.setTimeout = (fn, ms, ...a) => realSetTimeout(fn, ms >= 200 ? 25 : ms, ...a);
 eval(fs.readFileSync(SCRIPT_FILE, 'utf8'));
 const t0 = Date.now();
 (function check() {
@@ -67,7 +71,7 @@ const t0 = Date.now();
   if (els.ok.className === '') return out('ok', { pdf: els.pdf.src, dl: els.dl.href, dltext: els.dl.textContent });
   if (els.fail.className === '') return out('fail', { msg: els.msg.textContent });
   if (Date.now() - t0 > 20000) return out('timeout');
-  setTimeout(check, 100);
+  setTimeout(check, 15);
 })();
 """
 
@@ -75,6 +79,10 @@ const t0 = Date.now();
 @unittest.skipUnless(NODE, "node not installed")
 class TestCVPageInBrowser(unittest.TestCase):
     def setUp(self):
+        p = mock.patch.object(U, "generate_password_hash",
+                              lambda pw, method="pbkdf2:sha256:1": _gen_hash(pw, method=method))
+        p.start()
+        self.addCleanup(p.stop)
         self.tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.tmp, True)
         os.environ["JOBFINDER_SECRET"] = "test-secret-browser"
@@ -134,7 +142,7 @@ class TestCVPageInBrowser(unittest.TestCase):
             self.assertIn(JOB_URL, prompt)            # the exact job URL reached Claude
             on_line(json.dumps({"type": "assistant", "message": {"content": [
                 {"type": "tool_use", "name": "Bash", "input": {"command": "python3 scripts/make_pdf.py --cv x"}}]}}))
-            time.sleep(2.5)                           # long enough for the page to poll while running
+            time.sleep(0.15)                          # long enough for the page to poll while running
             with open(os.path.join(kit_dir, "output", "alice-acme-singapore-cv.pdf"), "wb") as f:
                 f.write(b"%PDF-1.4 fake")
             on_line(json.dumps({"type": "result", "result": "PDF: output/alice-acme-singapore-cv.pdf"}))

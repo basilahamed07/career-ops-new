@@ -60,5 +60,8 @@ data/.pending/
 /design-system/
 /2026-*-local-command-caveat*.txt
 data/.agent-cooldown.json
+data/.ai-pool/
+data/apify-key-state.json
+data/shared-runs/
 config/agents.local.json
 config/admin.local.json

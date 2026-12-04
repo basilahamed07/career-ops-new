@@ -14,6 +14,7 @@ cp -a "$SRC" "$NEW"
 cd "$NEW"
 rm -rf data/runs/* data/shortlist data/applications data/cv.json data/resume.md data/last-run.jsonl \
        data/.resume.sha256 data/tracker-history.jsonl data/dashboard.html data/followups.ics data/cache \
+       data/shared-runs data/apify-key-state.json data/.run.lock data/.run_all.lock \
        data/google reports/profile-builder.md logs/* site webapp/users.json webapp/secret.key .env
 find reports/daily -mindepth 1 ! -name .gitkeep -delete 2>/dev/null || true
 find output -mindepth 1 ! -name README.md -delete 2>/dev/null || true

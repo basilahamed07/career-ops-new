@@ -4,8 +4,10 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from tests.test_webapp import Base, ORIGIN  # noqa: E402
@@ -25,11 +27,11 @@ class T(Base):
         return c
 
     def wait_task(self, c, tid):
-        for _ in range(100):
+        for _ in range(1000):
             s = c.get("/api/server/task/" + tid).get_json()
             if s["state"] != "running":
                 return s
-            time.sleep(0.05)
+            time.sleep(0.005)
         self.fail("task did not finish")
 
     def test_non_admin_403_and_anon_redirect(self):
@@ -52,7 +54,7 @@ class T(Base):
         self.assertEqual(self.server_client().post("/api/server/nope", headers=ORIGIN).status_code, 404)
 
     def test_busy_409(self):
-        acts = {"slow": {"label": "S", "help": "h", "argv": ["sleep", "2"], "cwd": "kit", "timeout": 10,
+        acts = {"slow": {"label": "S", "help": "h", "argv": ["sleep", "0.5"], "cwd": "kit", "timeout": 10,
                          "background": True}}
         c = self.server_client(acts)
         self.assertIn("id", c.post("/api/server/slow", headers=ORIGIN).get_json())
@@ -80,10 +82,16 @@ class T(Base):
 
     def test_restart_exits_after_delay(self):
         called = []
-        c = self.server_client(exit_fn=lambda: called.append(1))
-        self.assertTrue(c.post("/api/server/restart", headers=ORIGIN).get_json()["restart"])
-        self.assertEqual(called, [])
-        time.sleep(2.0)
+        real_timer = threading.Timer
+        with mock.patch("webapp.app.threading.Timer",
+                        lambda delay, fn, *a, **kw: real_timer(0.05, fn, *a, **kw)):
+            c = self.server_client(exit_fn=lambda: called.append(1))
+            self.assertTrue(c.post("/api/server/restart", headers=ORIGIN).get_json()["restart"])
+            self.assertEqual(called, [])
+            for _ in range(100):
+                if called:
+                    break
+                time.sleep(0.01)
         self.assertEqual(called, [1])
 
     def test_nav_link_admin_only(self):

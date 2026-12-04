@@ -11,6 +11,8 @@ import time
 import unittest
 from unittest import mock
 
+from werkzeug.security import generate_password_hash as _gen_hash
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
@@ -39,6 +41,10 @@ def write(path, text):
 
 class Base(unittest.TestCase):
     def setUp(self):
+        p = mock.patch.object(U, "generate_password_hash",
+                              lambda pw, method="pbkdf2:sha256:1": _gen_hash(pw, method=method))
+        p.start()
+        self.addCleanup(p.stop)
         self.tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.tmp, True)
         os.environ["JOBFINDER_SECRET"] = "test-secret-people"
@@ -93,11 +99,11 @@ class Base(unittest.TestCase):
         return c
 
     def wait(self, c, jid, want=("done", "failed", "review", "discarded")):
-        for _ in range(200):
+        for _ in range(2000):
             s = c.get(f"/api/people/job/{jid}").get_json()
             if s and s.get("state") in want:
                 return s
-            time.sleep(0.05)
+            time.sleep(0.005)
         self.fail("job did not finish")
 
     def create(self, c, **over):
@@ -192,17 +198,18 @@ class TestCreate(Base):
     def test_name_taken_and_busy_are_409(self):
         c = self.client("alice")
         self.assertEqual(self.create(c, name="carol").status_code, 409)
-        gate = threading.Event()
+        entered, gate = threading.Event(), threading.Event()
         self.addCleanup(gate.set)
 
         def slow(k, p, e, on_line=None):
+            entered.set()
             gate.wait(10)
             return self.runner(k, p, e, on_line)
 
         c = self.client("alice", runner=slow)
         r = self.create(c)
         self.assertEqual(r.status_code, 202)
-        time.sleep(0.3)
+        self.assertTrue(entered.wait(5))
         self.assertEqual(self.create(c, name="eve").status_code, 409)
         self.assertTrue(c.get("/api/people").get_json()["busy"])
         gate.set()
@@ -326,11 +333,11 @@ class TestPersonRoutes(Base):
 
 class TestPersonScriptRunner(Base):
     def wait_task(self, c, tid):
-        for _ in range(100):
+        for _ in range(1000):
             s = c.get(f"/api/people/task/{tid}").get_json()
             if s and s["state"] != "running":
                 return s
-            time.sleep(0.05)
+            time.sleep(0.005)
         self.fail("person task did not finish")
 
     def test_run_access_admin_only(self):

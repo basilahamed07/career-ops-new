@@ -8,6 +8,9 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest import mock
+
+from werkzeug.security import generate_password_hash as _gen_hash
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -42,10 +45,10 @@ def write_report(kit, date, country, jobs):
 
 
 def wait_idle(rb):
-    for _ in range(150):
+    for _ in range(600):
         if rb.idle():
             return
-        time.sleep(0.02)
+        time.sleep(0.005)
     raise AssertionError("rebuild did not finish")
 
 
@@ -167,6 +170,10 @@ class TrackFunctionTests(SiteBase):
 
 class ApiTests(unittest.TestCase):
     def setUp(self):
+        p = mock.patch.object(U, "generate_password_hash",
+                              lambda pw, method="pbkdf2:sha256:1": _gen_hash(pw, method=method))
+        p.start()
+        self.addCleanup(p.stop)
         self.tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.tmp, True)
         self.users = os.path.join(self.tmp, "users.json")
@@ -247,19 +254,21 @@ class ApiTests(unittest.TestCase):
 class RebuilderTests(unittest.TestCase):
     def test_no_two_builds_at_once_and_requests_merge(self):
         active, peak, calls = [0], [0], []
-        gate = threading.Event()
+        started, gate = threading.Event(), threading.Event()
 
         def runner(k, s):
             active[0] += 1
             peak[0] = max(peak[0], active[0])
             calls.append(1)
+            started.set()
             gate.wait(2)
             active[0] -= 1
 
         rb = TR.SiteRebuilder(runner=runner)
-        for _ in range(5):
+        rb.request("/k", "/s")
+        self.assertTrue(started.wait(2))
+        for _ in range(4):
             rb.request("/k", "/s")
-        time.sleep(0.1)
         gate.set()
         wait_idle(rb)
         self.assertEqual(peak[0], 1)
@@ -317,12 +326,12 @@ class ReviewFixTests(SiteBase):
     def test_locked_serialises_processes(self):
         import subprocess
         code = ("import sys,time;sys.path.insert(0,%r);import tracker as T;T.FILE=%r\n"
-                "with T.locked():\n    print('got',flush=True);time.sleep(0.6)\n") % (os.path.join(ROOT, "scripts"), self.tf())
+                "with T.locked():\n    print('got',flush=True);time.sleep(0.25)\n") % (os.path.join(ROOT, "scripts"), self.tf())
         p = subprocess.Popen([sys.executable, "-c", code], stdout=subprocess.PIPE, text=True)
         p.stdout.readline()
         t0 = time.monotonic()
         with T.locked(timeout=10):
-            self.assertGreater(time.monotonic() - t0, 0.3)
+            self.assertGreater(time.monotonic() - t0, 0.12)
             with T.locked():   # re-entrant
                 pass
         p.wait()
@@ -330,7 +339,7 @@ class ReviewFixTests(SiteBase):
         p2.stdout.readline()
         try:
             with self.assertRaises(TimeoutError):
-                with T.locked(timeout=0.1):
+                with T.locked(timeout=0.05):
                     pass
         finally:
             p2.wait()

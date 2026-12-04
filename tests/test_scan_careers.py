@@ -117,8 +117,14 @@ class DetectTests(unittest.TestCase):
 
 class ScanTests(unittest.TestCase):
     def setUp(self):
+        self._old = (S.FETCH, S.C.tracker_urls, S.SLEEP, dict(S.P.HOST_GAP))
         S.FETCH = fake_fetch
         S.C.tracker_urls = lambda: {"https://jobs.lever.co/leco/zzz"}
+        S.SLEEP = lambda *_: None
+        S.P.HOST_GAP = {}
+
+    def tearDown(self):
+        S.FETCH, S.C.tracker_urls, S.SLEEP, S.P.HOST_GAP = self._old
 
     def run_scan(self, rows, loc):
         comps = [{"company": c, "country": "x", "careers_url": u} for c, u in rows]

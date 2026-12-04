@@ -17,6 +17,8 @@ import urllib.parse
 import urllib.request
 from unittest import mock
 
+from werkzeug.security import generate_password_hash as _gen_hash
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from werkzeug.serving import make_server  # noqa: E402
@@ -66,6 +68,8 @@ global.fetch = (path, opts = {}) => {
   return realFetch(BASE + path, opts);
 };
 const mkfile = (name, text) => new File([text], name);
+const realSetTimeout = global.setTimeout;
+global.setTimeout = (fn, ms, ...a) => realSetTimeout(fn, ms >= 200 ? 25 : ms, ...a);
 eval(fs.readFileSync(SCRIPT_FILE, 'utf8'));
 const t0 = Date.now();
 let stage = 0, doneAt = 0;
@@ -85,7 +89,7 @@ function ready() { return els.agent && els.agent.children.length > 0; }
   if (Date.now() - t0 > 40000) return out('timeout');
   const failed = els.fail.className === '', ok = els.ok.className === '', review = els.review.className === '';
   if (stage === 0) {
-    if (!ready()) return setTimeout(check, 100);
+    if (!ready()) return setTimeout(check, 15);
     stage = 1;
     els.agent.value = '';
     els.country.value = 'netherlands'; els.needsvisa.checked = true;
@@ -109,7 +113,7 @@ function ready() { return els.agent && els.agent.children.length > 0; }
     } else if (SCENARIO === 'chat-empty') {
       els.chatmsg.value = '   '; els.send.handlers.click();
     }
-    return setTimeout(check, 100);
+    return setTimeout(check, 15);
   }
   if (stage === 1) {
     if (failed) return out('fail');
@@ -117,18 +121,23 @@ function ready() { return els.agent && els.agent.children.length > 0; }
       if (SCENARIO === 'chat-accept') { stage = 2; els.accept.handlers.click(); }
       else if (SCENARIO === 'chat-discard' || SCENARIO === 'upload-discard') { stage = 2; els.discard.handlers.click(); }
       else return out('review');
-      return setTimeout(check, 100);
+      return setTimeout(check, 15);
     }
-    if (ok) { stage = 3; doneAt = Date.now(); return setTimeout(check, 100); }
-    return setTimeout(check, 100);
+    if (ok) { stage = 3; doneAt = Date.now(); return setTimeout(check, 15); }
+    return setTimeout(check, 15);
   }
   if (stage === 2) {
     if (failed) return out('fail');
     if (ok) { stage = 3; doneAt = Date.now(); }
-    return setTimeout(check, 100);
+    return setTimeout(check, 15);
   }
   if (stage === 3) {                      // let the follow-up fetches (history, backups) finish
-    if (Date.now() - doneAt < 1200) return setTimeout(check, 100);
+    const needPlist = SCENARIO === 'hub-create' && (!els.plist || els.plist.children.length === 0);
+    const needRestore = SCENARIO === 'chat-accept' &&
+      !(els.backups && els.backups.children.some(x => x.children.some(c => /restore/.test(c.className))));
+    if ((needPlist || needRestore || Date.now() - doneAt < 120) && Date.now() - doneAt < 3000) {
+      return setTimeout(check, 15);
+    }
     return out('ok');
   }
 })();
@@ -138,6 +147,10 @@ function ready() { return els.agent && els.agent.children.length > 0; }
 @unittest.skipUnless(NODE, "node not installed")
 class TestPeoplePagesInBrowser(unittest.TestCase):
     def setUp(self):
+        p = mock.patch.object(U, "generate_password_hash",
+                              lambda pw, method="pbkdf2:sha256:1": _gen_hash(pw, method=method))
+        p.start()
+        self.addCleanup(p.stop)
         self.tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.tmp, True)
         os.environ["JOBFINDER_SECRET"] = "test-secret-people-browser"
@@ -166,7 +179,7 @@ class TestPeoplePagesInBrowser(unittest.TestCase):
         open(os.path.join(ck, "config", "profile.yml"), "w").write(yaml.safe_dump({"candidate": {"name": "Carol"}}))
 
     def runner(self, kit_dir, prompt, env, on_line=None):
-        time.sleep(0.5)
+        time.sleep(0.08)
         if os.path.isdir(os.path.join(kit_dir, "data", ".pending")):
             with open(os.path.join(kit_dir, "data/.pending/cv.json"), "w") as f:
                 json.dump(dict(CV, skills=[{"group": "Code", "items": ["Python", "Rust"]}]), f)

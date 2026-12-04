@@ -8,6 +8,7 @@ If an agent is missing, not logged in, hits a rate/quota limit, or fails, the ru
 automatically switches to the next available agent and retries the task.
 """
 import argparse
+import contextlib
 import json
 import os
 import re
@@ -18,6 +19,11 @@ import subprocess
 import sys
 import threading
 import time
+
+try:
+    import fcntl
+except ImportError:  # pragma: no cover
+    fcntl = None
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONFIG_FILES = ("config/agents.json", "config/agents.local.json")  # the local file adds to / overrides the first
@@ -39,9 +45,28 @@ def load_agents(root=ROOT):
     return out
 
 
+def load_routing(root=ROOT):
+    """Return {task: [agent_id, ...]} from config/agents.json (+ config/agents.local.json)."""
+    out = {}
+    for rel in CONFIG_FILES:
+        path = os.path.join(root, rel)
+        if not os.path.exists(path):
+            continue
+        try:
+            with open(path, encoding="utf-8") as f:
+                r = json.load(f).get("routing") or {}
+            if isinstance(r, dict):
+                for task, seq in r.items():
+                    if isinstance(seq, list):
+                        out[str(task)] = [str(x).strip().lower() for x in seq if str(x).strip()]
+        except (OSError, ValueError, TypeError, AttributeError):
+            pass
+    return out
+
+
 RATE_LIMIT_RE = re.compile(
     r"hit your .*limit|rate.?limit|usage limit|quota exceeded|insufficient_quota|"
-    r"too many requests|\b429\b|resets \d|credit balance is too low|"
+    r"too many requests|\b429\b|resets \d|credit balance is too low|out of credits|"
     r"try again later|overloaded_error|capacity.*exhausted",
     re.I,
 )
@@ -60,38 +85,66 @@ def find_bin(agent, env=None):
     return shutil.which(agent, path=_path(env))
 
 
-def agent_order(env=None):
+def agent_order(env=None, task=None):
+    env = env or os.environ
     known = list(load_agents())
-    raw = (env or os.environ).get("AI_AGENTS", "").strip()
+    if task:
+        task_raw = env.get(f"AI_AGENTS_{str(task).upper()}", "").strip()
+        if task_raw:
+            out = []
+            for item in task_raw.split(","):
+                name = item.strip().lower()
+                if name in known and name not in out:
+                    out.append(name)
+            if out:
+                return out
+    raw = env.get("AI_AGENTS", "").strip()
     out = []
     for item in raw.split(","):
         name = item.strip().lower()
         if name in known and name not in out:
             out.append(name)
-    return out or known
+    if out:
+        return out
+    if task:
+        route = load_routing().get(str(task)) or load_routing().get("*")
+        if route:
+            r_out = [name for name in route if name in known]
+            for name in known:
+                if name not in r_out:
+                    r_out.append(name)
+            if r_out:
+                return r_out
+    return known
 
 
 def is_rate_limited(text):
     return bool(RATE_LIMIT_RE.search(text or ""))
 
 
-def _cooldown_file(kit_dir):
-    return os.path.join(kit_dir, "data", ".agent-cooldown.json")
+def _state_dir(kit_dir, env=None):
+    env = env or os.environ
+    d = (env.get("AI_STATE_DIR") or "").strip()
+    return d or os.path.join(kit_dir, "data")
 
 
-def _load_cooldowns(kit_dir, now=None):
+def _cooldown_file(kit_dir, env=None):
+    return os.path.join(_state_dir(kit_dir, env), ".agent-cooldown.json")
+
+
+def _load_cooldowns(kit_dir, now=None, env=None):
     now = now if now is not None else time.time()
     try:
-        with open(_cooldown_file(kit_dir), encoding="utf-8") as f:
+        with open(_cooldown_file(kit_dir, env), encoding="utf-8") as f:
             d = json.load(f)
         return {k: float(v) for k, v in d.items() if isinstance(v, (int, float)) and float(v) > now}
     except (OSError, ValueError, TypeError):
         return {}
 
 
-def _set_cooldown(kit_dir, agent, clear=False):
-    p = _cooldown_file(kit_dir)
-    d = _load_cooldowns(kit_dir)
+def _set_cooldown(kit_dir, agent, clear=False, env=None):
+    p = _cooldown_file(kit_dir, env)
+    d = _load_cooldowns(kit_dir, env=env)
     if clear:
         d.pop(agent, None)
     else:
@@ -102,6 +155,62 @@ def _set_cooldown(kit_dir, agent, clear=False):
             json.dump(d, f)
     except OSError:
         pass
+
+
+def _busy_lock_path(kit_dir, agent, env=None):
+    return os.path.join(_state_dir(kit_dir, env), f".agent-busy-{agent}.lock")
+
+
+def is_agent_busy(kit_dir, agent, env=None):
+    """True if another process currently holds the busy lock for `agent`."""
+    if fcntl is None:
+        return False
+    p = _busy_lock_path(kit_dir, agent, env)
+    if not os.path.exists(p):
+        return False
+    try:
+        f = open(p, "a+")
+    except OSError:
+        return False
+    try:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            fcntl.flock(f, fcntl.LOCK_UN)
+            return False
+        except OSError:
+            return True
+    finally:
+        f.close()
+
+
+@contextlib.contextmanager
+def _hold_busy_lock(kit_dir, agent, env=None):
+    """Hold an advisory non-blocking lock while `agent` is executing so other tasks route around it."""
+    if fcntl is None:
+        yield
+        return
+    p = _busy_lock_path(kit_dir, agent, env)
+    f = None
+    locked = False
+    try:
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        f = open(p, "a+")
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            locked = True
+        except OSError:
+            locked = False
+        yield
+    except OSError:
+        yield
+    finally:
+        if f is not None:
+            if locked:
+                try:
+                    fcntl.flock(f, fcntl.LOCK_UN)
+                except OSError:
+                    pass
+            f.close()
 
 
 def check_agent_ready(agent, env=None, kit_dir=None):
@@ -163,12 +272,12 @@ def default_model(agent, task, env=None):
     return defaults.get(task, defaults.get("*", ""))
 
 
-def ready_agents(env=None, kit_dir=None, checker=None):
-    """Return list of (agent, binary) ready to run in priority order."""
+def ready_agents(env=None, kit_dir=None, checker=None, task=None):
+    """Return list of (agent, binary) ready to run in priority/routing order."""
     env = env or os.environ
     fn = checker or (lambda a: check_agent_ready(a, env=env, kit_dir=kit_dir))
     out = []
-    for a in agent_order(env):
+    for a in agent_order(env, task=task):
         ok, detail = fn(a)
         if ok:
             out.append((a, detail))
@@ -263,17 +372,22 @@ def run_with_failover(prompt, kit_dir, task="careful", env=None, max_turns=60,
         ok, detail = check_agent_ready(only, env=env, kit_dir=kit_dir)
         pool = [(only, detail)] if ok else []
     else:
-        pool = ready_agents(env=env, kit_dir=kit_dir)
+        pool = ready_agents(env=env, kit_dir=kit_dir, task=task)
     if not pool:
-        msg = "[ai_runner] No AI agent is ready (checked: " + (only or ", ".join(agent_order(env))) + ")."
+        msg = "[ai_runner] No AI agent is ready (checked: " + (only or ", ".join(agent_order(env, task=task))) + ")."
         if on_line:
             on_line(msg)
         return 127, None, [msg]
 
-    cooldowns = _load_cooldowns(kit_dir)
-    fresh = [(a, b) for a, b in pool if a not in cooldowns]
-    cooled = [(a, b) for a, b in pool if a in cooldowns]
-    ordered = fresh + cooled   # skip rate-limited agents first, fall back to them only if nothing else works
+    cooldowns = _load_cooldowns(kit_dir, env=env)
+    busy = set() if only else {a for a, _ in pool if is_agent_busy(kit_dir, a, env=env)}
+    free_fresh = [(a, b) for a, b in pool if a not in cooldowns and a not in busy]
+    busy_fresh = [(a, b) for a, b in pool if a not in cooldowns and a in busy]
+    free_cooled = [(a, b) for a, b in pool if a in cooldowns and a not in busy]
+    busy_cooled = [(a, b) for a, b in pool if a in cooldowns and a in busy]
+    ordered = free_fresh + busy_fresh + free_cooled + busy_cooled
+    if not only and ordered and pool[0][0] in busy and ordered[0][0] != pool[0][0] and on_line:
+        on_line(f"[ai_runner] {pool[0][0]} is busy on another task — routing automatically to {ordered[0][0]}")
 
     runner = exec_fn or _run_subprocess
     last_rc, last_agent, last_lines = 1, None, []
@@ -286,16 +400,17 @@ def run_with_failover(prompt, kit_dir, task="careful", env=None, max_turns=60,
             allowed_tools=allowed_tools, disallowed_tools=disallowed_tools,
             stream_json=stream_json, timeout_secs=timeout_secs, model=model if only else None,
         )
-        rc, lines = runner(cmd, kit_dir, env, timeout_secs, on_line)
+        with _hold_busy_lock(kit_dir, agent, env=env):
+            rc, lines = runner(cmd, kit_dir, env, timeout_secs, on_line)
         joined = "\n".join(lines[-30:])
         limited = is_rate_limited(joined)
         if rc == 0 and not limited:
-            _set_cooldown(kit_dir, agent, clear=True)
+            _set_cooldown(kit_dir, agent, clear=True, env=env)
             return 0, agent, lines
 
         last_rc, last_agent, last_lines = (rc if rc != 0 else 2), agent, lines
         if limited:
-            _set_cooldown(kit_dir, agent, clear=False)
+            _set_cooldown(kit_dir, agent, clear=False, env=env)
             reason = "rate/usage limit"
         elif rc == 124:
             reason = f"timed out after {timeout_secs}s"

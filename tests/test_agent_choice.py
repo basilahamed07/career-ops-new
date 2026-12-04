@@ -14,6 +14,11 @@ from webapp import agents as WA  # noqa: E402
 
 
 class ConfigTests(unittest.TestCase):
+    def setUp(self):
+        p = mock.patch.object(AR, "CONFIG_FILES", ("config/agents.json",))
+        p.start()
+        self.addCleanup(p.stop)
+
     def test_local_file_adds_and_overrides(self):
         with tempfile.TemporaryDirectory() as root:
             os.mkdir(os.path.join(root, "config"))
@@ -21,7 +26,8 @@ class ConfigTests(unittest.TestCase):
                                 ("agents.local.json", [{"id": "a", "name": "A2"}, {"id": "new", "bin": "n"}])):
                 with open(os.path.join(root, "config", name), "w") as f:
                     json.dump({"agents": items}, f)
-            got = AR.load_agents(root)
+            with mock.patch.object(AR, "CONFIG_FILES", ("config/agents.json", "config/agents.local.json")):
+                got = AR.load_agents(root)
         self.assertEqual(list(got), ["a", "new"])
         self.assertEqual((got["a"]["name"], got["a"]["bin"]), ("A2", "a"))
 

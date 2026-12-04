@@ -13,6 +13,9 @@ import threading
 import time
 import unittest
 import zipfile
+from unittest import mock
+
+from werkzeug.security import generate_password_hash as _gen_hash
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -121,7 +124,7 @@ class TestExtract(unittest.TestCase):
             RX.extract(b"Jane\x00Tester " * 50, "cv.txt", SETTINGS)
 
     def test_docx_zip_bomb_refused(self):
-        bomb = make_docx([], big=100 * 1024 * 1024)
+        bomb = make_docx([], big=9 * 1024 * 1024)
         self.assertLess(len(bomb), 1024 * 1024)                          # tiny file, huge when unpacked
         with self.assertRaises(RX.ResumeFileError):
             RX.extract(bomb, "cv.docx", SETTINGS)
@@ -228,6 +231,10 @@ def make_src(root, with_git=False):
 
 class Env(unittest.TestCase):
     def setUp(self):
+        p = mock.patch.object(U, "generate_password_hash",
+                              lambda pw, method="pbkdf2:sha256:1": _gen_hash(pw, method=method))
+        p.start()
+        self.addCleanup(p.stop)
         self.tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.tmp, True)
         self.home = os.path.join(self.tmp, "home")
@@ -253,7 +260,7 @@ class Env(unittest.TestCase):
             s = self.pj.status(jid)
             if s and s["state"] in want:
                 return s
-            time.sleep(0.05)
+            time.sleep(0.005)
         self.fail("job did not finish: %r" % (self.pj.status(jid),))
 
     def resume(self, text=RESUME, ext="txt"):
@@ -436,22 +443,26 @@ class TestCreateJob(Env):
         self.assertFalse(pj.any_running())
 
     def test_one_job_at_a_time(self):
-        gate = threading.Event()
+        entered, gate = threading.Event(), threading.Event()
 
         def runner(kit_dir, prompt, env, on_line=None):
+            entered.set()
             gate.wait(10)
             return self.profile_runner(kit_dir, prompt, env, on_line)
 
         pj = self.jobs(runner)
         self.addCleanup(gate.set)
         jid = pj.start_create("alice", "bob", "bobpass99", "user", self.resume())
-        time.sleep(0.3)
+        self.assertTrue(entered.wait(5))
         self.assertTrue(pj.any_running())
         with self.assertRaises(PA.PeopleBusy):
             pj.start_create("alice", "eve", "evepass99", "user", self.resume())
         gate.set()
         self.assertEqual(self.wait(jid)["state"], "done")
-        time.sleep(0.2)
+        for _ in range(200):
+            if not pj.any_running():
+                break
+            time.sleep(0.005)
         self.assertFalse(pj.any_running())
 
     def test_log_masks_secrets(self):
@@ -596,21 +607,26 @@ class TestRefreshAndChat(Person):
             pj.start_chat("alice", "carol", "add more")
 
     def test_busy_blocks_second_start(self):
-        gate = threading.Event()
+        entered, gate = threading.Event(), threading.Event()
         self.addCleanup(gate.set)
 
         def runner(k, p, e, on_line=None):
+            entered.set()
             gate.wait(10)
             return self.good_refresh(k, p, e, on_line)
 
         pj = self.jobs(runner)
         jid = pj.start_chat("alice", "carol", "add rust")
-        time.sleep(0.3)
+        self.assertTrue(entered.wait(5))
         self.assertTrue(pj.any_running())
         with self.assertRaises(PA.PeopleBusy):
             pj.start_chat("alice", "carol", "again")
         gate.set()
         self.assertEqual(self.wait(jid)["state"], "review")
+        for _ in range(200):
+            if not pj.any_running():
+                break
+            time.sleep(0.005)
         self.assertFalse(pj.any_running())                               # waiting for review is not "running"
 
     def test_ai_failure_discards_and_keeps_live_files(self):
